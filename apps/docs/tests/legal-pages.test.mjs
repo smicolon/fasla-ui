@@ -72,7 +72,24 @@ describe("legal pages", () => {
     expect(html("(Fasla Pro وFasla Team)")).toBe("(Fasla Pro و Fasla Team)")
     // A waw before a numeral and a Latin run with no comma stay as they are.
     expect(html("48 ساعة عمل لـ Fasla Pro و24 ساعة")).toBe("48 ساعة عمل لـ Fasla Pro و24 ساعة")
-    expect(read("app/[locale]/(home)/_components/legal-page.tsx")).toContain("<Text components={proseFor(locale)} />")
+    expect(read("app/[locale]/(home)/_components/legal-page.tsx")).toContain("<Text components={proseFor(locale, doc)} />")
+  })
+
+  test("gives every section a fixed id, one per heading, unique within its page", async () => {
+    const { legalSectionIds } = await import("../lib/legal")
+    for (const doc of legalDocs) {
+      const ids = legalSectionIds[doc]
+      expect(new Set(ids).size).toBe(ids.length)
+      for (const locale of locales) {
+        const headings = read(`content/legal/${locale}/${doc}.mdx`).match(/^## .*/gm) ?? []
+        expect(headings.length).toBe(ids.length)
+        // Numbered sections carry their number in the id.
+        headings.forEach((heading, i) => {
+          const number = heading.match(/^## (\d+)\./)?.[1]
+          if (number) expect(ids[i].startsWith(`s${number}-`)).toBe(true)
+        })
+      }
+    }
   })
 
   test("serves every document under both locales, from the shared layout", () => {

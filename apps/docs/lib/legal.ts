@@ -16,6 +16,34 @@ export type LegalDoc = (typeof legalDocs)[number]
 export const legalPath = (doc: LegalDoc, locale: Locale | string) => `/${locale}/${doc}/`
 
 /**
+ * Each document's section anchors, in order: "s" + the section number + a
+ * fixed English slug, the same in both languages ("#s12-liability"). The
+ * heading text can change, a CONFIRM can go, and the link still lands. The
+ * Imprint has no numbered sections, so its anchors are slugs alone.
+ */
+export const legalSectionIds: Record<LegalDoc, readonly string[]> = {
+  terms: [
+    "s1-about", "s2-account", "s3-purchases", "s4-delivery", "s5-license", "s6-lifetime-access",
+    "s7-acceptable-use", "s8-support", "s9-refunds", "s10-intellectual-property", "s11-third-parties",
+    "s12-liability", "s13-termination", "s14-changes", "s15-governing-law", "s16-contact",
+  ],
+  license: [
+    "s1-scope", "s2-grant", "s3-users", "s4-end-products", "s5-restrictions", "s6-ownership",
+    "s7-updates", "s8-termination", "s9-liability", "s10-contact",
+  ],
+  refund: [
+    "s1-scope", "s2-purchases", "s3-delivery", "s4-general-policy", "s5-exceptions", "s6-withdrawal",
+    "s7-business-customers", "s8-upgrades", "s9-after-refund", "s10-how-to-ask", "s11-chargebacks",
+    "s12-changes", "s13-contact",
+  ],
+  privacy: [
+    "s1-controller", "s2-data", "s3-legal-basis", "s4-recipients", "s5-transfers", "s6-retention",
+    "s7-cookies", "s8-rights", "s9-security", "s10-children-changes-contact",
+  ],
+  imprint: ["company-data", "contact", "dispute-resolution"],
+}
+
+/**
  * Old or other names that send the reader on to a legal page: the German
  * "Impressum" goes to the Imprint.
  */

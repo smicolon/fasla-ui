@@ -6,7 +6,7 @@ import { DocsToc } from "@/components/docs-toc"
 import { legalTexts } from "@/content/legal"
 import { locales, type Locale } from "@/i18n/routing"
 import { arabicChildren } from "@/lib/arabic-runs"
-import { LEGAL_DRAFT, formatLegalDate, legalPath, type LegalDoc } from "@/lib/legal"
+import { LEGAL_DRAFT, formatLegalDate, legalPath, legalSectionIds, type LegalDoc } from "@/lib/legal"
 import { SITE_URL } from "@/lib/seo-routes"
 import { cn } from "@/lib/utils"
 import { LandingFooter } from "./landing-footer"
@@ -94,18 +94,25 @@ const baseProse: MDXComponents = {
 }
 
 /**
- * Arabic pages pass each text node through arabicRuns: Latin addresses and
+ * The components for one render of one document. Each h2 takes the next id
+ * from legalSectionIds, so its anchor does not depend on its words. Arabic
+ * pages also pass each text node through arabicRuns: Latin addresses and
  * names with a comma are isolated left to right, and a waw glued to a Latin
  * word gets its space. The MDX files stay word for word as approved.
  */
-function proseFor(locale: string): MDXComponents {
-  if (locale !== "ar") return baseProse
-  type Tag = (props: { children?: React.ReactNode }) => React.ReactNode
+function proseFor(locale: string, doc: LegalDoc): MDXComponents {
+  type Tag = (props: { children?: React.ReactNode; id?: string }) => React.ReactNode
   const wrapped: Record<string, Tag> = { ...(baseProse as Record<string, Tag>) }
-  for (const tag of ["p", "li", "td", "th", "strong", "h2"]) {
-    const Base = wrapped[tag]
-    wrapped[tag] = ({ children, ...props }) => <Base {...props}>{arabicChildren(children)}</Base>
+  if (locale === "ar") {
+    for (const tag of ["p", "li", "td", "th", "strong", "h2"]) {
+      const Base = wrapped[tag]
+      wrapped[tag] = ({ children, ...props }) => <Base {...props}>{arabicChildren(children)}</Base>
+    }
   }
+  const ids = legalSectionIds[doc]
+  let section = 0
+  const Heading = wrapped.h2
+  wrapped.h2 = (props) => <Heading {...props} id={ids[section++] ?? props.id} />
   return wrapped as MDXComponents
 }
 
@@ -151,7 +158,7 @@ export async function LegalPage({ doc, params }: { doc: LegalDoc; params: Promis
               </header>
 
               <div className="mt-12 text-base leading-7 text-[color:var(--l-fg-2)] sm:text-[17px] sm:leading-[1.75]">
-                <Text components={proseFor(locale)} />
+                <Text components={proseFor(locale, doc)} />
               </div>
             </article>
             <DocsToc />
