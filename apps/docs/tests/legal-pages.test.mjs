@@ -48,6 +48,17 @@ describe("legal pages", () => {
     }
   })
 
+  test("heads the Imprint tables with what they hold, the phone in its own row", () => {
+    const en = read("content/legal/en/imprint.mdx")
+    const ar = read("content/legal/ar/imprint.mdx")
+    expect(en).toContain("| Company data | Details |")
+    expect(en).toContain("| Contact | Details |")
+    expect(ar).toContain("| بيانات الشركة | التفاصيل |")
+    expect(ar).toContain("| وسيلة التواصل | التفاصيل |")
+    expect(en).toMatch(/^\| Phone \| .+ \|$/m)
+    expect(ar).toMatch(/^\| الهاتف \| .+ \|$/m)
+  })
+
   test("serves every document under both locales, from the shared layout", () => {
     for (const doc of legalDocs) {
       const page = read(`app/[locale]/(home)/${doc}/page.tsx`)
