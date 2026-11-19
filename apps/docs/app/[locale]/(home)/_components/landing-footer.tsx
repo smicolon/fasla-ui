@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { getLocale, getTranslations } from "next-intl/server"
+import { LegalLinks } from "@/components/legal-links"
 import { FaslaMark } from "./fasla-mark"
 import { landingLinks } from "./links"
 import { Lockup } from "./lockup"
@@ -8,7 +9,8 @@ const footLink = "text-muted-foreground transition-colors hover:text-foreground"
 
 /**
  * Lockup, the line about who builds Fasla, the links, the description that
- * replaced the photo credits, and the big mark set in the page's language.
+ * replaced the photo credits, the legal links, and the big mark set in the
+ * page's language.
  */
 export async function LandingFooter() {
   const locale = await getLocale()
@@ -48,6 +50,7 @@ export async function LandingFooter() {
           </nav>
         </div>
         <p className="mt-6 max-w-[90ch] text-xs text-muted-foreground">{t("credits")}</p>
+        <LegalLinks className="mt-6 text-xs" />
         {/* Decorative: the page already names Fasla. The word is set in the
             page's language and leads its reading direction. */}
         <div

@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site-header"
 import { DocsSidebar } from "@/components/docs-sidebar"
 import { DocsToc } from "@/components/docs-toc"
+import { DocsFooter } from "@/components/docs-footer"
 import { metadataForRoute } from "@/lib/seo-routes"
 import type { Locale } from "@/i18n/routing"
 
@@ -35,6 +36,7 @@ export default function DocsLayout({
           <DocsToc />
         </div>
       </main>
+      <DocsFooter />
     </>
   )
 }
