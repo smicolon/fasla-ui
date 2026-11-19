@@ -116,6 +116,21 @@ describe("legal pages", () => {
     expect(read("app/[locale]/(home)/impressum/page.tsx")).toContain("legalAliases.impressum")
   })
 
+  test("answers the same redirects at the edge in public/_redirects", () => {
+    const rules = read("public/_redirects")
+      .split("\n")
+      .filter((line) => line && !line.startsWith("#"))
+      .map((line) => line.split(/\s+/))
+    const expected = [
+      ...Object.entries(bareLegalRedirects).flatMap(([name, to]) => [[`/${name}`, to, "302"], [`/${name}/`, to, "302"]]),
+      ...locales.flatMap((locale) => [
+        [`/${locale}/impressum`, legalPath(legalAliases.impressum, locale), "302"],
+        [`/${locale}/impressum/`, legalPath(legalAliases.impressum, locale), "302"],
+      ]),
+    ]
+    expect(rules).toEqual(expected)
+  })
+
   test("switches the draft banner, noindex and sitemap in one place", async () => {
     const declared = sources("app").concat(sources("components"), sources("lib")).filter((file) => /LEGAL_DRAFT\s*=/.test(read(file)))
     expect(declared).toEqual(["lib/legal.ts"])
