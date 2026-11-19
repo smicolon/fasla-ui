@@ -10,6 +10,7 @@ import { MoonIcon, SunIcon } from "./icons"
 import { Lockup } from "./lockup"
 import { landingLinks } from "./links"
 import { useLocaleFlip } from "./locale-flip"
+import { useThemeActionLabel } from "@/components/use-theme-action-label"
 
 const navLink =
   "rounded-lg px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
@@ -28,6 +29,7 @@ export function LandingNav() {
   const menu = useMobileMenu("landing-menu")
   const { flip } = useLocaleFlip()
   const { resolvedTheme, setTheme } = useTheme()
+  const themeLabel = useThemeActionLabel()
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background">
@@ -76,6 +78,7 @@ export function LandingNav() {
             variant="ghost"
             size="icon"
             onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            aria-label={themeLabel}
             className="text-muted-foreground [&_svg]:size-[18px]"
           >
             {/* The theme in effect, as the docs header shows it: the sun while the

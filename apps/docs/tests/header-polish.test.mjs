@@ -37,6 +37,12 @@ describe("The theme icon and its name", () => {
       expect(source).toMatch(/<span className="sr-only hidden dark:inline">\{\w+\("themeToLight"\)\}<\/span>/)
     }
     expect(landing).not.toMatch(/aria-label=\{t\("theme"\)\}/)
+    // After hydration both also carry an aria-label with the same action name.
+    expect(landing).toContain("aria-label={themeLabel}")
+    expect(toggle).toContain("aria-label={label}")
+    const hook = read("components/use-theme-action-label.ts")
+    expect(hook).toContain('resolvedTheme === "dark" ? t("themeToLight") : t("themeToDark")')
+    expect(hook).toContain("if (!mounted || !resolvedTheme) return undefined")
     expect(messages("en").nav.themeToDark).toBe("Switch to dark theme")
     expect(messages("en").nav.themeToLight).toBe("Switch to light theme")
     expect(messages("ar").nav.themeToDark).toBe("التبديل إلى المظهر الداكن")

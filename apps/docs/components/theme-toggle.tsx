@@ -3,16 +3,19 @@
 import * as React from "react"
 import { useTheme } from "next-themes"
 import { useTranslations } from "next-intl"
+import { useThemeActionLabel } from "./use-theme-action-label"
 
 export function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme()
   const t = useTranslations("nav")
+  const label = useThemeActionLabel()
 
   return (
     <button
       // The theme in effect, not the setting: under "system" on a light OS the
       // setting is "system", and the first click has to go to dark.
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      aria-label={label}
       className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-9 w-9"
     >
       <svg
