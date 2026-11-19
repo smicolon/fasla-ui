@@ -59,6 +59,22 @@ describe("legal pages", () => {
     expect(ar).toMatch(/^\| الهاتف \| .+ \|$/m)
   })
 
+  test("isolates Latin addresses and spaces a glued waw in Arabic text, without touching the files", async () => {
+    const { createElement, Fragment } = await import("react")
+    const { renderToStaticMarkup } = await import("react-dom/server")
+    const { arabicRuns } = await import("../lib/arabic-runs")
+    const html = (text) => renderToStaticMarkup(createElement(Fragment, null, ...arabicRuns(text)))
+
+    expect(html("وعنوانها Karl-Kessler-Str 1, 85551 Kirchheim b. München، ألمانيا")).toBe(
+      'وعنوانها <bdi dir="ltr">Karl-Kessler-Str 1, 85551 Kirchheim b. München</bdi>، ألمانيا'
+    )
+    expect(html("عبر Polar Software, Inc. («Polar»)")).toBe('عبر <bdi dir="ltr">Polar Software, Inc.</bdi> («Polar»)')
+    expect(html("(Fasla Pro وFasla Team)")).toBe("(Fasla Pro و Fasla Team)")
+    // A waw before a numeral and a Latin run with no comma stay as they are.
+    expect(html("48 ساعة عمل لـ Fasla Pro و24 ساعة")).toBe("48 ساعة عمل لـ Fasla Pro و24 ساعة")
+    expect(read("app/[locale]/(home)/_components/legal-page.tsx")).toContain("<Text components={proseFor(locale)} />")
+  })
+
   test("serves every document under both locales, from the shared layout", () => {
     for (const doc of legalDocs) {
       const page = read(`app/[locale]/(home)/${doc}/page.tsx`)

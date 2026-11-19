@@ -5,6 +5,7 @@ import { Alert, AlertDescription, AlertTitle } from "@fasla-ui/ui/alert/alert"
 import { DocsToc } from "@/components/docs-toc"
 import { legalTexts } from "@/content/legal"
 import { locales, type Locale } from "@/i18n/routing"
+import { arabicChildren } from "@/lib/arabic-runs"
 import { LEGAL_DRAFT, formatLegalDate, legalPath, type LegalDoc } from "@/lib/legal"
 import { SITE_URL } from "@/lib/seo-routes"
 import { cn } from "@/lib/utils"
@@ -45,7 +46,7 @@ export async function legalMetadata(
 const draftInk = "text-[color:color-mix(in_oklch,var(--warning)_55%,var(--foreground))] dark:text-warning"
 
 /** The page's own classes for what the MDX renders, so a text file needs no markup. */
-const prose: MDXComponents = {
+const baseProse: MDXComponents = {
   h2: ({ className, ...props }) => (
     <h2
       className={cn(
@@ -93,6 +94,22 @@ const prose: MDXComponents = {
 }
 
 /**
+ * Arabic pages pass each text node through arabicRuns: Latin addresses and
+ * names with a comma are isolated left to right, and a waw glued to a Latin
+ * word gets its space. The MDX files stay word for word as approved.
+ */
+function proseFor(locale: string): MDXComponents {
+  if (locale !== "ar") return baseProse
+  type Tag = (props: { children?: React.ReactNode }) => React.ReactNode
+  const wrapped: Record<string, Tag> = { ...(baseProse as Record<string, Tag>) }
+  for (const tag of ["p", "li", "td", "th", "strong", "h2"]) {
+    const Base = wrapped[tag]
+    wrapped[tag] = ({ children, ...props }) => <Base {...props}>{arabicChildren(children)}</Base>
+  }
+  return wrapped as MDXComponents
+}
+
+/**
  * One legal document: the landing page's nav and footer, the title, the date
  * of the text, the draft banner while LEGAL_DRAFT holds, the text from its MDX
  * file, and the contents beside it on wide screens. The language switch in
@@ -134,7 +151,7 @@ export async function LegalPage({ doc, params }: { doc: LegalDoc; params: Promis
               </header>
 
               <div className="mt-12 text-base leading-7 text-[color:var(--l-fg-2)] sm:text-[17px] sm:leading-[1.75]">
-                <Text components={prose} />
+                <Text components={proseFor(locale)} />
               </div>
             </article>
             <DocsToc />
