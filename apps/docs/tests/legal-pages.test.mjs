@@ -96,17 +96,20 @@ describe("legal pages", () => {
     expect(read("app/[locale]/docs/layout.tsx")).toContain("<DocsFooter />")
   })
 
-  test("names every page in both languages, the Imprint «بيانات الشركة» in Arabic", () => {
+  test("names every page in both languages, and the footer uses the page names", () => {
     for (const locale of locales) {
       const legal = JSON.parse(read(`messages/${locale}.json`)).legal
       for (const doc of legalDocs) {
-        for (const key of ["title", "link", "meta", "description"]) expect(legal[doc][key]).toBeString()
+        for (const key of ["title", "meta", "description"]) expect(legal[doc][key]).toBeString()
       }
       expect(legal.lastUpdated).toContain("{date}")
       expect(legal.draft.title).toBeString()
     }
-    expect(JSON.parse(read("messages/en.json")).legal.imprint.title).toBe("Imprint")
-    expect(JSON.parse(read("messages/ar.json")).legal.imprint.title).toBe("بيانات الشركة")
+    // The footer names each page by its title, the same words as the H1.
+    const titles = (locale) => legalDocs.map((doc) => JSON.parse(read(`messages/${locale}.json`)).legal[doc].title)
+    expect(titles("en")).toEqual(["Terms of Service", "License Agreement", "Refund and Withdrawal Policy", "Privacy Policy", "Imprint"])
+    expect(titles("ar")).toEqual(["شروط الخدمة", "اتفاقية الترخيص", "سياسة الاسترجاع والانسحاب", "سياسة الخصوصية", "بيانات الشركة"])
+    expect(read("components/legal-links.tsx")).toContain("{t(`${doc}.title`)}")
   })
 
   test("writes the date with Western digits in both languages", () => {

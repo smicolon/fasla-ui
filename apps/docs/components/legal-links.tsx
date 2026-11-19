@@ -23,7 +23,7 @@ export function LegalLinks({ className }: { className?: string }) {
           href={legalPath(doc, locale)}
           className="rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {t(`${doc}.link`)}
+          {t(`${doc}.title`)}
         </Link>
       ))}
     </nav>
