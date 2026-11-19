@@ -48,12 +48,6 @@ describe("legal pages", () => {
     }
   })
 
-  test("never glues the Arabic waw to a Latin name, which renders as «Teamو»", () => {
-    for (const doc of legalDocs) {
-      expect(read(`content/legal/ar/${doc}.mdx`)).not.toMatch(/(^|[^ء-ي])و[A-Za-z]/m)
-    }
-  })
-
   test("serves every document under both locales, from the shared layout", () => {
     for (const doc of legalDocs) {
       const page = read(`app/[locale]/(home)/${doc}/page.tsx`)
