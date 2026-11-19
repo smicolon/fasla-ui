@@ -37,6 +37,13 @@ export async function legalMetadata(
   }
 }
 
+/**
+ * The banner's text in light mode: the warning amber mixed toward the
+ * foreground, so it reads at more than 4.5:1 on the soft amber ground (plain
+ * --warning is about 3.2:1). Dark mode keeps the Alert's own colour.
+ */
+const draftInk = "text-[color:color-mix(in_oklch,var(--warning)_55%,var(--foreground))] dark:text-warning"
+
 /** The page's own classes for what the MDX renders, so a text file needs no markup. */
 const prose: MDXComponents = {
   h2: ({ className, ...props }) => (
@@ -120,8 +127,8 @@ export async function LegalPage({ doc, params }: { doc: LegalDoc; params: Promis
                 </p>
                 {LEGAL_DRAFT && (
                   <Alert variant="warning" type="soft" className="mt-8">
-                    <AlertTitle>{t("draft.title")}</AlertTitle>
-                    <AlertDescription>{t("draft.description")}</AlertDescription>
+                    <AlertTitle className={draftInk}>{t("draft.title")}</AlertTitle>
+                    <AlertDescription className={draftInk}>{t("draft.description")}</AlertDescription>
                   </Alert>
                 )}
               </header>
