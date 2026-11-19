@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { routes, SITE_URL, localisedPath } from "@/lib/seo-routes"
 import { locales } from "@/i18n/routing"
+import { LEGAL_DRAFT, legalDocs, legalPath } from "@/lib/legal"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Every canonical route exists once per locale, so each gets its own entry.
@@ -10,8 +11,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   )
 
+  // The legal pages join the sitemap once their texts are approved; while
+  // they are drafts they are noindex and kept out.
+  const legal = LEGAL_DRAFT
+    ? []
+    : locales.flatMap((locale) =>
+        legalDocs.map((doc) => ({ url: new URL(legalPath(doc, locale), SITE_URL).toString() })),
+      )
+
   return [
     ...localised,
+    ...legal,
     // Storybook is copied in at build time and is not part of the locale tree.
     { url: new URL("/components/", SITE_URL).toString() },
   ]

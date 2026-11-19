@@ -3403,5 +3403,43 @@
         "fallback": "We couldn't save your address here. Write to us instead and we'll add you:"
       }
     }
+  },
+  "legal": {
+    "nav": "Legal",
+    "lastUpdated": "Last updated {date}",
+    "draft": {
+      "title": "Draft for review",
+      "description": "Not in force until approved. Items marked CONFIRM are still open."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "link": "Terms of Service",
+      "meta": "Terms of Service | Fasla",
+      "description": "The terms for your Fasla account, the dashboard, and the Fasla Pro and Fasla Team licenses."
+    },
+    "license": {
+      "title": "License Agreement",
+      "link": "License",
+      "meta": "License Agreement | Fasla",
+      "description": "What you may do with the Fasla Pro and Fasla Team blocks, templates and Figma file."
+    },
+    "refund": {
+      "title": "Refund and Withdrawal Policy",
+      "link": "Refunds",
+      "meta": "Refund and Withdrawal Policy | Fasla",
+      "description": "When Fasla refunds a purchase, and the right of withdrawal for consumers in the EU, EEA and UK."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "link": "Privacy",
+      "meta": "Privacy Policy | Fasla",
+      "description": "What personal data Fasla keeps, why, who receives it, for how long, and your rights."
+    },
+    "imprint": {
+      "title": "Imprint",
+      "link": "Imprint",
+      "meta": "Imprint | Fasla",
+      "description": "The company behind Fasla: Smicolon GmbH, its address, register and contacts."
+    }
   }
 }
