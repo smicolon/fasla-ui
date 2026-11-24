@@ -18,7 +18,9 @@ describe("Fasla Pro showcase", () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order)
   })
 
-  test("links only to the Coming soon page", () => {
+  // The block cards follow the Install blocks page's switch (links.ts); the
+  // template cards go to Coming soon. Nothing links into /docs/ by a literal path.
+  test("links only through landingLinks: Coming soon, or the Install blocks page via its switch", () => {
     for (const source of [showcase, rail]) {
       expect(source.match(/href=\{landingLinks\.(blocks|templates)\(locale\)\}/g)?.length ?? 0).toBeGreaterThan(0)
       expect(source).not.toMatch(/href=\{?["`'][^"`']*\/docs\//)

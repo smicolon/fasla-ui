@@ -11,8 +11,9 @@ import { SectionHead, Stroked } from "./section-head"
 /**
  * The Fasla Pro showcase on the home page: the block families and the
  * templates, shown as pictures. The blocks and templates themselves are part
- * of Fasla Pro and are not in this repository; every card opens the Coming
- * soon page.
+ * of Fasla Pro and are not in this repository; every template card opens the
+ * Coming soon page, and the block cards and "Browse all blocks" open the
+ * Install blocks page once its launch switch is on (links.ts).
  *
  * Each picture exists per language and theme in public/landing/pro/, named
  * `<section>-<item>-<en|ar>-<light|dark>.webp`. The language is chosen on the

@@ -1,11 +1,14 @@
+import { blocksLink } from "@/lib/pro-install-page"
+
 /** The Coming soon page, for what is announced but not out yet. */
 const comingSoon = (locale: string) => `/${locale}/coming-soon/`
 
 /**
  * Every destination the landing page links to, in one place.
  *
- * `blocks`, `templates`, `pro` and `team` go to the Coming soon page: the
- * blocks and templates are part of Fasla Pro, and there is no checkout yet.
+ * `templates`, `pro` and `team` go to the Coming soon page: the templates are
+ * part of Fasla Pro, and there is no checkout yet. `blocks` goes there too
+ * until the Install blocks page's launch switch is on, then to that page.
  * `components` points at the first component page: there is no components
  * index yet.
  * Change them here and every link on the page follows.
@@ -14,7 +17,9 @@ export const landingLinks = {
   docs: (locale: string) => `/${locale}/docs/`,
   components: (locale: string) => `/${locale}/docs/components/button/`,
   comingSoon,
-  blocks: comingSoon,
+  // The switch is tested here, inline, so the bundler folds it (see
+  // lib/pro-install-page.ts).
+  blocks: (locale: string) => blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"),
   templates: comingSoon,
   pro: comingSoon,
   team: comingSoon,

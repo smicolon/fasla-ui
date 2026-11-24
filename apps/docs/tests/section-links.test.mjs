@@ -43,12 +43,12 @@ describe("Top-level section links", () => {
     }
   })
 
-  // Home page links that are not the header or footer (the showcase) still use
-  // landingLinks.blocks.
+  // Blocks leads there until the Install blocks page's switch is on (the tests
+  // run without it; pro-install-page.test.mjs covers both states).
   test("Blocks and templates lead to the Coming soon page, in both languages", async () => {
     const { landingLinks } = await import("../app/[locale]/(home)/_components/links")
     for (const locale of ["en", "ar"]) {
-      expect(landingLinks.blocks(locale)).toBe(`/${locale}/coming-soon/`)
+      expect(landingLinks.blocks(locale)).toBe(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? `/${locale}/docs/blocks/install/` : `/${locale}/coming-soon/`)
       expect(landingLinks.templates(locale)).toBe(`/${locale}/coming-soon/`)
     }
   })

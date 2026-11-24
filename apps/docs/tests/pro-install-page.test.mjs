@@ -251,8 +251,36 @@ describe("Install blocks page: the landing header and footer Blocks link", () =>
     ])
   })
 
-  test("the showcase's own links are not part of this change", () => {
-    expect(read("app/[locale]/(home)/_components/pro-showcase.tsx")).toContain("landingLinks.blocks(locale)")
+  // The Pro section of the home page: the 14 block cards and "Browse all
+  // blocks" all go through landingLinks.blocks, so they follow the switch too.
+  // The template rail keeps landingLinks.templates.
+  test("the Pro section's block links go through landingLinks.blocks, which follows the switch", () => {
+    const links = read("app/[locale]/(home)/_components/links.ts")
+    expect(links).toContain('blocks: (locale: string) => blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1")')
+    const showcase = read("app/[locale]/(home)/_components/pro-showcase.tsx")
+    // One in the card map (14 cards), one on the "Browse all blocks" button.
+    expect(showcase.match(/href=\{landingLinks\.blocks\(locale\)\}/g)).toHaveLength(2)
+    expect(showcase).toMatch(/<Link href=\{landingLinks\.blocks\(locale\)\}>\s*\{t\("all"\)\}/)
+    expect(read("app/[locale]/(home)/_components/pro-template-rail.tsx")).not.toContain("landingLinks.blocks")
+  })
+
+  const SHOWCASE_SNIPPET = `
+    const { landingLinks } = await import("./app/[locale]/(home)/_components/links.ts")
+    console.log(JSON.stringify(["en", "ar"].map((l) => ({ blocks: landingLinks.blocks(l), templates: landingLinks.templates(l), pro: landingLinks.pro(l), team: landingLinks.team(l) }))))
+  `
+
+  test("switch off: landingLinks.blocks is Coming soon, as today", () => {
+    for (const value of [undefined, "", "0", "true"]) {
+      expect(withSwitch(value, SHOWCASE_SNIPPET)).toEqual(
+        ["en", "ar"].map((l) => ({ blocks: `/${l}/coming-soon/`, templates: `/${l}/coming-soon/`, pro: `/${l}/coming-soon/`, team: `/${l}/coming-soon/` })),
+      )
+    }
+  })
+
+  test("switch on: landingLinks.blocks is the Install blocks page; templates, pro and team stay on Coming soon", () => {
+    expect(withSwitch("1", SHOWCASE_SNIPPET)).toEqual(
+      ["en", "ar"].map((l) => ({ blocks: `/${l}/docs/blocks/install/`, templates: `/${l}/coming-soon/`, pro: `/${l}/coming-soon/`, team: `/${l}/coming-soon/` })),
+    )
   })
 })
 
