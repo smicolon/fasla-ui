@@ -51,15 +51,15 @@ describe("legal pages", () => {
     }
   })
 
-  test("heads the Imprint tables with what they hold, the phone in its own row", () => {
+  test("heads the Imprint tables with what they hold, with no phone row", () => {
     const en = read("content/legal/en/imprint.mdx")
     const ar = read("content/legal/ar/imprint.mdx")
     expect(en).toContain("| Company data | Details |")
     expect(en).toContain("| Contact | Details |")
     expect(ar).toContain("| بيانات الشركة | التفاصيل |")
     expect(ar).toContain("| وسيلة التواصل | التفاصيل |")
-    expect(en).toMatch(/^\| Phone \| .+ \|$/m)
-    expect(ar).toMatch(/^\| الهاتف \| .+ \|$/m)
+    expect(en).not.toMatch(/^\| Phone \|/m)
+    expect(ar).not.toMatch(/^\| الهاتف \|/m)
   })
 
   test("isolates Latin addresses and spaces a glued waw in Arabic text, without touching the files", async () => {
