@@ -33,7 +33,10 @@ describe("legal pages", () => {
         expect(text).toMatch(/^## /m)
         // The reviewer's preamble stays out of the page; the banner says it is a draft.
         expect(text).not.toMatch(/Status: draft for review|النسخة العربية|Related documents/)
+        // The review markers stay out of the public text; the open points are tracked outside the repo.
+        expect(text).not.toMatch(/CONFIRM|للتأكيد|Items marked/)
       }
+      expect(JSON.stringify(JSON.parse(read(`messages/${locale}.json`)).legal)).not.toMatch(/CONFIRM|للتأكيد/)
     }
   })
 

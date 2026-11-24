@@ -3409,7 +3409,7 @@
     "lastUpdated": "Last updated {date}",
     "draft": {
       "title": "Draft for review",
-      "description": "Not in force until approved. Items marked CONFIRM are still open."
+      "description": "Not in force until approved."
     },
     "terms": {
       "title": "Terms of Service",
@@ -3419,7 +3419,7 @@
     "license": {
       "title": "License Agreement",
       "meta": "License Agreement | Fasla",
-      "description": "What you may do with the Fasla Pro and Fasla Team blocks, templates and Figma file."
+      "description": "What you may do with the Fasla Pro and Fasla Team blocks and templates."
     },
     "refund": {
       "title": "Refund and Withdrawal Policy",
