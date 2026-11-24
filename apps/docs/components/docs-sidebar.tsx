@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { cn } from "@/lib/utils"
-import { componentRouteGroups, routeText } from "@/lib/seo-routes"
+import { blocksRoutes, componentRouteGroups, routeText } from "@/lib/seo-routes"
 import type { Locale } from "@/i18n/routing"
 
 /** Category keys as they appear in seo-routes, mapped to message keys. */
@@ -77,6 +77,28 @@ function DocsNav() {
             ))}
           </ul>
         </div>
+
+        {/* The Blocks section is behind the launch-day switch
+            (lib/pro-install-page.ts): while it is off there are no routes and
+            no section at all. */}
+        {blocksRoutes.length > 0 && (
+          <div className="space-y-2">
+            <h4 className="text-sm font-semibold text-foreground">{t("blocks")}</h4>
+            <ul className="space-y-1">
+              {blocksRoutes.map((route) => (
+                <li key={route.path}>
+                  <Link
+                    href={p(route.path)}
+                    aria-current={isActive(route.path) ? "page" : undefined}
+                    className={linkClass(isActive(route.path))}
+                  >
+                    {routeText(route, locale).h1}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {groups.map((group) => (
           <div key={group.category} className="space-y-2">

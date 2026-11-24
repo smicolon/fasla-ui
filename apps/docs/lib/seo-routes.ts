@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { locales, defaultLocale, type Locale } from "@/i18n/routing"
 import { registryCounts } from "@/lib/registry"
+import { PRO_INSTALL_PAGE, PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 
 export const SITE_URL = "https://fasla.smicolon.com"
 
@@ -43,9 +44,20 @@ type ComponentRoute = {
   ar?: { title: string; description: string; h1: string }
 }
 
-export type SeoRoute = CoreRoute | ComponentRoute
+/** A page of the docs' Blocks section. Its body is Arabic on /ar. */
+type BlocksRoute = {
+  kind: "blocks"
+  path: `/docs/blocks/${string}/`
+  title: string
+  description: string
+  h1: string
+  ar: { title: string; description: string; h1: string }
+}
 
-export const routes = [
+export type SeoRoute = CoreRoute | ComponentRoute | BlocksRoute
+
+/** Every route the site can have; `routes` below is the ones this build publishes. */
+const catalogue = [
   {
     kind: "core",
     path: "/",
@@ -700,11 +712,43 @@ export const routes = [
   },
 ] as const satisfies readonly SeoRoute[]
 
-export type RoutePath = (typeof routes)[number]["path"]
+const proInstallRoute = {
+  // The Blocks section and this page are behind the launch-day switch
+  // (lib/pro-install-page.ts). The sidebar names the page "Install blocks";
+  // its heading is "Install Fasla Pro".
+  kind: "blocks",
+  path: PRO_INSTALL_PATH,
+  title: "Install Fasla Pro blocks in your shadcn/ui project | Fasla",
+  description:
+    "Install Fasla Pro blocks and templates into a new or existing shadcn/ui project with one command, using your registry token.",
+  h1: "Install blocks",
+  ar: {
+    title: "ثبّت كتل فاصلة Pro في مشروع shadcn/ui | فاصلة",
+    description:
+      "ثبّت كتل فاصلة Pro وقوالبها في مشروع shadcn/ui جديد أو قائم بأمر واحد، باستخدام رمز السجل الخاص بك.",
+    h1: "تثبيت الكتل",
+  },
+} as const satisfies BlocksRoute
+
+type CatalogueRoute = (typeof catalogue)[number] | typeof proInstallRoute
+
+/**
+ * The routes this build publishes: the sitemap, the metadata and the sidebar
+ * read these. The Blocks section is left out while its switch is off; the
+ * switch is a build-time constant, so the route is not in the bundle either.
+ */
+export const routes: readonly CatalogueRoute[] = PRO_INSTALL_PAGE ? [...catalogue, proInstallRoute] : catalogue
+
+export type RoutePath = CatalogueRoute["path"]
 
 export const componentRoutes = routes.filter(
-  (route): route is Extract<(typeof routes)[number], { kind: "component" }> =>
+  (route): route is Extract<CatalogueRoute, { kind: "component" }> =>
     route.kind === "component"
+)
+
+/** The Blocks section's pages, empty while its switch is off. */
+export const blocksRoutes = routes.filter(
+  (route): route is Extract<CatalogueRoute, { kind: "blocks" }> => route.kind === "blocks"
 )
 
 /** The catalogue by category, for the docs landing and sidebar. */

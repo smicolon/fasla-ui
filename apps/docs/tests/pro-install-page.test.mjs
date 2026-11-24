@@ -1,0 +1,192 @@
+import { describe, expect, test } from "bun:test"
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+import { spawnSync } from "node:child_process"
+import path from "node:path"
+
+const docsRoot = path.resolve(import.meta.dir, "..")
+const read = (file) => readFileSync(path.join(docsRoot, file), "utf8")
+const PAGE_DIR = "app/[locale]/docs/blocks/install"
+const PAGE = `${PAGE_DIR}/page.pro.tsx`
+const PATH = "/docs/blocks/install/"
+
+function keys(value, prefix = "") {
+  if (typeof value === "string") return [prefix]
+  return Object.entries(value).flatMap(([k, v]) => keys(v, prefix ? `${prefix}.${k}` : k))
+}
+
+/** Runs a snippet in a fresh Bun process, so the switch is read at import time. */
+function withSwitch(value, code) {
+  const env = { ...process.env, NODE_ENV: "production" }
+  if (value === undefined) delete env.NEXT_PUBLIC_PRO_INSTALL_PAGE
+  else env.NEXT_PUBLIC_PRO_INSTALL_PAGE = value
+  const result = spawnSync("bun", ["-e", code], { cwd: docsRoot, env, encoding: "utf8" })
+  if (result.status !== 0) throw new Error(result.stderr)
+  return JSON.parse(result.stdout.trim().split("\n").at(-1))
+}
+
+const ROUTES_SNIPPET = `
+  const { routes, blocksRoutes } = await import("./lib/seo-routes.ts")
+  const { default: sitemap } = await import("./app/sitemap.ts")
+  console.log(JSON.stringify({
+    routes: routes.map((r) => r.path),
+    blocks: blocksRoutes.map((r) => ({ path: r.path, h1: r.h1, ar: r.ar.h1 })),
+    sitemap: sitemap().map((e) => e.url),
+  }))
+`
+
+// The page stays hidden until launch day: one build-time switch,
+// NEXT_PUBLIC_PRO_INSTALL_PAGE, hides the page and the whole Blocks section.
+describe("Install blocks page: the launch-day switch", () => {
+  test("with the switch off, the route, the Blocks section and the sitemap entries are gone", () => {
+    for (const value of [undefined, "", "0", "true"]) {
+      const out = withSwitch(value, ROUTES_SNIPPET)
+      expect(out.routes).not.toContain(PATH)
+      expect(out.blocks).toEqual([])
+      expect(out.sitemap.filter((url) => url.includes("/docs/blocks/"))).toEqual([])
+    }
+  })
+
+  test("with the switch at 1, the page is a normal route in both languages", () => {
+    const out = withSwitch("1", ROUTES_SNIPPET)
+    expect(out.routes).toContain(PATH)
+    expect(out.blocks).toEqual([{ path: PATH, h1: "Install blocks", ar: "تثبيت الكتل" }])
+    expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/blocks/install/")
+    expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/blocks/install/")
+  })
+
+  test("next.config builds the page file only in dev or with the switch at 1", async () => {
+    const { proInstallPageEnabled, default: config } = await import("../next.config.mjs")
+    const { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } = await import("next/constants.js")
+
+    expect(proInstallPageEnabled(PHASE_PRODUCTION_BUILD, {})).toBe(false)
+    expect(proInstallPageEnabled(PHASE_PRODUCTION_BUILD, { NEXT_PUBLIC_PRO_INSTALL_PAGE: "0" })).toBe(false)
+    expect(proInstallPageEnabled(PHASE_PRODUCTION_BUILD, { NEXT_PUBLIC_PRO_INSTALL_PAGE: "true" })).toBe(false)
+    expect(proInstallPageEnabled(PHASE_PRODUCTION_BUILD, { NEXT_PUBLIC_PRO_INSTALL_PAGE: "1" })).toBe(true)
+    expect(proInstallPageEnabled(PHASE_DEVELOPMENT_SERVER, {})).toBe(true)
+
+    // The dev server always lists the extension, so the page can be reviewed,
+    // and inlines the switch as a constant for the sidebar and the sitemap.
+    expect(config(PHASE_DEVELOPMENT_SERVER).pageExtensions).toContain("pro.tsx")
+    expect(config(PHASE_DEVELOPMENT_SERVER).env.NEXT_PUBLIC_PRO_INSTALL_PAGE).toBe("1")
+    // The other extensions never change.
+    expect(config(PHASE_PRODUCTION_BUILD).pageExtensions).toEqual(
+      expect.arrayContaining(["js", "jsx", "mdx", "ts", "tsx"]),
+    )
+  })
+
+  test("the page is the one file under the Blocks route, and it is not a plain page.tsx", () => {
+    expect(statSync(path.join(docsRoot, PAGE)).isFile()).toBe(true)
+    expect(readdirSync(path.join(docsRoot, PAGE_DIR))).toEqual(["page.pro.tsx"])
+    expect(existsSync(path.join(docsRoot, PAGE_DIR, "page.tsx"))).toBe(false)
+  })
+
+  test("the sidebar draws the Blocks section only from the switched routes", () => {
+    const sidebar = read("components/docs-sidebar.tsx")
+    expect(sidebar).toContain("blocksRoutes.length > 0 &&")
+    expect(sidebar).toContain('t("blocks")')
+    // Blocks comes right after Getting started.
+    expect(sidebar.indexOf("blocksRoutes.length > 0")).toBeGreaterThan(sidebar.indexOf('t("gettingStarted")'))
+    expect(sidebar.indexOf("blocksRoutes.length > 0")).toBeLessThan(sidebar.indexOf("groups.map("))
+  })
+
+  test("the page's text never ships to the browser: the layout drops it from the client messages", async () => {
+    const { clientMessages } = await import("../lib/pro-install-page.ts")
+    const en = JSON.parse(read("messages/en.json"))
+    const client = clientMessages(en)
+    expect(client.docs).not.toHaveProperty("blocksInstall")
+    expect(client.docs.sidebar).toEqual(en.docs.sidebar)
+    expect(Object.keys(client.docs)).toHaveLength(Object.keys(en.docs).length - 1)
+    expect(en.docs).toHaveProperty("blocksInstall")
+    expect(read("app/[locale]/layout.tsx")).toContain("clientMessages(await getMessages())")
+  })
+
+  test("the switch module reads the documented variable", () => {
+    const flag = read("lib/pro-install-page.ts")
+    expect(flag).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"')
+    expect(flag).toContain(`"${PATH}"`)
+  })
+})
+
+describe("Install blocks page: content", () => {
+  const page = read(PAGE)
+  const en = JSON.parse(read("messages/en.json"))
+  const ar = JSON.parse(read("messages/ar.json"))
+
+  test("every message exists in English and Arabic", () => {
+    expect(keys(ar.docs.blocksInstall).sort()).toEqual(keys(en.docs.blocksInstall).sort())
+    expect(en.docs.sidebar.blocks).toBe("Blocks")
+    expect(ar.docs.sidebar.blocks).toBe("الكتل")
+  })
+
+  test("uses the tested commands and the real example block and template", () => {
+    for (const line of [
+      'const EXAMPLE_BLOCK = "navbar-default"',
+      'const EXAMPLE_TEMPLATE = "mahaam"',
+      '"npx @smicolon/fasla-ui@latest init"',
+      "https://pro.fasla.smicolon.com/r/{name}.json",
+      '"Authorization": "Bearer \\${FASLA_PRO_TOKEN}"',
+      '"FASLA_PRO_TOKEN=fpro_…"',
+      "npx shadcn@latest add @fasla-pro/${EXAMPLE_BLOCK}",
+      "npx shadcn@latest add @fasla-pro/${EXAMPLE_TEMPLATE}",
+      "${ADD_BLOCK} --yes --overwrite",
+      '"npx shadcn@latest add https://fasla.smicolon.com/r/theme-base.json"',
+      `'git add -A && git commit -m "Before Fasla Pro"'`,
+    ]) {
+      expect(page).toContain(line)
+    }
+  })
+
+  test("shows every command in the shared code block with its copy button", () => {
+    expect(page).toContain('import { CodeBlock } from "@/components/component-preview"')
+    expect(page).not.toContain("<pre")
+    expect(page.match(/<CodeBlock language=/g)).toHaveLength(9)
+  })
+
+  test("the Next.js 16 font note sits after the theme step, with the tested line", () => {
+    for (const messages of [en, ar]) {
+      const note = messages.docs.blocksInstall.existing.font
+      expect(note).toContain("<code>shadcn init</code>")
+      expect(note).toContain("<code>--font-sans: var(--font-sans);</code>")
+      expect(note).toContain("<code>--font-sans: var(--font-geist-sans);</code>")
+      expect(note).toContain("<code>app/globals.css</code>")
+      expect(note).toContain("Next.js 16")
+    }
+    expect(en.docs.blocksInstall.new).not.toHaveProperty("font")
+    expect(page.indexOf('"existing.font"')).toBeGreaterThan(page.indexOf('"existing.theme"'))
+    expect(page.indexOf('"existing.font"')).toBeLessThan(page.indexOf('"existing.registry"'))
+  })
+
+  test("templates are installable: the template section is there, the old limit is gone", () => {
+    expect(en.docs.blocksInstall.template.title).toBe("Install a template")
+    expect(ar.docs.blocksInstall.template.title).toBe("تثبيت قالب")
+    expect(en.docs.blocksInstall.template.photos).toBe(
+      "The template’s sample photos are loaded from Fasla’s server (assets.smicolon.com). Before you go live, replace them with your own photos or host them yourself.",
+    )
+    expect(ar.docs.blocksInstall.template.photos).toBe(
+      "تُحمَّل الصور التجريبية للقالب من خادم فاصلة (assets.smicolon.com). قبل النشر، استبدلها بصورك أو استضفها بنفسك.",
+    )
+    expect(Object.keys(en.docs.blocksInstall.limits)).toEqual(["title", "monorepo"])
+    const all = JSON.stringify([en.docs.blocksInstall, ar.docs.blocksInstall])
+    expect(all).not.toMatch(/not available through the registry|غير متاحة عبر السجل|ship no images|من دون صور/)
+  })
+})
+
+// The site writes the American spelling.
+describe("Spelling: license", () => {
+  test("no British licence in the docs messages, pages, components or tests", () => {
+    const offenders = []
+    const walk = (dir) => {
+      for (const entry of readdirSync(path.join(docsRoot, dir), { withFileTypes: true })) {
+        const rel = path.join(dir, entry.name)
+        if (entry.isDirectory()) walk(rel)
+        else if (/\.(json|tsx?|mjs|mdx?)$/.test(entry.name) && /licence/i.test(read(rel))) offenders.push(rel)
+      }
+    }
+    for (const dir of ["messages", "app", "components", "lib"]) walk(dir)
+    // This file names the British spelling on purpose; the other tests must not.
+    for (const file of readdirSync(path.join(docsRoot, "tests"))) {
+      if (file !== "pro-install-page.test.mjs" && /licence/i.test(read(`tests/${file}`))) offenders.push(`tests/${file}`)
+    }
+    expect(offenders).toEqual([])
+  })
+})

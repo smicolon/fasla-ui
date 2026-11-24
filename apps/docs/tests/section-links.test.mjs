@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 
 const docsRoot = path.resolve(import.meta.dir, "..")
@@ -55,8 +55,12 @@ describe("Top-level section links", () => {
     }
   })
 
-  test("adds no blocks or templates route", () => {
-    expect(existsSync(path.join(docsRoot, "app/[locale]/docs/blocks"))).toBe(false)
+  // The one exception is the Install blocks guide, built only when its
+  // launch-day switch is on (page.pro.tsx; see pro-install-page.test.mjs).
+  test("adds no blocks or templates route, apart from the switched Install blocks page", () => {
+    const blocksDir = path.join(docsRoot, "app/[locale]/docs/blocks")
+    const files = readdirSync(blocksDir, { recursive: true }).map(String).sort()
+    expect(files).toEqual(["install", path.join("install", "page.pro.tsx")])
     expect(existsSync(path.join(docsRoot, "app/[locale]/docs/templates"))).toBe(false)
   })
 

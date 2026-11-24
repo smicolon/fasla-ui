@@ -98,6 +98,7 @@
     },
     "sidebar": {
       "gettingStarted": "Getting started",
+      "blocks": "Blocks",
       "primitives": "UI primitives",
       "effects": "Effects",
       "introduction": "Introduction",
@@ -380,6 +381,79 @@
       "inverseFallback": "Both of Fasla’s theme layers add the tokens’ mapping, so a project set up with <code>init</code> already has it. When your theme doesn’t set the tokens, each falls back to your page colours, swapped: <code>foreground</code> for the surface, <code>background</code> for its text. To set your own, define <code>--background-inverse</code>, <code>--foreground-inverse</code> and <code>--muted-foreground-inverse</code> for light and dark.",
       "inverseTailwind4": "Adding the mapping by hand on Tailwind 4: these three lines go in your stylesheet’s <code>@theme inline</code> block.",
       "inverseTailwind3": "On Tailwind 3, these go under <code>theme.extend.colors</code> in <code>tailwind.config</code>:"
+    },
+    "blocksInstall": {
+      "title": "Install Fasla Pro",
+      "lead": "Fasla Pro blocks install into your shadcn/ui project with one command. They are built with Fasla’s free components, which are added to your project automatically.",
+      "requirements": {
+        "title": "Requirements",
+        "body": "Built with React, TypeScript, Tailwind CSS 4 and shadcn/ui. Tested in Next.js 16 and Vite. shadcn 3.0 or newer is required.",
+        "plan": "A Fasla Pro or Team plan and your registry token. Create the token on the License page of your dashboard; it is shown once. Each person on a Team creates their own.",
+        "replace": "Components with the same name as yours (such as Button) are replaced by Fasla’s versions. Commit your changes first.",
+        "internet": "An internet connection is needed to install."
+      },
+      "new": {
+        "title": "New project",
+        "body": "The first step sets Fasla up, so nothing needs replacing and no questions appear.",
+        "init": "1. Set up Fasla (once). It writes <code>components.json</code>, the theme and the helpers.",
+        "registry": "2. Add the Pro registry to <code>components.json</code>, next to the other entries in <code>\"registries\"</code>. Do this after the first step: <code>init</code> rewrites <code>components.json</code>.",
+        "token": "3. Add your registry token to <code>.env.local</code> and keep that file out of git.",
+        "add": "4. Install a block."
+      },
+      "existing": {
+        "title": "Existing shadcn/ui project",
+        "body": "Do not run Fasla’s <code>init</code>: it rewrites <code>components.json</code> and removes the registries you have.",
+        "commit": "1. Commit your changes. Git is your backup: installing a block can replace files you edited.",
+        "theme": "2. Add the Fasla theme (once). It adds the colour tokens (<code>soft</code>, <code>success</code>, <code>warning</code>, <code>info</code>) and the Cairo font. Your brand colours stay.",
+        "font": "Next.js 16: in a project set up with <code>shadcn init</code>, English text can show in a serif font after this step. That command writes <code>--font-sans: var(--font-sans);</code> in <code>app/globals.css</code>. Change the line to <code>--font-sans: var(--font-geist-sans);</code>, then restart the dev server. Fasla’s <code>init</code> writes the right line itself.",
+        "registry": "3. Add the Pro registry entry to <code>components.json</code> and the token to <code>.env.local</code>, exactly as in steps 2 and 3 of the new project.",
+        "add": "4. Install a block. If shadcn asks to replace files such as <code>button.tsx</code>, answer yes: these are the Fasla versions the blocks need."
+      },
+      "template": {
+        "title": "Install a template",
+        "body": "Use the template’s <code>@fasla-pro/</code> name. The blocks and components it uses are added with it.",
+        "folder": "Templates, such as Mahaam, install into <code>components/templates/</code>.",
+        "photos": "The template’s sample photos are loaded from Fasla’s server (assets.smicolon.com). Before you go live, replace them with your own photos or host them yourself.",
+        "pause": "The template has its own pause button for its motion, in the navbar."
+      },
+      "ci": {
+        "title": "Install in CI",
+        "body": "In CI always use <code>--yes --overwrite</code>. Without <code>--overwrite</code>, shadcn can stop halfway after writing one file and still exit with success, so a build can be green with a block missing. The flag replaces files that have the same name."
+      },
+      "notes": {
+        "title": "Notes",
+        "button": "Answering no to the overwrite question for <code>button.tsx</code> breaks the project: Pro blocks use Fasla’s Button.",
+        "baseUi": "If your project uses Base UI and your code calls Button with <code>render</code> or <code>nativeButton</code>, change those calls to <code>asChild</code>.",
+        "rerun": "Running <code>add</code> again for a block asks before it replaces files. If you answer yes, edits you made to those files are lost, so commit first.",
+        "https": "Use https only. If a token was ever sent over http, rotate it on the License page.",
+        "offline": "With no internet the install stops with a clear message and writes no files."
+      },
+      "trouble": {
+        "title": "If something goes wrong",
+        "message": "Message",
+        "meaning": "What it means",
+        "action": "What to do",
+        "noEnv": {
+          "meaning": "shadcn found no token",
+          "action": "Add <code>FASLA_PRO_TOKEN</code> to <code>.env.local</code>, or export it in your terminal"
+        },
+        "missing": {
+          "meaning": "The request had no token",
+          "action": "Check the <code>Authorization</code> header in <code>components.json</code>"
+        },
+        "invalid": {
+          "meaning": "The token is wrong or was revoked",
+          "action": "Copy it again from the License page, or rotate it"
+        },
+        "https": {
+          "meaning": "The request used http",
+          "action": "Use the https address; rotate the token if it went over http"
+        }
+      },
+      "limits": {
+        "title": "Known limits",
+        "monorepo": "A monorepo where the components live in a shared package is not supported yet."
+      }
     },
     "propsTable": {
       "prop": "Prop",

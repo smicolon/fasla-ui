@@ -8,6 +8,7 @@ import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { ThemeProvider } from "@/components/theme-provider"
 import { locales, localeDirection, type Locale } from "@/i18n/routing"
+import { clientMessages } from "@/lib/pro-install-page"
 
 // Brand V2.5 §14 — the Arabic face. Geist carries no Arabic glyphs, so Arabic
 // surfaces are set in Cairo. Loaded only for the locales that need it.
@@ -36,7 +37,8 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale)
-  const messages = await getMessages()
+  // The Install blocks page's text stays on the server (lib/pro-install-page.ts).
+  const messages = clientMessages(await getMessages())
   const dir = localeDirection[locale as Locale]
 
   return (
