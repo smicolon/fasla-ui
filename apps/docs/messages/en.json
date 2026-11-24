@@ -414,7 +414,7 @@
         "body": "Use the template’s <code>@fasla-pro/</code> name. The blocks and components it uses are added with it.",
         "folder": "Templates, such as Mahaam, install into <code>components/templates/</code>.",
         "photos": "The template’s sample photos are loaded from Fasla’s server (assets.smicolon.com). Before you go live, replace them with your own photos or host them yourself.",
-        "pause": "The template has its own pause button for its motion, in the navbar."
+        "pause": "The template has its own pause button for its motion: in the navbar, and in the menu on a phone."
       },
       "ci": {
         "title": "Install in CI",

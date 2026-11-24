@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { getLocale, getTranslations } from "next-intl/server"
 import { LegalLinks } from "@/components/legal-links"
+import { blocksLink } from "@/lib/pro-install-page"
 import { FaslaMark } from "./fasla-mark"
 import { landingLinks } from "./links"
 import { Lockup } from "./lockup"
@@ -16,6 +17,8 @@ export async function LandingFooter() {
   const locale = await getLocale()
   const t = await getTranslations("landing.footer")
   const tn = await getTranslations("landing.nav")
+  // Coming soon until the Install blocks page's launch switch is on.
+  const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1")
 
   // The rule sits on <footer>, outside .l-wrap, so it runs edge to edge.
   return (
@@ -38,7 +41,7 @@ export async function LandingFooter() {
             <Link href={landingLinks.components(locale)} className={footLink}>
               {tn("components")}
             </Link>
-            <Link href={landingLinks.blocks(locale)} className={footLink}>
+            <Link href={blocksHref} className={footLink}>
               {tn("blocks")}
             </Link>
             <Link href={landingLinks.templates(locale)} className={footLink}>

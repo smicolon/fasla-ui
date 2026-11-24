@@ -207,6 +207,64 @@ describe("Install blocks page: the docs header's Blocks link", () => {
   })
 })
 
+// The home page's header and the footer (shared by the home and Coming soon
+// pages) follow the same switch as the docs header: Coming soon while it is
+// off, the Install blocks page once it is on. "Templates" never changes.
+describe("Install blocks page: the landing header and footer Blocks link", () => {
+  const FILES = ["app/[locale]/(home)/_components/landing-nav.tsx", "app/[locale]/(home)/_components/landing-footer.tsx"]
+
+  test("both are tied to the switch through blocksLink, written inline", () => {
+    for (const file of FILES) {
+      const source = read(file)
+      expect(source, file).toContain('const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1")')
+      expect(source, file).not.toMatch(/landingLinks\.blocks\(/)
+      expect(source, file).toMatch(/href=\{blocksHref\}/)
+    }
+    expect(read(FILES[0])).toContain('{ href: blocksHref, label: t("blocks") }')
+  })
+
+  test("Templates stays on Coming soon in both", () => {
+    for (const file of FILES) expect(read(file), file).toMatch(/landingLinks\.templates\(locale\)/)
+    expect(read(FILES[0])).toContain('{ href: landingLinks.templates(locale), label: t("templates") }')
+  })
+
+  const LANDING_SNIPPET = `
+    const { blocksLink } = await import("./lib/pro-install-page.ts")
+    const { landingLinks } = await import("./app/[locale]/(home)/_components/links.ts")
+    const on = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
+    console.log(JSON.stringify(["en", "ar"].map((l) => ({ blocks: blocksLink(l, on), templates: landingLinks.templates(l) }))))
+  `
+
+  test("switch off: Blocks and Templates both open Coming soon, as today", () => {
+    for (const value of [undefined, "", "0", "true"]) {
+      expect(withSwitch(value, LANDING_SNIPPET)).toEqual([
+        { blocks: "/en/coming-soon/", templates: "/en/coming-soon/" },
+        { blocks: "/ar/coming-soon/", templates: "/ar/coming-soon/" },
+      ])
+    }
+  })
+
+  test("switch on: Blocks opens the Install blocks page, Templates stays on Coming soon", () => {
+    expect(withSwitch("1", LANDING_SNIPPET)).toEqual([
+      { blocks: "/en/docs/blocks/install/", templates: "/en/coming-soon/" },
+      { blocks: "/ar/docs/blocks/install/", templates: "/ar/coming-soon/" },
+    ])
+  })
+
+  test("the showcase's own links are not part of this change", () => {
+    expect(read("app/[locale]/(home)/_components/pro-showcase.tsx")).toContain("landingLinks.blocks(locale)")
+  })
+})
+
+describe("Install blocks page: the pause button sentence", () => {
+  test("says the button is in the navbar and, on a phone, in the menu", () => {
+    const en = JSON.parse(read("messages/en.json")).docs.blocksInstall.template.pause
+    const ar = JSON.parse(read("messages/ar.json")).docs.blocksInstall.template.pause
+    expect(en).toBe("The template has its own pause button for its motion: in the navbar, and in the menu on a phone.")
+    expect(ar).toBe("في القالب زر خاص لإيقاف حركته: في شريط التنقل، وفي القائمة على الهاتف.")
+  })
+})
+
 describe("Install blocks page: Arabic wording", () => {
   const ar = JSON.parse(read("messages/ar.json")).docs.blocksInstall
   const text = JSON.stringify(ar)

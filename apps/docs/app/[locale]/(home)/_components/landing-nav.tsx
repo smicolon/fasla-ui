@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 import { Button } from "@fasla-ui/ui/button/button"
 import { MobileMenuButton, MobileMenuPanel, useMobileMenu } from "@/components/mobile-menu"
+import { blocksLink } from "@/lib/pro-install-page"
 import { cn } from "@/lib/utils"
 import { MoonIcon, SunIcon } from "./icons"
 import { Lockup } from "./lockup"
@@ -30,6 +31,8 @@ export function LandingNav() {
   const { flip } = useLocaleFlip()
   const { resolvedTheme, setTheme } = useTheme()
   const themeLabel = useThemeActionLabel()
+  // Coming soon until the Install blocks page's launch switch is on.
+  const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1")
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background">
@@ -49,7 +52,7 @@ export function LandingNav() {
           <Link href={landingLinks.components(locale)} className={navLink}>
             {t("components")}
           </Link>
-          <Link href={landingLinks.blocks(locale)} className={navLink}>
+          <Link href={blocksHref} className={navLink}>
             {t("blocks")}
           </Link>
           <Link href={landingLinks.templates(locale)} className={navLink}>
@@ -106,7 +109,7 @@ export function LandingNav() {
         links={[
           { href: landingLinks.docs(locale), label: t("docs") },
           { href: landingLinks.components(locale), label: t("components") },
-          { href: landingLinks.blocks(locale), label: t("blocks") },
+          { href: blocksHref, label: t("blocks") },
           { href: landingLinks.templates(locale), label: t("templates") },
           { href: landingLinks.github, label: t("github"), newTab: true },
         ]}

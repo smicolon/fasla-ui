@@ -33,13 +33,18 @@ describe("Top-level section links", () => {
     for (const file of ["app/[locale]/(home)/_components/landing-nav.tsx", "app/[locale]/(home)/_components/landing-footer.tsx"]) {
       const source = read(file)
       const components = count(source, /landingLinks\.components\(locale\)/g)
-      expect(count(source, /landingLinks\.blocks\(locale\)/g), file).toBe(components)
+      // Blocks goes through blocksHref (the Install blocks page's switch; see
+      // pro-install-page.test.mjs): one use in the bar or footer, one more in
+      // the phone menu.
+      expect(count(source, /\bblocksHref\b/g), file).toBe(components + 1)
       expect(count(source, /landingLinks\.templates\(locale\)/g), file).toBe(components)
-      expect(source.indexOf("landingLinks.blocks("), file).toBeGreaterThan(source.indexOf("landingLinks.components"))
-      expect(source.indexOf("landingLinks.templates("), file).toBeGreaterThan(source.indexOf("landingLinks.blocks("))
+      expect(source.indexOf("href={blocksHref}"), file).toBeGreaterThan(source.indexOf("landingLinks.components"))
+      expect(source.indexOf("landingLinks.templates("), file).toBeGreaterThan(source.indexOf("href={blocksHref}"))
     }
   })
 
+  // Home page links that are not the header or footer (the showcase) still use
+  // landingLinks.blocks.
   test("Blocks and templates lead to the Coming soon page, in both languages", async () => {
     const { landingLinks } = await import("../app/[locale]/(home)/_components/links")
     for (const locale of ["en", "ar"]) {
