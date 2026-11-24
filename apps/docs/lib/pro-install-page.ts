@@ -1,17 +1,17 @@
 /**
  * The launch-day switch for the docs' Blocks section and its one page,
- * "Install blocks" (the Fasla Pro install guide).
+ * "Install blocks" (the Fasla Pro install guide): NEXT_PUBLIC_PRO_INSTALL_PAGE.
  *
- * On in `next dev`, so the page can be reviewed. In a build it is on only when
- * NEXT_PUBLIC_PRO_INSTALL_PAGE is "1": otherwise the page file is not built
- * (next.config.mjs leaves its extension out), and the route is left out of the
- * sidebar, the sitemap and the route catalogue, so the address answers 404.
+ * In a build it is on only when the variable is "1"; `next dev` is always on
+ * (next.config.mjs sets it). With it off the page file is not built
+ * (next.config.mjs leaves its extension out), the route is not in the route
+ * catalogue (seo-routes.ts), so not in the sidebar or the sitemap, and the
+ * address answers 404.
  *
- * next.config.mjs applies the same rule, from its own copy in
- * `proInstallPageEnabled` below; keep the two in step.
+ * The variable is tested where it gates code (`process.env.NEXT_PUBLIC_... ===
+ * "1"`), not through a shared constant: next.config.mjs inlines it, and the
+ * bundler only drops the dead branch when it sees the constant in that module.
  */
-export const PRO_INSTALL_PAGE =
-  process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" || process.env.NODE_ENV === "development"
 
 /** The page's route, locale-agnostic like every catalogue path. */
 export const PRO_INSTALL_PATH = "/docs/blocks/install/" as const
@@ -27,4 +27,14 @@ export function clientMessages<T extends Record<string, unknown>>(messages: T): 
   if (!docs || typeof docs !== "object" || !("blocksInstall" in docs)) return messages
   const { blocksInstall: _serverOnly, ...rest } = docs as Record<string, unknown>
   return { ...messages, docs: rest }
+}
+
+/**
+ * Where the docs header's "Blocks" link goes: the Install blocks page once the
+ * switch is on, else the Coming soon page, as it was before the page existed.
+ * The caller passes the switch, written out as the variable's own test, so the
+ * bundler sees a constant (see seo-routes.ts).
+ */
+export function blocksLink(locale: string, enabled: boolean): string {
+  return `/${locale}${enabled ? PRO_INSTALL_PATH : "/coming-soon/"}`
 }

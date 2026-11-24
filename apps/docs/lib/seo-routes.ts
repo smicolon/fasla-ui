@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { locales, defaultLocale, type Locale } from "@/i18n/routing"
 import { registryCounts } from "@/lib/registry"
-import { PRO_INSTALL_PAGE, PRO_INSTALL_PATH } from "@/lib/pro-install-page"
+import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 
 export const SITE_URL = "https://fasla.smicolon.com"
 
@@ -737,7 +737,10 @@ type CatalogueRoute = (typeof catalogue)[number] | typeof proInstallRoute
  * read these. The Blocks section is left out while its switch is off; the
  * switch is a build-time constant, so the route is not in the bundle either.
  */
-export const routes: readonly CatalogueRoute[] = PRO_INSTALL_PAGE ? [...catalogue, proInstallRoute] : catalogue
+// The variable is written out here, not read through lib/pro-install-page.ts:
+// the bundler only drops the dead branch when it can see the constant.
+export const routes: readonly CatalogueRoute[] =
+  process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [...catalogue, proInstallRoute] : catalogue
 
 export type RoutePath = CatalogueRoute["path"]
 

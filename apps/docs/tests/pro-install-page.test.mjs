@@ -100,10 +100,10 @@ describe("Install blocks page: the launch-day switch", () => {
     expect(read("app/[locale]/layout.tsx")).toContain("clientMessages(await getMessages())")
   })
 
-  test("the switch module reads the documented variable", () => {
-    const flag = read("lib/pro-install-page.ts")
-    expect(flag).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"')
-    expect(flag).toContain(`"${PATH}"`)
+  test("the route and the header read the documented variable where they use it", () => {
+    expect(read("lib/seo-routes.ts")).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [...catalogue, proInstallRoute]')
+    expect(read("components/site-header.tsx")).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"')
+    expect(read("lib/pro-install-page.ts")).toContain(`"${PATH}"`)
   })
 })
 
@@ -168,6 +168,83 @@ describe("Install blocks page: content", () => {
     expect(Object.keys(en.docs.blocksInstall.limits)).toEqual(["title", "monorepo"])
     const all = JSON.stringify([en.docs.blocksInstall, ar.docs.blocksInstall])
     expect(all).not.toMatch(/not available through the registry|غير متاحة عبر السجل|ship no images|من دون صور/)
+  })
+})
+
+// "Blocks" in the docs header opens the Install blocks page once its switch is
+// on; with the switch off the header is as it was, on Coming soon. "Templates"
+// is never changed.
+describe("Install blocks page: the docs header's Blocks link", () => {
+  const LINK_SNIPPET = `
+    const { blocksLink } = await import("./lib/pro-install-page.ts")
+    const on = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
+    console.log(JSON.stringify({ en: blocksLink("en", on), ar: blocksLink("ar", on) }))
+  `
+
+  test("switch off: both languages still open Coming soon", () => {
+    for (const value of [undefined, "", "0", "true"]) {
+      expect(withSwitch(value, LINK_SNIPPET)).toEqual({ en: "/en/coming-soon/", ar: "/ar/coming-soon/" })
+    }
+  })
+
+  test("switch on: both languages open the Install blocks page", () => {
+    expect(withSwitch("1", LINK_SNIPPET)).toEqual({ en: "/en/docs/blocks/install/", ar: "/ar/docs/blocks/install/" })
+  })
+
+  test("blocksLink takes the state as an argument, too", async () => {
+    const { blocksLink } = await import("../lib/pro-install-page.ts")
+    expect(blocksLink("en", true)).toBe("/en/docs/blocks/install/")
+    expect(blocksLink("ar", false)).toBe("/ar/coming-soon/")
+  })
+
+  test("the header uses it for the bar and the phone menu, and leaves Templates on Coming soon", () => {
+    const header = read("components/site-header.tsx")
+    expect(header).toContain('const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1")')
+    expect(header.match(/href=\{blocksHref\}/g)).toHaveLength(1)
+    expect(header).toContain("{ href: blocksHref, label: t(\"blocks\") }")
+    expect(header).toContain('{ href: p("/coming-soon/"), label: t("templates") }')
+    expect(header).toMatch(/href=\{p\("\/coming-soon\/"\)\}\s+className="[^"]*"\s*>\s*\{t\("templates"\)\}/)
+  })
+})
+
+describe("Install blocks page: Arabic wording", () => {
+  const ar = JSON.parse(read("messages/ar.json")).docs.blocksInstall
+  const text = JSON.stringify(ar)
+
+  test("says الكتل / كتلة, never بلوك", () => {
+    expect(text).not.toMatch(/بلوك/)
+    expect(ar.lead).toContain("كتل فاصلة Pro")
+    expect(ar.new.add).toBe("4. ثبّت كتلة.")
+  })
+
+  test("names the plans as the legal pages do", () => {
+    expect(ar.requirements.plan.startsWith("الخطة الاحترافية أو خطة الفريق،")).toBe(true)
+  })
+
+  test("the template section: no «المميزة», Mahaam in prose, mahaam only in the command", () => {
+    expect(ar.template.folder).toBe("تُثبَّت القوالب، مثل <bdi>Mahaam</bdi>، في المجلد <code>components/templates/</code>.")
+    expect(text).not.toContain("المميزة")
+    expect(text).not.toContain("mahaam")
+    expect(read(PAGE)).toContain('const EXAMPLE_TEMPLATE = "mahaam"')
+    const enText = JSON.stringify(JSON.parse(read("messages/en.json")).docs.blocksInstall)
+    expect(enText).toContain("such as Mahaam,")
+    expect(enText).not.toContain("mahaam")
+  })
+
+  // A list of Latin names in an Arabic sentence reads backwards when the names
+  // and their commas form one left-to-right run, so each name is isolated.
+  test("the technologies list isolates every Latin name, with Arabic commas between", () => {
+    const body = ar.requirements.body
+    for (const name of ["React", "TypeScript", "Tailwind CSS 4", "shadcn/ui", "Next.js 16", "Vite", "shadcn"]) {
+      expect(body).toContain(`<bdi>${name}</bdi>`)
+    }
+    expect(body).toContain("<bdi>React</bdi>، <bdi>TypeScript</bdi>، <bdi>Tailwind CSS 4</bdi>، <bdi>shadcn/ui</bdi>")
+    // No bare Latin outside a tag, and no و glued to a Latin word.
+    expect(body.replace(/<bdi>.*?<\/bdi>/g, "")).not.toMatch(/[A-Za-z]/)
+    expect(body).not.toMatch(/و(?=<|[A-Za-z])/)
+    // The page turns <bdi> into an isolated left-to-right element.
+    expect(read(PAGE)).toContain('bdi: (chunks: React.ReactNode) => <bdi dir="ltr">{chunks}</bdi>')
+    expect(read(PAGE)).toContain('i.rich("requirements.body", code)')
   })
 })
 

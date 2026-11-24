@@ -14,7 +14,10 @@ describe("Top-level section links", () => {
   test("the docs header and its mobile menu list Blocks then Templates after Components, leading to Coming soon", () => {
     const source = read("components/site-header.tsx")
     const components = count(source, /p\("\/docs\/components\/button"\)/g)
-    expect(count(source, /p\("\/coming-soon\/"\)/g)).toBe(2 * components)
+    // Templates always opens Coming soon; Blocks does too until the Install
+    // blocks page's switch is on, through blocksLink (pro-install-page.test.mjs).
+    expect(count(source, /p\("\/coming-soon\/"\)/g)).toBe(components)
+    expect(count(source, /blocksHref/g)).toBe(components + 1)
     // The bar writes {t("blocks")}; the shared phone menu takes label: t("blocks").
     expect(count(source, /t\("blocks"\)/g)).toBe(components)
     expect(count(source, /t\("templates"\)/g)).toBe(components)

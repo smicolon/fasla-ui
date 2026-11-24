@@ -63,6 +63,9 @@ export default async function InstallBlocksPage({
     code: (chunks: React.ReactNode) => (
       <code className="whitespace-nowrap rounded-md bg-muted px-1.5 py-0.5 text-[0.875em] font-medium text-foreground">{chunks}</code>
     ),
+    // A Latin name in an Arabic sentence is its own left-to-right unit, so a
+    // list of them reads in the sentence's order and not as one Latin run.
+    bdi: (chunks: React.ReactNode) => <bdi dir="ltr">{chunks}</bdi>,
   }
 
   return (
@@ -74,7 +77,7 @@ export default async function InstallBlocksPage({
 
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">{i("requirements.title")}</h2>
-        <p className="text-muted-foreground">{i("requirements.body")}</p>
+        <p className="text-muted-foreground">{i.rich("requirements.body", code)}</p>
         <ul className="list-disc space-y-2 ps-6 text-muted-foreground">
           <li>{i("requirements.plan")}</li>
           <li>{i("requirements.replace")}</li>
