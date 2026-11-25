@@ -481,6 +481,7 @@
         "about": "Sections that tell a company’s story: mission and values, how it works, the story in photos, impact figures, and a letter from the team."
       },
       "try": "Try each one at desktop, tablet and phone width, in English and Arabic, light and dark.",
+      "tryTemplate": "Try it at desktop, tablet and phone width, in English and Arabic, light and dark.",
       "viewport": {
         "label": "Screen width",
         "desktop": "Desktop",

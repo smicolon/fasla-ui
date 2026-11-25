@@ -212,6 +212,8 @@ describe("Pro gallery: preview only", () => {
     expect(ar.soon.figma).toContain("المجموعة")
     expect(typeof en.soon.figma).toBe("string")
     expect(typeof en.soon.template).toBe("string")
+    expect(ar.tryTemplate).toStartWith("جرّبه")
+    expect(read(TEMPLATE_PAGE)).toContain('g("tryTemplate")')
     expect(typeof ar.soon.template).toBe("string")
     expect(en.newTab).toBe("Open in a new tab")
     expect(ar.newTab).toBe("افتح في علامة تبويب جديدة")

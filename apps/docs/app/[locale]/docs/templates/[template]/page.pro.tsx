@@ -57,7 +57,7 @@ export default async function TemplatePage({ params }: { params: Promise<{ local
         <GalleryHeading name={name} proBadge={g("proBadge")} />
         <p className="text-xl text-muted-foreground">
           {items(`${key}.kind`)}
-          {entry.code ? `. ${g("try")}` : null}
+          {entry.code ? `. ${g("tryTemplate")}` : null}
         </p>
       </div>
 
