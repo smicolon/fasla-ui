@@ -57,8 +57,14 @@ describe("Install blocks page: the launch-day switch", () => {
       "/docs/blocks/pricing/",
       "/docs/blocks/footer/",
       "/docs/blocks/authentications/",
-      "/docs/blocks/features/",
+      "/docs/blocks/blog-cards/",
+      "/docs/blocks/careers/",
       "/docs/blocks/contact-us/",
+      "/docs/blocks/features/",
+      "/docs/blocks/how-it-works/",
+      "/docs/blocks/social-proof/",
+      "/docs/blocks/team/",
+      "/docs/blocks/video-call/",
     ])
     expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/blocks/install/")
     expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/blocks/install/")

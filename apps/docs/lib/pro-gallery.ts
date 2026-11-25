@@ -11,8 +11,8 @@
  */
 
 /**
- * The families with a gallery page, in the sidebar's order, with their
- * approved Arabic names (2026-11-25). Each is listed by its page address, not
+ * The families with a gallery page, in the sidebar's order (the order of the
+ * approved list), with their approved Arabic names (2026-11-25). Each is listed by its page address, not
  * by a bare key: four addresses are also registry item names, and the private
  * free-only check allows them only in that form (and inside the page itself).
  * `messages` is the family's key under docs.blocksGallery.lead.
@@ -23,8 +23,14 @@ export const GALLERY_FAMILIES = [
   { path: "/docs/blocks/pricing/", name: "Pricing", ar: "الأسعار", messages: "pricing" },
   { path: "/docs/blocks/footer/", name: "Footer", ar: "التذييل", messages: "footer" },
   { path: "/docs/blocks/authentications/", name: "Authentications", ar: "تسجيل الدخول", messages: "authentications" },
-  { path: "/docs/blocks/features/", name: "Features", ar: "المميزات", messages: "features" },
+  { path: "/docs/blocks/blog-cards/", name: "Blog Cards", ar: "بطاقات المدونة", messages: "blogCards" },
+  { path: "/docs/blocks/careers/", name: "Careers", ar: "الوظائف", messages: "careers" },
   { path: "/docs/blocks/contact-us/", name: "Contact Us", ar: "تواصل معنا", messages: "contactUs" },
+  { path: "/docs/blocks/features/", name: "Features", ar: "المميزات", messages: "features" },
+  { path: "/docs/blocks/how-it-works/", name: "How it Works", ar: "كيف يعمل", messages: "howItWorks" },
+  { path: "/docs/blocks/social-proof/", name: "Social Proof", ar: "آراء العملاء", messages: "socialProof" },
+  { path: "/docs/blocks/team/", name: "Team", ar: "الفريق", messages: "team" },
+  { path: "/docs/blocks/video-call/", name: "Video Call", ar: "مكالمات الفيديو", messages: "videoCall" },
 ] as const
 
 export type GalleryFamily = (typeof GALLERY_FAMILIES)[number]

@@ -465,8 +465,14 @@
         "pricing": "Pricing sections: plans to compare side by side, and a choice of plan or billing that leads to checkout.",
         "footer": "Sections that close a page: sitemaps, brand-led footers, call-to-action bands, minimal bars, contact and support layouts, legal and trust, commerce, community and careers, and app footers.",
         "authentications": "Screens between a visitor and their account: the ways in, and the steps that follow, from a code to a locked session.",
+        "blogCards": "Sections that show a blog’s posts: card grids, editorial features, lists and indexes, search and filters, a carousel, and author and related-post strips.",
+        "careers": "Sections for hiring: open roles as lists, cards, tables and accordions, a featured role, perks and benefits, an empty state for when nothing is open, and a role’s full details.",
+        "contactUs": "Sections that let a visitor reach your team: forms set in type, forms beside a photo, places and hours, and other ways in.",
         "features": "Sections that set out what a product does: icon cards, numbered rows and checklists, layouts led by photos, panels the visitor operates, and the product in use.",
-        "contactUs": "Sections that let a visitor reach your team: forms set in type, forms beside a photo, places and hours, and other ways in."
+        "howItWorks": "Sections that walk through a process step by step: timelines, steps beside photos, cards and panels, tabs and accordions, and an orbital diagram.",
+        "socialProof": "Sections that let customers speak for you: testimonial grids and walls, large quotes, portraits and photo quotes, carousels, reviews and figures, video stories and case studies.",
+        "team": "Sections that introduce the people behind a product: grids and portrait walls, directories and tables, a founder spotlight, a carousel, profile cards, and a call to join the team.",
+        "videoCall": "Screens for a video call, from the lobby to the summary: grid and speaker views, screen sharing, side panels and controls, waiting rooms and incoming calls, captions, meeting links and recaps."
       },
       "try": "Try each one at desktop, tablet and phone width, in English and Arabic, light and dark.",
       "viewport": {

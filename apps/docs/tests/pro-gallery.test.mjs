@@ -45,8 +45,14 @@ describe("Pro gallery: addresses carry numbers, never registry names", () => {
       ["pricing", "الأسعار"],
       ["footer", "التذييل"],
       ["authentications", "تسجيل الدخول"],
-      ["features", "المميزات"],
+      ["blog-cards", "بطاقات المدونة"],
+      ["careers", "الوظائف"],
       ["contact-us", "تواصل معنا"],
+      ["features", "المميزات"],
+      ["how-it-works", "كيف يعمل"],
+      ["social-proof", "آراء العملاء"],
+      ["team", "الفريق"],
+      ["video-call", "مكالمات الفيديو"],
     ])
     for (const family of GALLERY_FAMILIES) expect(family.path).toBe(`/docs/blocks/${familyKey(family.path)}/`)
   })
