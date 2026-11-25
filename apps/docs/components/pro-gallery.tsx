@@ -9,9 +9,9 @@ import { Button } from "@fasla-ui/ui/button/button"
 import { cn } from "@/lib/utils"
 import {
   PREVIEW_MESSAGE,
-  VIEWPORTS,
   frameScale,
   frameSrc,
+  frameWidth,
   getCodeHref,
   manifestFamily,
   type FrameLocale,
@@ -106,7 +106,16 @@ export function ProGallery({
   return (
     <div className="space-y-8">
       {load.family.types.map((type) => (
-        <TypeCard key={type.n} base={base} family={family} n={type.n} name={type.name[locale]} locale={locale} labels={labels} />
+        <TypeCard
+          key={type.n}
+          base={base}
+          family={family}
+          desktop={load.family.desktop}
+          n={type.n}
+          name={type.name[locale]}
+          locale={locale}
+          labels={labels}
+        />
       ))}
     </div>
   )
@@ -151,6 +160,7 @@ function Segmented<T extends string>({
 function TypeCard({
   base,
   family,
+  desktop,
   n,
   name,
   locale,
@@ -158,6 +168,8 @@ function TypeCard({
 }: {
   base: string
   family: string
+  /** The family's desktop canvas width, from the manifest. */
+  desktop: number
   n: number
   name: string
   locale: FrameLocale
@@ -233,7 +245,8 @@ function TypeCard({
         n={n}
         locale={frameLocale}
         theme={theme}
-        width={VIEWPORTS[viewport]}
+        viewport={viewport}
+        width={frameWidth(viewport, desktop)}
         title={labels.frameTitle.replace("{name}", name)}
       />
     </section>
@@ -256,7 +269,8 @@ function useWidth<T extends HTMLElement>() {
 
 /**
  * The preview at one breakpoint's width, scaled down to fit the column, so the
- * block's own breakpoints apply. The height comes from the preview's message;
+ * block's own breakpoints apply. A desktop frame always fits; "Open in a new
+ * tab" shows it at full size. The height comes from the preview's message;
  * the theme goes to it by message, so changing it does not reload the frame.
  * Messages are taken only from the preview host and from this frame.
  */
@@ -266,6 +280,7 @@ function PreviewFrame({
   n,
   locale,
   theme,
+  viewport,
   width,
   title,
 }: {
@@ -274,6 +289,7 @@ function PreviewFrame({
   n: number
   locale: FrameLocale
   theme: Theme
+  viewport: Viewport
   width: number
   title: string
 }) {
@@ -282,7 +298,7 @@ function PreviewFrame({
   const [height, setHeight] = React.useState(480)
   const themeRef = React.useRef(theme)
   themeRef.current = theme
-  const scale = frameScale(available, width)
+  const scale = frameScale(available, width, viewport)
   const scrollerRef = React.useRef<HTMLDivElement>(null)
   // The address changes with the language only; the theme it loads with is
   // the one at that moment, and later changes go by message.
@@ -310,8 +326,8 @@ function PreviewFrame({
     sendTheme(theme)
   }, [theme, sendTheme])
 
-  // A frame wider than the column scrolls sideways. An Arabic block starts at
-  // its right edge, so the scroll starts there too.
+  // A tablet frame wider than the column scrolls sideways. An Arabic block
+  // starts at its right edge, so the scroll starts there too.
   React.useEffect(() => {
     const scroller = scrollerRef.current
     if (scroller) scroller.scrollLeft = locale === "ar" ? scroller.scrollWidth : 0
@@ -320,8 +336,8 @@ function PreviewFrame({
   return (
     <div ref={boxRef} className="w-full">
       {/* Laid out left to right in both directions, so scaling from the
-          top-left corner keeps the frame inside the box; wider than the
-          column, it scrolls sideways inside this box, never the page. */}
+          top-left corner keeps the frame inside the box; a tablet frame wider
+          than the column scrolls sideways inside this box, never the page. */}
       <div ref={scrollerRef} dir="ltr" className="max-w-full overflow-x-auto">
       <div
         className="mx-auto overflow-hidden rounded-md border border-border bg-background"

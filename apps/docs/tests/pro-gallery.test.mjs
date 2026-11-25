@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
 import path from "node:path"
-import { GALLERY_FAMILIES, MIN_SCALE, familyKey, frameScale, frameSrc, getCodeHref, manifestFamily, previewBase } from "../lib/pro-gallery.ts"
+import { GALLERY_FAMILIES, MIN_SCALE, familyKey, frameScale, frameSrc, frameWidth, getCodeHref, manifestFamily, previewBase } from "../lib/pro-gallery.ts"
 
 const docsRoot = path.resolve(import.meta.dir, "..")
 const read = (file) => readFileSync(path.join(docsRoot, file), "utf8")
@@ -60,23 +60,37 @@ describe("Pro gallery: addresses carry numbers, never registry names", () => {
 })
 
 describe("Pro gallery: the frame's size", () => {
-  test("scales a desktop frame down to fit, but never below 75 percent", () => {
-    expect(MIN_SCALE).toBe(0.75)
-    expect(frameScale(1440, 1440)).toBe(1)
-    expect(frameScale(2000, 1440)).toBe(1)
-    expect(frameScale(1200, 1440)).toBeCloseTo(1200 / 1440)
-    expect(frameScale(554, 1440)).toBe(0.75)
-    expect(frameScale(330, 360)).toBeCloseTo(330 / 360)
-    expect(frameScale(0, 1440)).toBe(1)
+  test("a desktop frame always fits the column, with no floor", () => {
+    expect(frameScale(1440, 1440, "desktop")).toBe(1)
+    expect(frameScale(2000, 1024, "desktop")).toBe(1)
+    expect(frameScale(554, 1024, "desktop")).toBeCloseTo(554 / 1024)
+    expect(frameScale(554, 1440, "desktop")).toBeCloseTo(554 / 1440)
+    expect(frameScale(0, 1440, "desktop")).toBe(1)
   })
 
-  test("a frame wider than the column scrolls inside its own box", () => {
+  test("tablet and phone frames keep the 75 percent floor", () => {
+    expect(MIN_SCALE).toBe(0.75)
+    expect(frameScale(554, 768, "tablet")).toBe(0.75)
+    expect(frameScale(700, 768, "tablet")).toBeCloseTo(700 / 768)
+    expect(frameScale(330, 360, "phone")).toBeCloseTo(330 / 360)
+  })
+
+  test("the desktop canvas is the family's; tablet and phone are Figma's", () => {
+    expect(frameWidth("desktop", 1184)).toBe(1184)
+    expect(frameWidth("desktop")).toBe(1440)
+    expect(frameWidth("tablet", 1184)).toBe(768)
+    expect(frameWidth("phone", 1184)).toBe(360)
+  })
+
+  test("a tablet frame wider than the column scrolls inside its own box", () => {
     expect(read(COMPONENT)).toContain('className="max-w-full overflow-x-auto"')
+    expect(read(COMPONENT)).toContain("frameScale(available, width, viewport)")
+    expect(read(COMPONENT)).toContain("frameWidth(viewport, desktop)")
   })
 })
 
 describe("Pro gallery: the manifest", () => {
-  const live = { status: "live", types: [{ n: 1, name: { en: "Default", ar: "الافتراضي" } }] }
+  const live = { status: "live", desktop: 1024, types: [{ n: 1, name: { en: "Default", ar: "الافتراضي" } }] }
 
   test("a live family lists its Types; a soon one, a missing one or a broken one does not", () => {
     expect(manifestFamily({ families: { navbar: live } }, "navbar")).toEqual(live)
@@ -85,6 +99,12 @@ describe("Pro gallery: the manifest", () => {
     expect(manifestFamily(null, "navbar")).toBe(null)
     expect(manifestFamily({ families: { navbar: { status: "live", types: "x" } } }, "navbar")).toBe(null)
     expect(manifestFamily({ families: { navbar: { status: "live", types: [{ n: "1" }] } } }, "navbar")).toEqual({ status: "soon" })
+  })
+
+  test("a missing or out-of-range desktop width falls back to 1440", () => {
+    for (const desktop of [undefined, 800, 2000, 1100.5, "1024"]) {
+      expect(manifestFamily({ families: { navbar: { ...live, desktop } } }, "navbar")?.desktop, String(desktop)).toBe(1440)
+    }
   })
 })
 

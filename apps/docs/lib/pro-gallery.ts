@@ -54,20 +54,39 @@ export function previewBase(value: string | undefined): string | null {
 }
 
 /**
- * The smallest a frame is scaled down to fit the column. Below it the frame
- * keeps this size and its box scrolls sideways (a 1440px desktop stays legible).
+ * The smallest a tablet or phone frame is scaled down to fit the column. Below
+ * it the frame keeps this size and its box scrolls sideways.
  */
 export const MIN_SCALE = 0.75
 
-/** A frame's scale: the column's width over the frame's, between MIN_SCALE and 1. */
-export function frameScale(available: number, width: number): number {
+/**
+ * A frame's scale: the column's width over the frame's, never above 1. A
+ * desktop frame always fits the column, with no sideways scroll: its canvas is
+ * the family's own smallest desktop width (see DESKTOP_WIDTH). Tablet and phone
+ * frames stop at MIN_SCALE.
+ */
+export function frameScale(available: number, width: number, viewport: Viewport): number {
   if (available <= 0) return 1
-  return Math.max(MIN_SCALE, Math.min(1, available / width))
+  const fit = Math.min(1, available / width)
+  return viewport === "desktop" ? fit : Math.max(MIN_SCALE, fit)
 }
 
-/** The widths a frame renders at: Figma's three breakpoints. */
+/**
+ * The widths a frame renders at. Tablet and phone are Figma's breakpoints. The
+ * desktop canvas is per family: the smallest width at which all its Types
+ * still show their desktop layout, measured by the preview host and sent in its
+ * manifest. Without one, Figma's 1440.
+ */
 export const VIEWPORTS = { desktop: 1440, tablet: 768, phone: 360 } as const
 export type Viewport = keyof typeof VIEWPORTS
+
+/** The narrowest and widest desktop canvas a manifest may ask for. */
+export const DESKTOP_WIDTH = { min: 1024, max: 1440 } as const
+
+/** A frame's width: the family's desktop canvas, or the tablet or phone breakpoint. */
+export function frameWidth(viewport: Viewport, desktop: number = VIEWPORTS.desktop): number {
+  return viewport === "desktop" ? desktop : VIEWPORTS[viewport]
+}
 
 export type Theme = "light" | "dark"
 export type FrameLocale = "en" | "ar"
@@ -89,13 +108,13 @@ export const getCodeHref = (locale: string) => `/${locale}/#pricing`
 
 /** What the preview host's manifest.json says about one family. */
 export type ManifestFamily =
-  | { status: "live"; types: { n: number; name: { en: string; ar: string } }[] }
+  | { status: "live"; desktop: number; types: { n: number; name: { en: string; ar: string } }[] }
   | { status: "soon" }
 
 /** One family's entry from a manifest, or null when it is missing or malformed. */
 export function manifestFamily(manifest: unknown, family: string): ManifestFamily | null {
   const entry = (manifest as { families?: Record<string, unknown> } | null)?.families?.[family] as
-    | { status?: unknown; types?: unknown }
+    | { status?: unknown; desktop?: unknown; types?: unknown }
     | undefined
   if (!entry) return null
   if (entry.status === "soon") return { status: "soon" }
@@ -104,5 +123,9 @@ export function manifestFamily(manifest: unknown, family: string): ManifestFamil
     (type): type is { n: number; name: { en: string; ar: string } } =>
       Number.isInteger(type?.n) && typeof type?.name?.en === "string" && typeof type?.name?.ar === "string"
   )
-  return types.length > 0 ? { status: "live", types } : { status: "soon" }
+  const desktop =
+    Number.isInteger(entry.desktop) && (entry.desktop as number) >= DESKTOP_WIDTH.min && (entry.desktop as number) <= DESKTOP_WIDTH.max
+      ? (entry.desktop as number)
+      : VIEWPORTS.desktop
+  return types.length > 0 ? { status: "live", desktop, types } : { status: "soon" }
 }
