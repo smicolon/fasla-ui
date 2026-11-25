@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { locales, defaultLocale, type Locale } from "@/i18n/routing"
 import { registryCounts } from "@/lib/registry"
 import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
-import { galleryPath } from "@/lib/pro-gallery"
+import { GALLERY_FAMILIES } from "@/lib/pro-gallery"
 
 export const SITE_URL = "https://fasla.smicolon.com"
 
@@ -733,25 +733,23 @@ const proInstallRoute = {
 
 /**
  * The Pro block gallery's family pages (lib/pro-gallery.ts), after Install
- * blocks and behind the same switch. Stage 1: Navbar. The Arabic family name
- * waits for approval, so the Arabic heading keeps the English name for now.
+ * blocks and behind the same switch, with the approved Arabic names.
  */
-const galleryRoutes = [
-  {
-    kind: "blocks",
-    path: galleryPath("navbar"),
-    title: "Navbar blocks for React and Tailwind CSS | Fasla Pro",
-    description:
-      "Navigation bars for the top of a page, live in English and Arabic, light and dark, at desktop, tablet and phone width. Part of Fasla Pro.",
-    h1: "Navbar",
-    ar: {
-      title: "كتل Navbar لمشاريع React وTailwind CSS | فاصلة Pro",
-      description:
-        "أشرطة تنقّل لأعلى الصفحة، تعمل مباشرةً بالعربية والإنجليزية، في الوضع الفاتح والداكن، على سطح المكتب والجهاز اللوحي والهاتف. جزء من فاصلة Pro.",
-      h1: "Navbar",
-    },
-  },
-] as const satisfies readonly BlocksRoute[]
+const galleryRoutes = GALLERY_FAMILIES.map(
+  (family) =>
+    ({
+      kind: "blocks",
+      path: family.path,
+      title: `${family.name} blocks for React and Tailwind CSS | Fasla Pro`,
+      description: `${family.name} sections for React and Tailwind CSS, live in English and Arabic, light and dark, at desktop, tablet and phone width. Part of Fasla Pro.`,
+      h1: family.name,
+      ar: {
+        title: `كتل ${family.ar} لمشاريع React وTailwind CSS | فاصلة Pro`,
+        description: `كتل ${family.ar} لمشاريع React وTailwind CSS، تعمل مباشرةً بالعربية والإنجليزية، في الوضع الفاتح والداكن، على سطح المكتب والجهاز اللوحي والهاتف. جزء من فاصلة Pro.`,
+        h1: family.ar,
+      },
+    }) satisfies BlocksRoute
+)
 
 type CatalogueRoute = (typeof catalogue)[number] | typeof proInstallRoute | (typeof galleryRoutes)[number]
 

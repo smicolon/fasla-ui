@@ -458,9 +458,17 @@
     "blocksGallery": {
       "proBadge": "Pro",
       "getCode": "Get Code",
+      "newTab": "Open in a new tab",
       "lead": {
-        "navbar": "Navigation bars for the top of a page: a site’s links, a floating bar, or an app’s search, notifications and account. Try each one at desktop, tablet and phone width, in English and Arabic, light and dark."
+        "navbar": "Navigation bars for the top of a page: a site’s links, a floating bar, or an app’s search, notifications and account.",
+        "hero": "Heroes for the top of a landing page: split layouts, photo-led openers, cards and patterns, and type-led heroes, some of them moving.",
+        "pricing": "Pricing sections: plans to compare side by side, and a choice of plan or billing that leads to checkout.",
+        "footer": "Sections that close a page: sitemaps, brand-led footers, call-to-action bands, minimal bars, contact and support layouts, legal and trust, commerce, community and careers, and app footers.",
+        "authentications": "Screens between a visitor and their account: the ways in, and the steps that follow, from a code to a locked session.",
+        "features": "Sections that set out what a product does: icon cards, numbered rows and checklists, layouts led by photos, panels the visitor operates, and the product in use.",
+        "contactUs": "Sections that let a visitor reach your team: forms set in type, forms beside a photo, places and hours, and other ways in."
       },
+      "try": "Try each one at desktop, tablet and phone width, in English and Arabic, light and dark.",
       "viewport": {
         "label": "Screen width",
         "desktop": "Desktop",

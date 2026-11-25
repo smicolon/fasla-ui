@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
 import path from "node:path"
-import { GALLERY_FAMILIES, frameSrc, getCodeHref, manifestFamily, previewBase } from "../lib/pro-gallery.ts"
+import { GALLERY_FAMILIES, MIN_SCALE, familyKey, frameScale, frameSrc, getCodeHref, manifestFamily, previewBase } from "../lib/pro-gallery.ts"
 
 const docsRoot = path.resolve(import.meta.dir, "..")
 const read = (file) => readFileSync(path.join(docsRoot, file), "utf8")
@@ -38,8 +38,40 @@ describe("Pro gallery: addresses carry numbers, never registry names", () => {
     expect(getCodeHref("ar")).toBe("/ar/#pricing")
   })
 
-  test("stage 1 has the Navbar family only", () => {
-    expect(GALLERY_FAMILIES.map(({ key }) => key)).toEqual(["navbar"])
+  test("the families so far, by page address, with the approved Arabic names", () => {
+    expect(GALLERY_FAMILIES.map(({ path, ar }) => [familyKey(path), ar])).toEqual([
+      ["navbar", "شريط التنقل"],
+      ["hero", "القسم الرئيسي"],
+      ["pricing", "الأسعار"],
+      ["footer", "التذييل"],
+      ["authentications", "تسجيل الدخول"],
+      ["features", "المميزات"],
+      ["contact-us", "تواصل معنا"],
+    ])
+    for (const family of GALLERY_FAMILIES) expect(family.path).toBe(`/docs/blocks/${familyKey(family.path)}/`)
+  })
+
+  test("a family is never written as a bare key in the code the browser gets", () => {
+    // Four keys are registry item names; the private free-only check allows them
+    // only as a page address. The list holds addresses, and keys are derived.
+    expect(read("lib/pro-gallery.ts")).not.toMatch(/key: "/)
+    expect(read("lib/seo-routes.ts")).not.toMatch(/"(social-proof|contact-us|video-call|how-it-works)"/)
+  })
+})
+
+describe("Pro gallery: the frame's size", () => {
+  test("scales a desktop frame down to fit, but never below 75 percent", () => {
+    expect(MIN_SCALE).toBe(0.75)
+    expect(frameScale(1440, 1440)).toBe(1)
+    expect(frameScale(2000, 1440)).toBe(1)
+    expect(frameScale(1200, 1440)).toBeCloseTo(1200 / 1440)
+    expect(frameScale(554, 1440)).toBe(0.75)
+    expect(frameScale(330, 360)).toBeCloseTo(330 / 360)
+    expect(frameScale(0, 1440)).toBe(1)
+  })
+
+  test("a frame wider than the column scrolls inside its own box", () => {
+    expect(read(COMPONENT)).toContain('className="max-w-full overflow-x-auto"')
   })
 })
 
@@ -77,6 +109,8 @@ describe("Pro gallery: preview only", () => {
     expect(source).toContain("{labels.proBadge}")
     expect(source).toContain("<Lock")
     expect(source).toContain("{labels.getCode}")
+    expect(source).toContain('target="_blank" rel="noopener noreferrer"')
+    expect(source).toContain("{labels.newTab}")
     for (const label of ["labels.viewport", "labels.theme", "labels.language"]) expect(source).toContain(`label={${label}}`)
   })
 
@@ -88,6 +122,12 @@ describe("Pro gallery: preview only", () => {
     expect(en.proBadge).toBe("Pro")
     expect(ar.proBadge).toBe("Pro")
     expect(ar.soon.body).toContain("المجموعة")
+    expect(en.newTab).toBe("Open in a new tab")
+    expect(ar.newTab).toBe("افتح في علامة تبويب جديدة")
+    for (const family of GALLERY_FAMILIES) {
+      expect(typeof en.lead[family.messages], family.path).toBe("string")
+      expect(typeof ar.lead[family.messages], family.path).toBe("string")
+    }
   })
 
   test("frames trust messages only from the preview host and their own window", () => {

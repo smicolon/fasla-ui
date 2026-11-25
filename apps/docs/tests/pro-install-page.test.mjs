@@ -51,7 +51,15 @@ describe("Install blocks page: the launch-day switch", () => {
     expect(out.routes).toContain(PATH)
     // Install blocks stays the section's first page; the family galleries follow.
     expect(out.blocks[0]).toEqual({ path: PATH, h1: "Install blocks", ar: "تثبيت الكتل" })
-    expect(out.blocks.slice(1).map((route) => route.path)).toEqual(["/docs/blocks/navbar/"])
+    expect(out.blocks.slice(1).map((route) => route.path)).toEqual([
+      "/docs/blocks/navbar/",
+      "/docs/blocks/hero/",
+      "/docs/blocks/pricing/",
+      "/docs/blocks/footer/",
+      "/docs/blocks/authentications/",
+      "/docs/blocks/features/",
+      "/docs/blocks/contact-us/",
+    ])
     expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/blocks/install/")
     expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/blocks/install/")
   })

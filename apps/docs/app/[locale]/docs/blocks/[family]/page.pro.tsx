@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Badge } from "@fasla-ui/ui/badge/badge"
 import { ProGallery } from "@/components/pro-gallery"
 import { metadataForRoute } from "@/lib/seo-routes"
-import { GALLERY_FAMILIES, galleryPath, previewBase } from "@/lib/pro-gallery"
+import { GALLERY_FAMILIES, familyKey, galleryFamily, previewBase } from "@/lib/pro-gallery"
 import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 import type { Locale } from "@/i18n/routing"
 
@@ -15,21 +15,23 @@ import type { Locale } from "@/i18n/routing"
  */
 
 export function generateStaticParams() {
-  return GALLERY_FAMILIES.map(({ key }) => ({ family: key }))
+  return GALLERY_FAMILIES.map(({ path }) => ({ family: familyKey(path) }))
 }
 
 export const dynamicParams = false
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; family: string }> }) {
   const { locale, family } = await params
-  return metadataForRoute(galleryPath(family), locale as Locale)
+  const entry = galleryFamily(family)
+  if (!entry) notFound()
+  return metadataForRoute(entry.path, locale as Locale)
 }
 
 export default async function BlockFamilyPage({ params }: { params: Promise<{ locale: string; family: string }> }) {
   const { locale, family } = await params
   // Static export: pin the locale or next-intl reads headers().
   setRequestLocale(locale)
-  const entry = GALLERY_FAMILIES.find(({ key }) => key === family)
+  const entry = galleryFamily(family)
   if (!entry) notFound()
 
   const g = await getTranslations("docs.blocksGallery")
@@ -50,23 +52,26 @@ export default async function BlockFamilyPage({ params }: { params: Promise<{ lo
     <div className="space-y-8">
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-4xl font-bold">{entry.name}</h1>
+          <h1 className="text-4xl font-bold">{locale === "ar" ? entry.ar : entry.name}</h1>
           <Badge variant="soft" tone="primary" size="md">
             {g("proBadge")}
           </Badge>
         </div>
-        <p className="text-xl text-muted-foreground">{g(`lead.${entry.key}`)}</p>
+        <p className="text-xl text-muted-foreground">
+          {g(`lead.${entry.messages}`)} {g("try")}
+        </p>
       </div>
 
       {base ? (
         <ProGallery
           base={base}
-          family={entry.key}
+          family={familyKey(entry.path)}
           locale={locale === "ar" ? "ar" : "en"}
           soon={soonPanel}
           labels={{
             proBadge: g("proBadge"),
             getCode: g("getCode"),
+            newTab: g("newTab"),
             viewport: g("viewport.label"),
             desktop: g("viewport.desktop"),
             tablet: g("viewport.tablet"),
