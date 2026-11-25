@@ -6,15 +6,16 @@ import path from "node:path"
 const root = path.resolve(import.meta.dir, "../../..")
 const check = readFileSync(path.join(root, "scripts/check-free-only.mjs"), "utf8")
 
-// The free-only check refuses every path the Pro blocks used, apart from the
-// Blocks section's two switched page files.
-describe("free-only check: the Blocks section's own pages", () => {
-  test("allows exactly the Install blocks page and the gallery page", () => {
-    const set = /const BLOCKS_SECTION_PAGES = new Set\(\[([\s\S]*?)\]\)/.exec(check)?.[1] ?? ""
+// The free-only check refuses every path the Pro blocks and templates used,
+// apart from the Blocks and Templates sections' three switched page files.
+describe("free-only check: the Blocks and Templates sections' own pages", () => {
+  test("allows exactly the Install blocks page, the gallery page and the template page", () => {
+    const set = /const PRO_SECTION_PAGES = new Set\(\[([\s\S]*?)\]\)/.exec(check)?.[1] ?? ""
     const entries = [...set.matchAll(/"([^"]+)"/g)].map((match) => match[1])
     expect(entries).toEqual([
       "apps/docs/app/[locale]/docs/blocks/install/page.pro.tsx",
       "apps/docs/app/[locale]/docs/blocks/[family]/page.pro.tsx",
+      "apps/docs/app/[locale]/docs/templates/[template]/page.pro.tsx",
     ])
   })
 
@@ -25,12 +26,15 @@ describe("free-only check: the Blocks section's own pages", () => {
       "apps/docs/app/[locale]/docs/blocks/[family]/page.tsx",
       "apps/docs/app/[locale]/docs/blocks/install/page.tsx",
       "apps/docs/app/[locale]/docs/templates/mahaam/page.tsx",
+      "apps/docs/app/[locale]/docs/templates/[template]/page.tsx",
+      "apps/docs/app/[locale]/docs/templates/mahaam/page.pro.tsx",
+      "apps/docs/app/[locale]/templates-preview/mahaam/page.tsx",
       "apps/docs/app/[locale]/blocks-preview/[slug]/page.tsx",
       "apps/docs/components/blocks/block-components.tsx",
     ]) {
       expect(rx.test(file), file).toBe(true)
     }
-    expect(check).toContain("const isProPath = (file) => PRO_PATHS.test(file) && !BLOCKS_SECTION_PAGES.has(file)")
+    expect(check).toContain("const isProPath = (file) => PRO_PATHS.test(file) && !PRO_SECTION_PAGES.has(file)")
   })
 
   test("passes on this repository", () => {

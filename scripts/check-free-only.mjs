@@ -51,15 +51,18 @@ const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "
   .filter(Boolean)
 const PRO_PATHS =
   /^(packages\/fasla-ui\/registry\/(blocks|templates)\/|apps\/storybook\/stories\/(blocks|templates)\/|apps\/docs\/app\/\[locale\]\/(docs\/(blocks|templates)|blocks-preview|templates-preview)\/|apps\/docs\/components\/blocks\/|apps\/docs\/public\/(blocks|images)\/|apps\/docs\/public\/landing\/img\/blocks\/|design\/)/
-// The docs' Blocks section has two page files of its own, both built only with
-// the launch-day switch (NEXT_PUBLIC_PRO_INSTALL_PAGE): the Install blocks guide
-// and the preview-only family gallery, which frames a separate host and holds
-// no block code. Exactly these two files; anything else under docs/blocks still fails.
-const BLOCKS_SECTION_PAGES = new Set([
+// The docs' Blocks and Templates sections have three page files of their own,
+// all built only with the launch-day switch (NEXT_PUBLIC_PRO_INSTALL_PAGE): the
+// Install blocks guide, the preview-only family gallery and the preview-only
+// template page. The last two frame a separate host and hold no block or
+// template code. Exactly these three files; anything else under docs/blocks or
+// docs/templates still fails.
+const PRO_SECTION_PAGES = new Set([
   "apps/docs/app/[locale]/docs/blocks/install/page.pro.tsx",
   "apps/docs/app/[locale]/docs/blocks/[family]/page.pro.tsx",
+  "apps/docs/app/[locale]/docs/templates/[template]/page.pro.tsx",
 ])
-const isProPath = (file) => PRO_PATHS.test(file) && !BLOCKS_SECTION_PAGES.has(file)
+const isProPath = (file) => PRO_PATHS.test(file) && !PRO_SECTION_PAGES.has(file)
 const proPaths = tracked.filter(isProPath)
 if (proPaths.length) fail(`${proPaths.length} tracked paths belong to Fasla Pro, first: ${proPaths.slice(0, 5).join(", ")}`)
 else ok(`${tracked.length} tracked paths, none in a Pro folder`)
