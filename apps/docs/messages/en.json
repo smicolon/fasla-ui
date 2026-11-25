@@ -455,6 +455,35 @@
         "monorepo": "A monorepo where the components live in a shared package is not supported yet."
       }
     },
+    "blocksGallery": {
+      "proBadge": "Pro",
+      "getCode": "Get Code",
+      "lead": {
+        "navbar": "Navigation bars for the top of a page: a site’s links, a floating bar, or an app’s search, notifications and account. Try each one at desktop, tablet and phone width, in English and Arabic, light and dark."
+      },
+      "viewport": {
+        "label": "Screen width",
+        "desktop": "Desktop",
+        "tablet": "Tablet",
+        "phone": "Phone"
+      },
+      "theme": {
+        "label": "Theme",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "language": {
+        "label": "Language"
+      },
+      "frameTitle": "Live preview: {name}",
+      "loading": "Loading the previews…",
+      "loadFailed": "The previews could not load. Check your connection, then try again.",
+      "retry": "Try again",
+      "soon": {
+        "body": "The live previews of this family are on their way.",
+        "link": "Install blocks"
+      }
+    },
     "propsTable": {
       "prop": "Prop",
       "type": "Type",

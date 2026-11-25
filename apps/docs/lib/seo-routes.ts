@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { locales, defaultLocale, type Locale } from "@/i18n/routing"
 import { registryCounts } from "@/lib/registry"
 import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
+import { galleryPath } from "@/lib/pro-gallery"
 
 export const SITE_URL = "https://fasla.smicolon.com"
 
@@ -730,7 +731,29 @@ const proInstallRoute = {
   },
 } as const satisfies BlocksRoute
 
-type CatalogueRoute = (typeof catalogue)[number] | typeof proInstallRoute
+/**
+ * The Pro block gallery's family pages (lib/pro-gallery.ts), after Install
+ * blocks and behind the same switch. Stage 1: Navbar. The Arabic family name
+ * waits for approval, so the Arabic heading keeps the English name for now.
+ */
+const galleryRoutes = [
+  {
+    kind: "blocks",
+    path: galleryPath("navbar"),
+    title: "Navbar blocks for React and Tailwind CSS | Fasla Pro",
+    description:
+      "Navigation bars for the top of a page, live in English and Arabic, light and dark, at desktop, tablet and phone width. Part of Fasla Pro.",
+    h1: "Navbar",
+    ar: {
+      title: "كتل Navbar لمشاريع React وTailwind CSS | فاصلة Pro",
+      description:
+        "أشرطة تنقّل لأعلى الصفحة، تعمل مباشرةً بالعربية والإنجليزية، في الوضع الفاتح والداكن، على سطح المكتب والجهاز اللوحي والهاتف. جزء من فاصلة Pro.",
+      h1: "Navbar",
+    },
+  },
+] as const satisfies readonly BlocksRoute[]
+
+type CatalogueRoute = (typeof catalogue)[number] | typeof proInstallRoute | (typeof galleryRoutes)[number]
 
 /**
  * The routes this build publishes: the sitemap, the metadata and the sidebar
@@ -740,7 +763,7 @@ type CatalogueRoute = (typeof catalogue)[number] | typeof proInstallRoute
 // The variable is written out here, not read through lib/pro-install-page.ts:
 // the bundler only drops the dead branch when it can see the constant.
 export const routes: readonly CatalogueRoute[] =
-  process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [...catalogue, proInstallRoute] : catalogue
+  process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [...catalogue, proInstallRoute, ...galleryRoutes] : catalogue
 
 export type RoutePath = CatalogueRoute["path"]
 

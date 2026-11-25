@@ -16,16 +16,21 @@
 /** The page's route, locale-agnostic like every catalogue path. */
 export const PRO_INSTALL_PATH = "/docs/blocks/install/" as const
 
+/** The Blocks section's message groups that only its server pages read. */
+const SERVER_ONLY = ["blocksInstall", "blocksGallery"] as const
+
 /**
- * The messages handed to the browser, without the page's own text
- * (`docs.blocksInstall`). The page renders on the server and needs none of it
- * in the client; with the switch off it would otherwise sit in the HTML of
- * every page of the site.
+ * The messages handed to the browser, without the Blocks section's own text
+ * (`docs.blocksInstall`, `docs.blocksGallery`). Those pages render on the
+ * server and hand their client parts only the labels they use; with the switch
+ * off the text would otherwise sit in the HTML of every page of the site.
  */
 export function clientMessages<T extends Record<string, unknown>>(messages: T): T {
   const docs = messages.docs
-  if (!docs || typeof docs !== "object" || !("blocksInstall" in docs)) return messages
-  const { blocksInstall: _serverOnly, ...rest } = docs as Record<string, unknown>
+  if (!docs || typeof docs !== "object") return messages
+  if (!SERVER_ONLY.some((key) => key in docs)) return messages
+  const rest = { ...(docs as Record<string, unknown>) }
+  for (const key of SERVER_ONLY) delete rest[key]
   return { ...messages, docs: rest }
 }
 

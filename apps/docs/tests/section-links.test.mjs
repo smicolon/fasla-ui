@@ -65,10 +65,10 @@ describe("Top-level section links", () => {
 
   // The one exception is the Install blocks guide, built only when its
   // launch-day switch is on (page.pro.tsx; see pro-install-page.test.mjs).
-  test("adds no blocks or templates route, apart from the switched Install blocks page", () => {
+  test("adds no blocks or templates route, apart from the switched Install blocks page and family galleries", () => {
     const blocksDir = path.join(docsRoot, "app/[locale]/docs/blocks")
     const files = readdirSync(blocksDir, { recursive: true }).map(String).sort()
-    expect(files).toEqual(["install", path.join("install", "page.pro.tsx")])
+    expect(files).toEqual(["[family]", path.join("[family]", "page.pro.tsx"), "install", path.join("install", "page.pro.tsx")])
     expect(existsSync(path.join(docsRoot, "app/[locale]/docs/templates"))).toBe(false)
   })
 

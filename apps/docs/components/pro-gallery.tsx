@@ -1,0 +1,327 @@
+"use client"
+
+import * as React from "react"
+import Link from "next/link"
+import { useTheme } from "next-themes"
+import { Lock, Monitor, Moon, Smartphone, Sun, Tablet } from "lucide-react"
+import { Badge } from "@fasla-ui/ui/badge/badge"
+import { Button } from "@fasla-ui/ui/button/button"
+import { cn } from "@/lib/utils"
+import {
+  PREVIEW_MESSAGE,
+  VIEWPORTS,
+  frameSrc,
+  getCodeHref,
+  manifestFamily,
+  type FrameLocale,
+  type ManifestFamily,
+  type Theme,
+  type Viewport,
+} from "@/lib/pro-gallery"
+
+export type GalleryLabels = {
+  proBadge: string
+  getCode: string
+  viewport: string
+  desktop: string
+  tablet: string
+  phone: string
+  theme: string
+  light: string
+  dark: string
+  language: string
+  /** With a literal `{name}` for the Type's name. */
+  frameTitle: string
+  loading: string
+  loadFailed: string
+  retry: string
+}
+
+type Load = { state: "loading" } | { state: "failed" } | { state: "ready"; family: ManifestFamily | null }
+
+/**
+ * A family's Types, each live in a frame from the preview host. The host's
+ * manifest.json says whether the family is live and lists its Types by number
+ * and name; a family it marks "soon", or does not list, shows Coming soon.
+ */
+export function ProGallery({
+  base,
+  family,
+  locale,
+  labels,
+  soon,
+}: {
+  base: string
+  family: string
+  locale: FrameLocale
+  labels: GalleryLabels
+  soon: React.ReactNode
+}) {
+  const [load, setLoad] = React.useState<Load>({ state: "loading" })
+  const [attempt, setAttempt] = React.useState(0)
+
+  React.useEffect(() => {
+    let cancelled = false
+    setLoad({ state: "loading" })
+    fetch(`${base}/manifest.json`, { credentials: "omit" })
+      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+      .then((manifest: unknown) => {
+        if (!cancelled) setLoad({ state: "ready", family: manifestFamily(manifest, family) })
+      })
+      .catch(() => {
+        if (!cancelled) setLoad({ state: "failed" })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [base, family, attempt])
+
+  if (load.state === "loading") {
+    return (
+      <div role="status" className="space-y-8">
+        <span className="sr-only">{labels.loading}</span>
+        {[0, 1].map((index) => (
+          <div key={index} aria-hidden="true" className="h-72 animate-pulse rounded-xl border border-border bg-muted/50" />
+        ))}
+      </div>
+    )
+  }
+
+  if (load.state === "failed") {
+    return (
+      <div role="alert" className="space-y-4 rounded-xl border border-border p-6">
+        <p className="text-muted-foreground">{labels.loadFailed}</p>
+        <Button variant="outline" size="sm" onClick={() => setAttempt((value) => value + 1)}>
+          {labels.retry}
+        </Button>
+      </div>
+    )
+  }
+
+  if (!load.family || load.family.status !== "live") return <>{soon}</>
+
+  return (
+    <div className="space-y-8">
+      {load.family.types.map((type) => (
+        <TypeCard key={type.n} base={base} family={family} n={type.n} name={type.name[locale]} locale={locale} labels={labels} />
+      ))}
+    </div>
+  )
+}
+
+/** A row of toggle buttons, one pressed. Not tabs: the frame changes in place. */
+function Segmented<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string
+  value: T
+  options: { value: T; label: string; icon?: React.ReactNode; lang?: string }[]
+  onChange: (value: T) => void
+}) {
+  return (
+    <div role="group" aria-label={label} className="inline-flex rounded-lg bg-muted p-1">
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          lang={option.lang}
+          aria-pressed={value === option.value}
+          aria-label={option.icon ? option.label : undefined}
+          title={option.icon ? option.label : undefined}
+          onClick={() => onChange(option.value)}
+          className={cn(
+            "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fasla-red [&_svg]:size-4",
+            value === option.value && "bg-background text-foreground shadow-sm"
+          )}
+        >
+          {option.icon ?? option.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** One Type: its name, the Pro label, Get Code, the three switchers and the frame. */
+function TypeCard({
+  base,
+  family,
+  n,
+  name,
+  locale,
+  labels,
+}: {
+  base: string
+  family: string
+  n: number
+  name: string
+  locale: FrameLocale
+  labels: GalleryLabels
+}) {
+  const { resolvedTheme } = useTheme()
+  const [viewport, setViewport] = React.useState<Viewport>("desktop")
+  const [chosenTheme, setChosenTheme] = React.useState<Theme | null>(null)
+  const [frameLocale, setFrameLocale] = React.useState<FrameLocale>(locale)
+  // The site's theme until the reader picks one for this card.
+  const theme: Theme = chosenTheme ?? (resolvedTheme === "dark" ? "dark" : "light")
+  const id = `${family}-${n}`
+
+  return (
+    <section aria-labelledby={`${id}-title`} className="scroll-mt-24 space-y-4 rounded-xl border border-border p-4 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <h2 id={`${id}-title`} className="text-xl font-semibold">
+            {name}
+          </h2>
+          <Badge variant="soft" tone="primary" size="sm">
+            {labels.proBadge}
+          </Badge>
+        </div>
+        <Button asChild size="sm">
+          <Link href={getCodeHref(locale)}>
+            <Lock aria-hidden="true" />
+            {labels.getCode}
+          </Link>
+        </Button>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <Segmented
+          label={labels.viewport}
+          value={viewport}
+          onChange={setViewport}
+          options={[
+            { value: "desktop", label: labels.desktop, icon: <Monitor aria-hidden="true" /> },
+            { value: "tablet", label: labels.tablet, icon: <Tablet aria-hidden="true" /> },
+            { value: "phone", label: labels.phone, icon: <Smartphone aria-hidden="true" /> },
+          ]}
+        />
+        <Segmented
+          label={labels.theme}
+          value={theme}
+          onChange={setChosenTheme}
+          options={[
+            { value: "light", label: labels.light, icon: <Sun aria-hidden="true" /> },
+            { value: "dark", label: labels.dark, icon: <Moon aria-hidden="true" /> },
+          ]}
+        />
+        <Segmented
+          label={labels.language}
+          value={frameLocale}
+          onChange={setFrameLocale}
+          options={[
+            { value: "en", label: "English", lang: "en" },
+            { value: "ar", label: "العربية", lang: "ar" },
+          ]}
+        />
+      </div>
+
+      <PreviewFrame
+        base={base}
+        family={family}
+        n={n}
+        locale={frameLocale}
+        theme={theme}
+        width={VIEWPORTS[viewport]}
+        title={labels.frameTitle.replace("{name}", name)}
+      />
+    </section>
+  )
+}
+
+/** The available width of an element, kept current. */
+function useWidth<T extends HTMLElement>() {
+  const ref = React.useRef<T>(null)
+  const [width, setWidth] = React.useState(0)
+  React.useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  return [ref, width] as const
+}
+
+/**
+ * The preview at one breakpoint's width, scaled down to fit the column, so the
+ * block's own breakpoints apply. The height comes from the preview's message;
+ * the theme goes to it by message, so changing it does not reload the frame.
+ * Messages are taken only from the preview host and from this frame.
+ */
+function PreviewFrame({
+  base,
+  family,
+  n,
+  locale,
+  theme,
+  width,
+  title,
+}: {
+  base: string
+  family: string
+  n: number
+  locale: FrameLocale
+  theme: Theme
+  width: number
+  title: string
+}) {
+  const [boxRef, available] = useWidth<HTMLDivElement>()
+  const frameRef = React.useRef<HTMLIFrameElement>(null)
+  const [height, setHeight] = React.useState(480)
+  const themeRef = React.useRef(theme)
+  themeRef.current = theme
+  const scale = available > 0 ? Math.min(1, available / width) : 1
+  // The address changes with the language only; the theme it loads with is
+  // the one at that moment, and later changes go by message.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const src = React.useMemo(() => frameSrc(base, locale, family, n, themeRef.current), [base, locale, family, n])
+
+  const sendTheme = React.useCallback(
+    (value: Theme) => frameRef.current?.contentWindow?.postMessage({ type: PREVIEW_MESSAGE.theme, theme: value }, base),
+    [base]
+  )
+
+  React.useEffect(() => {
+    function onMessage(event: MessageEvent) {
+      if (event.origin !== base || event.source !== frameRef.current?.contentWindow) return
+      if (event.data?.type === PREVIEW_MESSAGE.height && typeof event.data.height === "number" && event.data.height > 0) {
+        setHeight(Math.ceil(event.data.height))
+      }
+      if (event.data?.type === PREVIEW_MESSAGE.ready) sendTheme(themeRef.current)
+    }
+    window.addEventListener("message", onMessage)
+    return () => window.removeEventListener("message", onMessage)
+  }, [base, sendTheme])
+
+  React.useEffect(() => {
+    sendTheme(theme)
+  }, [theme, sendTheme])
+
+  return (
+    <div ref={boxRef} className="w-full">
+      {/* Laid out left to right in both directions, so scaling from the
+          top-left corner keeps the frame inside the box. */}
+      <div
+        dir="ltr"
+        className="mx-auto overflow-hidden rounded-md border border-border bg-background"
+        style={{ width: width * scale, height: height * scale }}
+      >
+        {available > 0 ? (
+          <iframe
+            ref={frameRef}
+            src={src}
+            title={title}
+            loading="lazy"
+            referrerPolicy="strict-origin"
+            sandbox="allow-scripts allow-same-origin"
+            style={{ width, height, transform: `scale(${scale})`, transformOrigin: "0 0" }}
+            className="block border-0"
+          />
+        ) : null}
+      </div>
+    </div>
+  )
+}
