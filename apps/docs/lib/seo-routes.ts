@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { locales, defaultLocale, type Locale } from "@/i18n/routing"
 import { registryCounts } from "@/lib/registry"
 import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
-import { GALLERY_FAMILIES } from "@/lib/pro-gallery"
+import { FIGMA_FAMILIES, GALLERY_FAMILIES, GALLERY_TEMPLATES } from "@/lib/pro-gallery"
 
 export const SITE_URL = "https://fasla.smicolon.com"
 
@@ -55,7 +55,17 @@ type BlocksRoute = {
   ar: { title: string; description: string; h1: string }
 }
 
-export type SeoRoute = CoreRoute | ComponentRoute | BlocksRoute
+/** A Fasla Pro template's page. Its body is Arabic on /ar. */
+type TemplatesRoute = {
+  kind: "templates"
+  path: `/docs/templates/${string}/`
+  title: string
+  description: string
+  h1: string
+  ar: { title: string; description: string; h1: string }
+}
+
+export type SeoRoute = CoreRoute | ComponentRoute | BlocksRoute | TemplatesRoute
 
 /** Every route the site can have; `routes` below is the ones this build publishes. */
 const catalogue = [
@@ -751,7 +761,46 @@ const galleryRoutes = GALLERY_FAMILIES.map(
     }) satisfies BlocksRoute
 )
 
-type CatalogueRoute = (typeof catalogue)[number] | typeof proInstallRoute | (typeof galleryRoutes)[number]
+/** The families that exist only in Figma: one Coming soon page each, after the families with code. */
+const figmaRoutes = FIGMA_FAMILIES.map(
+  (family) =>
+    ({
+      kind: "blocks",
+      path: family.path,
+      title: `${family.name} blocks for React and Tailwind CSS: coming soon | Fasla Pro`,
+      description: `${family.name} sections for React and Tailwind CSS are designed and on their way to Fasla Pro, in English and Arabic.`,
+      h1: family.name,
+      ar: {
+        title: `كتل ${family.ar} لمشاريع React وTailwind CSS: قريبًا | فاصلة Pro`,
+        description: `كتل ${family.ar} لمشاريع React وTailwind CSS مصمَّمة وفي طريقها إلى فاصلة Pro، بالعربية والإنجليزية.`,
+        h1: family.ar,
+      },
+    }) satisfies BlocksRoute
+)
+
+/** The templates' pages, after the Blocks section and behind the same switch. */
+const templateRoutes = GALLERY_TEMPLATES.map(
+  (template) =>
+    ({
+      kind: "templates",
+      path: template.path,
+      title: `${template.name}, a bilingual template for React and Tailwind CSS | Fasla Pro`,
+      description: `${template.name}: a complete English and Arabic site template for React and Tailwind CSS. Part of Fasla Pro.`,
+      h1: template.name,
+      ar: {
+        title: `${template.ar}، قالب ثنائي اللغة لمشاريع React وTailwind CSS | فاصلة Pro`,
+        description: `${template.ar}: قالب موقع كامل بالعربية والإنجليزية لمشاريع React وTailwind CSS. جزء من فاصلة Pro.`,
+        h1: template.ar,
+      },
+    }) satisfies TemplatesRoute
+)
+
+type CatalogueRoute =
+  | (typeof catalogue)[number]
+  | typeof proInstallRoute
+  | (typeof galleryRoutes)[number]
+  | (typeof figmaRoutes)[number]
+  | (typeof templateRoutes)[number]
 
 /**
  * The routes this build publishes: the sitemap, the metadata and the sidebar
@@ -761,7 +810,9 @@ type CatalogueRoute = (typeof catalogue)[number] | typeof proInstallRoute | (typ
 // The variable is written out here, not read through lib/pro-install-page.ts:
 // the bundler only drops the dead branch when it can see the constant.
 export const routes: readonly CatalogueRoute[] =
-  process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [...catalogue, proInstallRoute, ...galleryRoutes] : catalogue
+  process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
+    ? [...catalogue, proInstallRoute, ...galleryRoutes, ...figmaRoutes, ...templateRoutes]
+    : catalogue
 
 export type RoutePath = CatalogueRoute["path"]
 
@@ -773,6 +824,11 @@ export const componentRoutes = routes.filter(
 /** The Blocks section's pages, empty while its switch is off. */
 export const blocksRoutes = routes.filter(
   (route): route is Extract<CatalogueRoute, { kind: "blocks" }> => route.kind === "blocks"
+)
+
+/** The Templates section's pages, empty while the switch is off. */
+export const templatesRoutes = routes.filter(
+  (route): route is Extract<CatalogueRoute, { kind: "templates" }> => route.kind === "templates"
 )
 
 /** The catalogue by category, for the docs landing and sidebar. */

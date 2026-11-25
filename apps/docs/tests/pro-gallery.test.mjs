@@ -1,12 +1,26 @@
 import { describe, expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
 import path from "node:path"
-import { GALLERY_FAMILIES, MIN_SCALE, familyKey, frameScale, frameSrc, frameWidth, getCodeHref, manifestFamily, previewBase } from "../lib/pro-gallery.ts"
+import {
+  FIGMA_FAMILIES,
+  GALLERY_FAMILIES,
+  GALLERY_TEMPLATES,
+  MIN_SCALE,
+  familyKey,
+  frameScale,
+  frameSrc,
+  frameWidth,
+  getCodeHref,
+  manifestFamily,
+  manifestTemplate,
+  previewBase,
+} from "../lib/pro-gallery.ts"
 
 const docsRoot = path.resolve(import.meta.dir, "..")
 const read = (file) => readFileSync(path.join(docsRoot, file), "utf8")
 const PAGE = "app/[locale]/docs/blocks/[family]/page.pro.tsx"
 const COMPONENT = "components/pro-gallery.tsx"
+const TEMPLATE_PAGE = "app/[locale]/docs/templates/[template]/page.pro.tsx"
 
 describe("Pro gallery: the preview host's address", () => {
   test("an empty or missing address means Coming soon", () => {
@@ -21,16 +35,22 @@ describe("Pro gallery: the preview host's address", () => {
     expect(previewBase("not a url")).toBe(null)
   })
 
-  test("the page reads the variable where it uses it, so the build inlines it", () => {
+  test("the pages read the variable where they use it, so the build inlines it", () => {
     expect(read(PAGE)).toContain("previewBase(process.env.NEXT_PUBLIC_PRO_PREVIEW_URL)")
+    expect(read(TEMPLATE_PAGE)).toContain("previewBase(process.env.NEXT_PUBLIC_PRO_PREVIEW_URL)")
   })
 })
 
 describe("Pro gallery: addresses carry numbers, never registry names", () => {
-  test("a frame is <host>/<locale>/<family>/<n>/", () => {
-    expect(frameSrc("https://preview.fasla.smicolon.com", "ar", "navbar", 3, "dark")).toBe(
+  test("a frame is <host>/<locale>/<family>/<n>/, or <host>/<locale>/templates/<key>/", () => {
+    expect(frameSrc("https://preview.fasla.smicolon.com", "ar", "navbar/3", "dark")).toBe(
       "https://preview.fasla.smicolon.com/ar/navbar/3/?theme=dark"
     )
+    expect(frameSrc("https://preview.fasla.smicolon.com", "en", "templates/mahaam", "light")).toBe(
+      "https://preview.fasla.smicolon.com/en/templates/mahaam/?theme=light"
+    )
+    expect(read(COMPONENT)).toContain("address={`${family}/${type.n}`}")
+    expect(read(COMPONENT)).toContain("address={`templates/${template}`}")
   })
 
   test("Get Code opens the pricing section", () => {
@@ -53,8 +73,40 @@ describe("Pro gallery: addresses carry numbers, never registry names", () => {
       ["social-proof", "آراء العملاء"],
       ["team", "الفريق"],
       ["video-call", "مكالمات الفيديو"],
+      ["faq", "الأسئلة الشائعة"],
+      ["error-state", "صفحات الأخطاء"],
+      ["gallery", "معرض الصور"],
+      ["logo-cloud", "شعارات الشركاء"],
+      ["about", "من نحن"],
     ])
     for (const family of GALLERY_FAMILIES) expect(family.path).toBe(`/docs/blocks/${familyKey(family.path)}/`)
+  })
+
+  test("one Coming soon page for each of the 18 Figma-only families in the status file", () => {
+    const launchSet = [
+      "portfolio", "billing-payments", "marquee", "compare", "event", "download", "cookies", "banners",
+      "product-category", "product-list", "product-overview", "product-reviews", "shopping-cart",
+      "order-summary", "offers", "checkout", "marketing-banners", "gift-cards",
+    ]
+    expect(FIGMA_FAMILIES.map(({ path }) => familyKey(path))).toEqual(launchSet)
+    for (const family of FIGMA_FAMILIES) {
+      expect(family.path).toBe(`/docs/blocks/${familyKey(family.path)}/`)
+      expect(family.ar).not.toMatch(/[A-Za-z]/)
+    }
+  })
+
+  test("one page for each template, with the names the home page's template rail shows", () => {
+    const en = JSON.parse(read("messages/en.json")).landing.templates.items
+    const ar = JSON.parse(read("messages/ar.json")).landing.templates.items
+    expect(GALLERY_TEMPLATES.map(({ path }) => familyKey(path))).toEqual(["mahaam", "rihla", "qahwahouse", "sanad", "dar", "majalla"])
+    expect(Object.keys(en).sort()).toEqual(GALLERY_TEMPLATES.map(({ path }) => familyKey(path)).sort())
+    for (const template of GALLERY_TEMPLATES) {
+      const key = familyKey(template.path)
+      expect(template.path).toBe(`/docs/templates/${key}/`)
+      expect(template.name, key).toBe(en[key].name)
+      expect(template.ar, key).toBe(ar[key].name)
+      expect(template.code, key).toBe(key === "mahaam")
+    }
   })
 
   test("a family is never written as a bare key in the code the browser gets", () => {
@@ -107,6 +159,14 @@ describe("Pro gallery: the manifest", () => {
     expect(manifestFamily({ families: { navbar: { status: "live", types: [{ n: "1" }] } } }, "navbar")).toEqual({ status: "soon" })
   })
 
+  test("a template is live with its canvas, or soon; missing or broken is null", () => {
+    expect(manifestTemplate({ templates: { mahaam: { status: "live", desktop: 1440 } } }, "mahaam")).toEqual({ status: "live", desktop: 1440 })
+    expect(manifestTemplate({ templates: { mahaam: { status: "live" } } }, "mahaam")).toEqual({ status: "live", desktop: 1440 })
+    expect(manifestTemplate({ templates: { mahaam: { status: "soon" } } }, "mahaam")).toEqual({ status: "soon" })
+    expect(manifestTemplate({ families: {} }, "mahaam")).toBe(null)
+    expect(manifestTemplate({ templates: { mahaam: { status: "maybe" } } }, "mahaam")).toBe(null)
+  })
+
   test("a missing or out-of-range desktop width falls back to 1440", () => {
     for (const desktop of [undefined, 800, 2000, 1100.5, "1024"]) {
       expect(manifestFamily({ families: { navbar: { ...live, desktop } } }, "navbar")?.desktop, String(desktop)).toBe(1440)
@@ -117,11 +177,12 @@ describe("Pro gallery: the manifest", () => {
 describe("Pro gallery: preview only", () => {
   test("the page is built only with the launch-day switch (page.pro.tsx)", () => {
     expect(read(PAGE)).toContain("generateStaticParams")
+    expect(read(TEMPLATE_PAGE)).toContain("generateStaticParams")
     expect(read("next.config.mjs")).toContain('"pro.tsx"')
   })
 
   test("no code, no copy button, no registry, no install command", () => {
-    for (const file of [PAGE, COMPONENT, "lib/pro-gallery.ts"]) {
+    for (const file of [PAGE, TEMPLATE_PAGE, COMPONENT, "components/pro-gallery-page.tsx", "lib/pro-gallery.ts"]) {
       const source = read(file)
       expect(source, file).not.toContain("CodeBlock")
       expect(source, file).not.toContain("clipboard")
@@ -148,6 +209,10 @@ describe("Pro gallery: preview only", () => {
     expect(en.proBadge).toBe("Pro")
     expect(ar.proBadge).toBe("Pro")
     expect(ar.soon.body).toContain("المجموعة")
+    expect(ar.soon.figma).toContain("المجموعة")
+    expect(typeof en.soon.figma).toBe("string")
+    expect(typeof en.soon.template).toBe("string")
+    expect(typeof ar.soon.template).toBe("string")
     expect(en.newTab).toBe("Open in a new tab")
     expect(ar.newTab).toBe("افتح في علامة تبويب جديدة")
     for (const family of GALLERY_FAMILIES) {

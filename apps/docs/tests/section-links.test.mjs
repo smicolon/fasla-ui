@@ -63,13 +63,15 @@ describe("Top-level section links", () => {
     }
   })
 
-  // The one exception is the Install blocks guide, built only when its
-  // launch-day switch is on (page.pro.tsx; see pro-install-page.test.mjs).
-  test("adds no blocks or templates route, apart from the switched Install blocks page and family galleries", () => {
+  // The exceptions are the Install blocks guide, the family galleries and the
+  // template pages, built only when the launch-day switch is on (page.pro.tsx;
+  // see pro-install-page.test.mjs).
+  test("adds no blocks or templates route, apart from the switched Install blocks, family and template pages", () => {
     const blocksDir = path.join(docsRoot, "app/[locale]/docs/blocks")
     const files = readdirSync(blocksDir, { recursive: true }).map(String).sort()
     expect(files).toEqual(["[family]", path.join("[family]", "page.pro.tsx"), "install", path.join("install", "page.pro.tsx")])
-    expect(existsSync(path.join(docsRoot, "app/[locale]/docs/templates"))).toBe(false)
+    const templatesDir = path.join(docsRoot, "app/[locale]/docs/templates")
+    expect(readdirSync(templatesDir, { recursive: true }).map(String).sort()).toEqual(["[template]", path.join("[template]", "page.pro.tsx")])
   })
 
   test("the Storybook link is relative and opens the Button docs in this site's Storybook", async () => {

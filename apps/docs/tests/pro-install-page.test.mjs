@@ -65,6 +65,16 @@ describe("Install blocks page: the launch-day switch", () => {
       "/docs/blocks/social-proof/",
       "/docs/blocks/team/",
       "/docs/blocks/video-call/",
+      "/docs/blocks/faq/",
+      "/docs/blocks/error-state/",
+      "/docs/blocks/gallery/",
+      "/docs/blocks/logo-cloud/",
+      "/docs/blocks/about/",
+      ...[
+        "portfolio", "billing-payments", "marquee", "compare", "event", "download", "cookies", "banners",
+        "product-category", "product-list", "product-overview", "product-reviews", "shopping-cart",
+        "order-summary", "offers", "checkout", "marketing-banners", "gift-cards",
+      ].map((key) => `/docs/blocks/${key}/`),
     ])
     expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/blocks/install/")
     expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/blocks/install/")
@@ -120,7 +130,9 @@ describe("Install blocks page: the launch-day switch", () => {
   })
 
   test("the route and the header read the documented variable where they use it", () => {
-    expect(read("lib/seo-routes.ts")).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [...catalogue, proInstallRoute, ...galleryRoutes]')
+    expect(read("lib/seo-routes.ts")).toContain(
+      'process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"\n    ? [...catalogue, proInstallRoute, ...galleryRoutes, ...figmaRoutes, ...templateRoutes]'
+    )
     expect(read("components/site-header.tsx")).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"')
     expect(read("lib/pro-install-page.ts")).toContain(`"${PATH}"`)
   })

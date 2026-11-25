@@ -31,7 +31,55 @@ export const GALLERY_FAMILIES = [
   { path: "/docs/blocks/social-proof/", name: "Social Proof", ar: "آراء العملاء", messages: "socialProof" },
   { path: "/docs/blocks/team/", name: "Team", ar: "الفريق", messages: "team" },
   { path: "/docs/blocks/video-call/", name: "Video Call", ar: "مكالمات الفيديو", messages: "videoCall" },
+  { path: "/docs/blocks/faq/", name: "FAQ", ar: "الأسئلة الشائعة", messages: "faq" },
+  { path: "/docs/blocks/error-state/", name: "Error State", ar: "صفحات الأخطاء", messages: "errorState" },
+  { path: "/docs/blocks/gallery/", name: "Gallery", ar: "معرض الصور", messages: "gallery" },
+  { path: "/docs/blocks/logo-cloud/", name: "Logo Cloud", ar: "شعارات الشركاء", messages: "logoCloud" },
+  { path: "/docs/blocks/about/", name: "About", ar: "من نحن", messages: "about" },
 ] as const
+
+/**
+ * The families that exist only in Figma, with no code yet: one Coming soon
+ * page each, after the families with code. The Arabic names are the proposals
+ * in pro-audit/PRO-FAMILY-NAMES-AR.md, NOT YET APPROVED (2026-11-25).
+ */
+export const FIGMA_FAMILIES = [
+  { path: "/docs/blocks/portfolio/", name: "Portfolio", ar: "معرض الأعمال" },
+  { path: "/docs/blocks/billing-payments/", name: "Billing & Payments", ar: "الفوترة والدفع" },
+  { path: "/docs/blocks/marquee/", name: "Marquee", ar: "الشريط المتحرك" },
+  { path: "/docs/blocks/compare/", name: "Compare", ar: "المقارنة" },
+  { path: "/docs/blocks/event/", name: "Event", ar: "الفعاليات" },
+  { path: "/docs/blocks/download/", name: "Download", ar: "التنزيل" },
+  { path: "/docs/blocks/cookies/", name: "Cookies", ar: "ملفات تعريف الارتباط" },
+  { path: "/docs/blocks/banners/", name: "Banners", ar: "اللافتات" },
+  { path: "/docs/blocks/product-category/", name: "Product Category", ar: "فئات المنتجات" },
+  { path: "/docs/blocks/product-list/", name: "Product List", ar: "قوائم المنتجات" },
+  { path: "/docs/blocks/product-overview/", name: "Product Overview", ar: "تفاصيل المنتج" },
+  { path: "/docs/blocks/product-reviews/", name: "Product Reviews", ar: "تقييمات المنتجات" },
+  { path: "/docs/blocks/shopping-cart/", name: "Shopping Cart", ar: "سلة التسوّق" },
+  { path: "/docs/blocks/order-summary/", name: "Order Summary & Tracking", ar: "ملخّص الطلب وتتبّعه" },
+  { path: "/docs/blocks/offers/", name: "Offers", ar: "العروض" },
+  { path: "/docs/blocks/checkout/", name: "Checkout", ar: "إتمام الشراء" },
+  { path: "/docs/blocks/marketing-banners/", name: "Marketing banners", ar: "اللافتات التسويقية" },
+  { path: "/docs/blocks/gift-cards/", name: "Gift Cards", ar: "بطاقات الهدايا" },
+] as const
+
+/**
+ * The templates, one page each at /docs/templates/<key>/, with the names the
+ * home page's template rail already shows (landing.templates.items). Mahaam
+ * is the one with code: its page frames the preview host once the manifest
+ * calls it live. The other five are names only and show Coming soon.
+ */
+export const GALLERY_TEMPLATES = [
+  { path: "/docs/templates/mahaam/", name: "Mahaam", ar: "مهام", code: true },
+  { path: "/docs/templates/rihla/", name: "Rihla", ar: "رحلة", code: false },
+  { path: "/docs/templates/qahwahouse/", name: "Qahwa House", ar: "بيت القهوة", code: false },
+  { path: "/docs/templates/sanad/", name: "Sanad", ar: "سند", code: false },
+  { path: "/docs/templates/dar/", name: "Dar", ar: "دار", code: false },
+  { path: "/docs/templates/majalla/", name: "Majalla", ar: "مجلة", code: false },
+] as const
+
+export type GalleryTemplate = (typeof GALLERY_TEMPLATES)[number]
 
 export type GalleryFamily = (typeof GALLERY_FAMILIES)[number]
 
@@ -41,8 +89,14 @@ export const familyKey = (path: string) => path.split("/").filter(Boolean).at(-1
 /** A family page's route, locale-agnostic like every catalogue path. */
 export const galleryPath = (family: string) => `/docs/blocks/${family}/` as const
 
-/** The family a page key belongs to, or undefined. */
+/** The family with code a page key belongs to, or undefined. */
 export const galleryFamily = (key: string) => GALLERY_FAMILIES.find((family) => familyKey(family.path) === key)
+
+/** The Figma-only family a page key belongs to, or undefined. */
+export const figmaFamily = (key: string) => FIGMA_FAMILIES.find((family) => familyKey(family.path) === key)
+
+/** The template a page key belongs to, or undefined. */
+export const galleryTemplate = (key: string) => GALLERY_TEMPLATES.find((template) => familyKey(template.path) === key)
 
 /**
  * The preview host's origin, or null while it is not set. Read where the
@@ -104,9 +158,12 @@ export const PREVIEW_MESSAGE = {
   theme: "fasla-preview:theme",
 } as const
 
-/** One Type's frame address: its family and number, never a registry name. */
-export function frameSrc(base: string, locale: FrameLocale, family: string, n: number, theme: Theme): string {
-  return `${base}/${locale}/${family}/${n}/?theme=${theme}`
+/**
+ * A frame's address. `address` is a Type's family and number, `navbar/3`, or a
+ * template's, `templates/mahaam`: never a registry name.
+ */
+export function frameSrc(base: string, locale: FrameLocale, address: string, theme: Theme): string {
+  return `${base}/${locale}/${address}/?theme=${theme}`
 }
 
 /** Where "Get Code" goes: the pricing section of the home page. */
@@ -116,6 +173,27 @@ export const getCodeHref = (locale: string) => `/${locale}/#pricing`
 export type ManifestFamily =
   | { status: "live"; desktop: number; types: { n: number; name: { en: string; ar: string } }[] }
   | { status: "soon" }
+
+/** What the preview host's manifest.json says about one template. */
+export type ManifestTemplate = { status: "live"; desktop: number } | { status: "soon" }
+
+/** One template's entry from a manifest, or null when it is missing or malformed. */
+export function manifestTemplate(manifest: unknown, template: string): ManifestTemplate | null {
+  const entry = (manifest as { templates?: Record<string, unknown> } | null)?.templates?.[template] as
+    | { status?: unknown; desktop?: unknown }
+    | undefined
+  if (!entry) return null
+  if (entry.status === "soon") return { status: "soon" }
+  if (entry.status !== "live") return null
+  return { status: "live", desktop: desktopWidth(entry.desktop) }
+}
+
+/** A manifest's desktop canvas, or 1440 when it is missing or out of range. */
+function desktopWidth(value: unknown): number {
+  return Number.isInteger(value) && (value as number) >= DESKTOP_WIDTH.min && (value as number) <= DESKTOP_WIDTH.max
+    ? (value as number)
+    : VIEWPORTS.desktop
+}
 
 /** One family's entry from a manifest, or null when it is missing or malformed. */
 export function manifestFamily(manifest: unknown, family: string): ManifestFamily | null {
@@ -129,9 +207,5 @@ export function manifestFamily(manifest: unknown, family: string): ManifestFamil
     (type): type is { n: number; name: { en: string; ar: string } } =>
       Number.isInteger(type?.n) && typeof type?.name?.en === "string" && typeof type?.name?.ar === "string"
   )
-  const desktop =
-    Number.isInteger(entry.desktop) && (entry.desktop as number) >= DESKTOP_WIDTH.min && (entry.desktop as number) <= DESKTOP_WIDTH.max
-      ? (entry.desktop as number)
-      : VIEWPORTS.desktop
-  return types.length > 0 ? { status: "live", desktop, types } : { status: "soon" }
+  return types.length > 0 ? { status: "live", desktop: desktopWidth(entry.desktop), types } : { status: "soon" }
 }

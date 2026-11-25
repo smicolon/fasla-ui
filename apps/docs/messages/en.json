@@ -99,6 +99,7 @@
     "sidebar": {
       "gettingStarted": "Getting started",
       "blocks": "Blocks",
+      "templates": "Templates",
       "primitives": "UI primitives",
       "effects": "Effects",
       "introduction": "Introduction",
@@ -472,7 +473,12 @@
         "howItWorks": "Sections that walk through a process step by step: timelines, steps beside photos, cards and panels, tabs and accordions, and an orbital diagram.",
         "socialProof": "Sections that let customers speak for you: testimonial grids and walls, large quotes, portraits and photo quotes, carousels, reviews and figures, video stories and case studies.",
         "team": "Sections that introduce the people behind a product: grids and portrait walls, directories and tables, a founder spotlight, a carousel, profile cards, and a call to join the team.",
-        "videoCall": "Screens for a video call, from the lobby to the summary: grid and speaker views, screen sharing, side panels and controls, waiting rooms and incoming calls, captions, meeting links and recaps."
+        "videoCall": "Screens for a video call, from the lobby to the summary: grid and speaker views, screen sharing, side panels and controls, waiting rooms and incoming calls, captions, meeting links and recaps.",
+        "faq": "Sections that answer the questions visitors ask: accordions and grids, search and topics, help centres, and a way to reach support.",
+        "errorState": "Pages for when something goes wrong: not found, server errors, no access, offline and maintenance, empty results, and ways back.",
+        "gallery": "Sections that show photos and video: grids and masonry, bentos and collages, sliders and rails, a lightbox, and before and after.",
+        "logoCloud": "Sections that show who uses a product: rows and walls of logos, logos with quotes and figures, integrations, and a closing call to action.",
+        "about": "Sections that tell a company’s story: mission and values, how it works, the story in photos, impact figures, and a letter from the team."
       },
       "try": "Try each one at desktop, tablet and phone width, in English and Arabic, light and dark.",
       "viewport": {
@@ -495,7 +501,9 @@
       "retry": "Try again",
       "soon": {
         "body": "The live previews of this family are on their way.",
-        "link": "Install blocks"
+        "link": "Install blocks",
+        "figma": "This family is designed in Figma and on its way to code. Its live previews will appear here once it is built.",
+        "template": "This template is on its way. Its live preview will appear here once it is ready."
       }
     },
     "propsTable": {

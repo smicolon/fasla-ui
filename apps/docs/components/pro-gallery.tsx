@@ -14,8 +14,10 @@ import {
   frameWidth,
   getCodeHref,
   manifestFamily,
+  manifestTemplate,
   type FrameLocale,
   type ManifestFamily,
+  type ManifestTemplate,
   type Theme,
   type Viewport,
 } from "@/lib/pro-gallery"
@@ -40,7 +42,58 @@ export type GalleryLabels = {
   retry: string
 }
 
-type Load = { state: "loading" } | { state: "failed" } | { state: "ready"; family: ManifestFamily | null }
+type Load<T> = { state: "loading" } | { state: "failed" } | { state: "ready"; entry: T | null }
+
+/** The preview host's manifest.json, read once, with a retry. `pick` takes the entry the page needs. */
+function useManifestEntry<T>(base: string, pick: (manifest: unknown) => T | null) {
+  const [load, setLoad] = React.useState<Load<T>>({ state: "loading" })
+  const [attempt, setAttempt] = React.useState(0)
+  const pickRef = React.useRef(pick)
+  pickRef.current = pick
+
+  React.useEffect(() => {
+    let cancelled = false
+    setLoad({ state: "loading" })
+    fetch(`${base}/manifest.json`, { credentials: "omit" })
+      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+      .then((manifest: unknown) => {
+        if (!cancelled) setLoad({ state: "ready", entry: pickRef.current(manifest) })
+      })
+      .catch(() => {
+        if (!cancelled) setLoad({ state: "failed" })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [base, attempt])
+
+  return [load, () => setAttempt((value) => value + 1)] as const
+}
+
+/** The loading and failed states, shared by the family and template pages; null once ready. */
+function ManifestState({ load, labels, retry, cards }: { load: Load<unknown>; labels: GalleryLabels; retry: () => void; cards: number }) {
+  if (load.state === "loading") {
+    return (
+      <div role="status" className="space-y-8">
+        <span className="sr-only">{labels.loading}</span>
+        {Array.from({ length: cards }, (_, index) => (
+          <div key={index} aria-hidden="true" className="h-72 animate-pulse rounded-xl border border-border bg-muted/50" />
+        ))}
+      </div>
+    )
+  }
+  if (load.state === "failed") {
+    return (
+      <div role="alert" className="space-y-4 rounded-xl border border-border p-6">
+        <p className="text-muted-foreground">{labels.loadFailed}</p>
+        <Button variant="outline" size="sm" onClick={retry}>
+          {labels.retry}
+        </Button>
+      </div>
+    )
+  }
+  return null
+}
 
 /**
  * A family's Types, each live in a frame from the preview host. The host's
@@ -60,48 +113,10 @@ export function ProGallery({
   labels: GalleryLabels
   soon: React.ReactNode
 }) {
-  const [load, setLoad] = React.useState<Load>({ state: "loading" })
-  const [attempt, setAttempt] = React.useState(0)
+  const [load, retry] = useManifestEntry<ManifestFamily>(base, (manifest) => manifestFamily(manifest, family))
+  if (load.state !== "ready") return <ManifestState load={load} labels={labels} retry={retry} cards={2} />
 
-  React.useEffect(() => {
-    let cancelled = false
-    setLoad({ state: "loading" })
-    fetch(`${base}/manifest.json`, { credentials: "omit" })
-      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
-      .then((manifest: unknown) => {
-        if (!cancelled) setLoad({ state: "ready", family: manifestFamily(manifest, family) })
-      })
-      .catch(() => {
-        if (!cancelled) setLoad({ state: "failed" })
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [base, family, attempt])
-
-  if (load.state === "loading") {
-    return (
-      <div role="status" className="space-y-8">
-        <span className="sr-only">{labels.loading}</span>
-        {[0, 1].map((index) => (
-          <div key={index} aria-hidden="true" className="h-72 animate-pulse rounded-xl border border-border bg-muted/50" />
-        ))}
-      </div>
-    )
-  }
-
-  if (load.state === "failed") {
-    return (
-      <div role="alert" className="space-y-4 rounded-xl border border-border p-6">
-        <p className="text-muted-foreground">{labels.loadFailed}</p>
-        <Button variant="outline" size="sm" onClick={() => setAttempt((value) => value + 1)}>
-          {labels.retry}
-        </Button>
-      </div>
-    )
-  }
-
-  const live = load.family
+  const live = load.entry
   if (!live || live.status !== "live") return <>{soon}</>
 
   return (
@@ -110,9 +125,8 @@ export function ProGallery({
         <TypeCard
           key={type.n}
           base={base}
-          family={family}
+          address={`${family}/${type.n}`}
           desktop={live.desktop}
-          n={type.n}
           name={type.name[locale]}
           locale={locale}
           labels={labels}
@@ -120,6 +134,34 @@ export function ProGallery({
       ))}
     </div>
   )
+}
+
+/**
+ * A whole template in one frame from the preview host, once the manifest
+ * calls it live; Coming soon until then.
+ */
+export function ProTemplate({
+  base,
+  template,
+  name,
+  locale,
+  labels,
+  soon,
+}: {
+  base: string
+  template: string
+  name: string
+  locale: FrameLocale
+  labels: GalleryLabels
+  soon: React.ReactNode
+}) {
+  const [load, retry] = useManifestEntry<ManifestTemplate>(base, (manifest) => manifestTemplate(manifest, template))
+  if (load.state !== "ready") return <ManifestState load={load} labels={labels} retry={retry} cards={1} />
+
+  const live = load.entry
+  if (!live || live.status !== "live") return <>{soon}</>
+
+  return <TypeCard base={base} address={`templates/${template}`} desktop={live.desktop} name={name} locale={locale} labels={labels} />
 }
 
 /** A row of toggle buttons, one pressed. Not tabs: the frame changes in place. */
@@ -157,21 +199,20 @@ function Segmented<T extends string>({
   )
 }
 
-/** One Type: its name, the Pro label, Get Code, the three switchers and the frame. */
+/** One Type, or one template: its name, the Pro label, Get Code, the three switchers and the frame. */
 function TypeCard({
   base,
-  family,
+  address,
   desktop,
-  n,
   name,
   locale,
   labels,
 }: {
   base: string
-  family: string
-  /** The family's desktop canvas width, from the manifest. */
+  /** The frame's address on the preview host: `navbar/3`, or `templates/mahaam`. */
+  address: string
+  /** The family's (or template's) desktop canvas width, from the manifest. */
   desktop: number
-  n: number
   name: string
   locale: FrameLocale
   labels: GalleryLabels
@@ -182,7 +223,7 @@ function TypeCard({
   const [frameLocale, setFrameLocale] = React.useState<FrameLocale>(locale)
   // The site's theme until the reader picks one for this card.
   const theme: Theme = chosenTheme ?? (resolvedTheme === "dark" ? "dark" : "light")
-  const id = `${family}-${n}`
+  const id = address.replace("/", "-")
 
   return (
     <section aria-labelledby={`${id}-title`} className="scroll-mt-24 space-y-4 rounded-xl border border-border p-4 sm:p-6">
@@ -233,7 +274,7 @@ function TypeCard({
           ]}
         />
         <Button asChild variant="outline" size="sm" className="ms-auto">
-          <a href={frameSrc(base, frameLocale, family, n, theme)} target="_blank" rel="noopener noreferrer">
+          <a href={frameSrc(base, frameLocale, address, theme)} target="_blank" rel="noopener noreferrer">
             <ExternalLink aria-hidden="true" />
             {labels.newTab}
           </a>
@@ -242,8 +283,7 @@ function TypeCard({
 
       <PreviewFrame
         base={base}
-        family={family}
-        n={n}
+        address={address}
         locale={frameLocale}
         theme={theme}
         viewport={viewport}
@@ -277,8 +317,7 @@ function useWidth<T extends HTMLElement>() {
  */
 function PreviewFrame({
   base,
-  family,
-  n,
+  address,
   locale,
   theme,
   viewport,
@@ -286,8 +325,7 @@ function PreviewFrame({
   title,
 }: {
   base: string
-  family: string
-  n: number
+  address: string
   locale: FrameLocale
   theme: Theme
   viewport: Viewport
@@ -304,7 +342,7 @@ function PreviewFrame({
   // The address changes with the language only; the theme it loads with is
   // the one at that moment, and later changes go by message.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const src = React.useMemo(() => frameSrc(base, locale, family, n, themeRef.current), [base, locale, family, n])
+  const src = React.useMemo(() => frameSrc(base, locale, address, themeRef.current), [base, locale, address])
 
   const sendTheme = React.useCallback(
     (value: Theme) => frameRef.current?.contentWindow?.postMessage({ type: PREVIEW_MESSAGE.theme, theme: value }, base),
