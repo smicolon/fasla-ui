@@ -11,16 +11,32 @@
  */
 
 /**
- * The families with a page. Stage 1: Navbar only. The Arabic family names
- * wait for approval (pro-audit/PRO-FAMILY-NAMES-AR.md); until then the Arabic
- * pages show the English name.
+ * The families with a gallery page, in the sidebar's order, with their
+ * approved Arabic names (2026-11-25). Each is listed by its page address, not
+ * by a bare key: four addresses are also registry item names, and the private
+ * free-only check allows them only in that form (and inside the page itself).
+ * `messages` is the family's key under docs.blocksGallery.lead.
  */
-export const GALLERY_FAMILIES = [{ key: "navbar", name: "Navbar" }] as const
+export const GALLERY_FAMILIES = [
+  { path: "/docs/blocks/navbar/", name: "Navbar", ar: "شريط التنقل", messages: "navbar" },
+  { path: "/docs/blocks/hero/", name: "Hero", ar: "القسم الرئيسي", messages: "hero" },
+  { path: "/docs/blocks/pricing/", name: "Pricing", ar: "الأسعار", messages: "pricing" },
+  { path: "/docs/blocks/footer/", name: "Footer", ar: "التذييل", messages: "footer" },
+  { path: "/docs/blocks/authentications/", name: "Authentications", ar: "تسجيل الدخول", messages: "authentications" },
+  { path: "/docs/blocks/features/", name: "Features", ar: "المميزات", messages: "features" },
+  { path: "/docs/blocks/contact-us/", name: "Contact Us", ar: "تواصل معنا", messages: "contactUs" },
+] as const
 
-export type GalleryFamily = (typeof GALLERY_FAMILIES)[number]["key"]
+export type GalleryFamily = (typeof GALLERY_FAMILIES)[number]
+
+/** The family's key in the preview host and its manifest: the address's last part. */
+export const familyKey = (path: string) => path.split("/").filter(Boolean).at(-1) ?? ""
 
 /** A family page's route, locale-agnostic like every catalogue path. */
 export const galleryPath = (family: string) => `/docs/blocks/${family}/` as const
+
+/** The family a page key belongs to, or undefined. */
+export const galleryFamily = (key: string) => GALLERY_FAMILIES.find((family) => familyKey(family.path) === key)
 
 /**
  * The preview host's origin, or null while it is not set. Read where the
@@ -35,6 +51,18 @@ export function previewBase(value: string | undefined): string | null {
   } catch {
     return null
   }
+}
+
+/**
+ * The smallest a frame is scaled down to fit the column. Below it the frame
+ * keeps this size and its box scrolls sideways (a 1440px desktop stays legible).
+ */
+export const MIN_SCALE = 0.75
+
+/** A frame's scale: the column's width over the frame's, between MIN_SCALE and 1. */
+export function frameScale(available: number, width: number): number {
+  if (available <= 0) return 1
+  return Math.max(MIN_SCALE, Math.min(1, available / width))
 }
 
 /** The widths a frame renders at: Figma's three breakpoints. */

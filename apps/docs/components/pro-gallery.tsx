@@ -3,13 +3,14 @@
 import * as React from "react"
 import Link from "next/link"
 import { useTheme } from "next-themes"
-import { Lock, Monitor, Moon, Smartphone, Sun, Tablet } from "lucide-react"
+import { ExternalLink, Lock, Monitor, Moon, Smartphone, Sun, Tablet } from "lucide-react"
 import { Badge } from "@fasla-ui/ui/badge/badge"
 import { Button } from "@fasla-ui/ui/button/button"
 import { cn } from "@/lib/utils"
 import {
   PREVIEW_MESSAGE,
   VIEWPORTS,
+  frameScale,
   frameSrc,
   getCodeHref,
   manifestFamily,
@@ -22,6 +23,8 @@ import {
 export type GalleryLabels = {
   proBadge: string
   getCode: string
+  /** The "open in a new tab" link, for screen readers and the tooltip. */
+  newTab: string
   viewport: string
   desktop: string
   tablet: string
@@ -187,7 +190,7 @@ function TypeCard({
         </Button>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Segmented
           label={labels.viewport}
           value={viewport}
@@ -216,6 +219,12 @@ function TypeCard({
             { value: "ar", label: "العربية", lang: "ar" },
           ]}
         />
+        <Button asChild variant="outline" size="sm" className="ms-auto">
+          <a href={frameSrc(base, frameLocale, family, n, theme)} target="_blank" rel="noopener noreferrer">
+            <ExternalLink aria-hidden="true" />
+            {labels.newTab}
+          </a>
+        </Button>
       </div>
 
       <PreviewFrame
@@ -273,7 +282,8 @@ function PreviewFrame({
   const [height, setHeight] = React.useState(480)
   const themeRef = React.useRef(theme)
   themeRef.current = theme
-  const scale = available > 0 ? Math.min(1, available / width) : 1
+  const scale = frameScale(available, width)
+  const scrollerRef = React.useRef<HTMLDivElement>(null)
   // The address changes with the language only; the theme it loads with is
   // the one at that moment, and later changes go by message.
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -300,12 +310,20 @@ function PreviewFrame({
     sendTheme(theme)
   }, [theme, sendTheme])
 
+  // A frame wider than the column scrolls sideways. An Arabic block starts at
+  // its right edge, so the scroll starts there too.
+  React.useEffect(() => {
+    const scroller = scrollerRef.current
+    if (scroller) scroller.scrollLeft = locale === "ar" ? scroller.scrollWidth : 0
+  }, [locale, width, available])
+
   return (
     <div ref={boxRef} className="w-full">
       {/* Laid out left to right in both directions, so scaling from the
-          top-left corner keeps the frame inside the box. */}
+          top-left corner keeps the frame inside the box; wider than the
+          column, it scrolls sideways inside this box, never the page. */}
+      <div ref={scrollerRef} dir="ltr" className="max-w-full overflow-x-auto">
       <div
-        dir="ltr"
         className="mx-auto overflow-hidden rounded-md border border-border bg-background"
         style={{ width: width * scale, height: height * scale }}
       >
@@ -321,6 +339,7 @@ function PreviewFrame({
             className="block border-0"
           />
         ) : null}
+      </div>
       </div>
     </div>
   )
