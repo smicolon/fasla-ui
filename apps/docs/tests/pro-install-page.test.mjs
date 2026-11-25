@@ -289,8 +289,11 @@ describe("Install blocks page: the landing header and footer Blocks link", () =>
     const links = read("app/[locale]/(home)/_components/links.ts")
     expect(links).toContain('blocks: (locale: string) => blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1")')
     const showcase = read("app/[locale]/(home)/_components/pro-showcase.tsx")
-    // One in the card map (14 cards), one on the "Browse all blocks" button.
-    expect(showcase.match(/href=\{landingLinks\.blocks\(locale\)\}/g)).toHaveLength(2)
+    // The cards go through cardHref (the 11 with a family take landingLinks.blocks,
+    // the 5 without one their own Coming soon page); "Browse all blocks" takes it directly.
+    expect(showcase.match(/href=\{landingLinks\.blocks\(locale\)\}/g)).toHaveLength(1)
+    expect(showcase).toContain("href={cardHref(key, locale)}")
+    expect(showcase).toContain(": landingLinks.blocks(locale)")
     expect(showcase).toMatch(/<Link href=\{landingLinks\.blocks\(locale\)\}>\s*\{t\("all"\)\}/)
     expect(read("app/[locale]/(home)/_components/pro-template-rail.tsx")).not.toContain("landingLinks.blocks")
   })

@@ -4,7 +4,7 @@ import { Badge } from "@fasla-ui/ui/badge/badge"
 import { Button } from "@fasla-ui/ui/button/button"
 import { cn } from "@/lib/utils"
 import { ArrowEndIcon } from "./icons"
-import { landingLinks } from "./links"
+import { CARD_SOON_PAGES, landingLinks } from "./links"
 import { ProTemplateRail } from "./pro-template-rail"
 import { SectionHead, Stroked } from "./section-head"
 
@@ -69,6 +69,16 @@ const FAMILIES: [string, string, number, number][] = [
   ["toast", "toast", 6, 1],
 ]
 
+/**
+ * Where a card goes: its own Coming soon page when no block family is behind
+ * it (CARD_SOON_PAGES), otherwise the Blocks link (Install blocks with the
+ * launch switch on, Coming soon without).
+ */
+const cardHref = (key: string, locale: string) =>
+  key in CARD_SOON_PAGES
+    ? landingLinks.comingSoonItem(locale, CARD_SOON_PAGES[key as keyof typeof CARD_SOON_PAGES])
+    : landingLinks.blocks(locale)
+
 /** Narrower screens show fewer cards: twelve below 1180px, eight below 860px, four below 640px. */
 const hideFrom = (i: number) =>
   cn(i >= 12 && "max-[1180px]:hidden", i >= 8 && "max-[860px]:hidden", i >= 4 && "max-[640px]:hidden")
@@ -95,7 +105,7 @@ export async function ProBlocksShowcase() {
             {FAMILIES.map(([key, file, count, fresh], i) => (
               <li key={key} className={hideFrom(i)}>
                 <Link
-                  href={landingLinks.blocks(locale)}
+                  href={cardHref(key, locale)}
                   className="block overflow-hidden rounded-xl border border-transparent bg-muted transition-colors duration-300 hover:border-border hover:bg-[color-mix(in_oklch,var(--muted)_70%,var(--border))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground dark:bg-card"
                 >
                   <div className="p-3">

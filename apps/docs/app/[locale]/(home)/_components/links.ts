@@ -4,6 +4,19 @@ import { blocksLink } from "@/lib/pro-install-page"
 const comingSoon = (locale: string) => `/${locale}/coming-soon/`
 
 /**
+ * The Pro section cards that have no block family behind them, neither in
+ * code nor in Figma, each with its own Coming soon page at
+ * /<locale>/coming-soon/<item>/: card key (landing.blocks.families) → item.
+ */
+export const CARD_SOON_PAGES = {
+  dash: "dashboard",
+  chat: "messages",
+  ai: "ai-assistant",
+  cal: "date-pickers",
+  toast: "notifications",
+} as const
+
+/**
  * Every destination the landing page links to, in one place.
  *
  * `templates`, `pro` and `team` go to the Coming soon page: the templates are
@@ -17,6 +30,8 @@ export const landingLinks = {
   docs: (locale: string) => `/${locale}/docs/`,
   components: (locale: string) => `/${locale}/docs/components/button/`,
   comingSoon,
+  /** One card's own Coming soon page (CARD_SOON_PAGES). */
+  comingSoonItem: (locale: string, item: string) => `/${locale}/coming-soon/${item}/`,
   // The switch is tested here, inline, so the bundler folds it (see
   // lib/pro-install-page.ts).
   blocks: (locale: string) => blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"),

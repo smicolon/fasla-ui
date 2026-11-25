@@ -40,7 +40,8 @@ describe("Coming soon: Notify me about Pro", () => {
   })
 
   test("the page shows the waitlist form in that place, and the mailto lives only in the fallback", () => {
-    const page = read("app/[locale]/(home)/coming-soon/page.tsx")
+    expect(read("app/[locale]/(home)/coming-soon/page.tsx")).toContain("<ComingSoonView locale={locale} />")
+    const page = read("app/[locale]/(home)/_components/coming-soon-view.tsx")
     expect(page).toContain('<WaitlistForm source="coming-soon"')
     expect(page).not.toContain("mailto:")
     expect(page).not.toContain("notifyProMailto")
