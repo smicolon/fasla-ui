@@ -14,6 +14,7 @@ import {
   manifestFamily,
   manifestTemplate,
   previewBase,
+  sidebarShowsBlocksPath,
 } from "../lib/pro-gallery.ts"
 
 const docsRoot = path.resolve(import.meta.dir, "..")
@@ -114,6 +115,33 @@ describe("Pro gallery: addresses carry numbers, never registry names", () => {
     // only as a page address. The list holds addresses, and keys are derived.
     expect(read("lib/pro-gallery.ts")).not.toMatch(/key: "/)
     expect(read("lib/seo-routes.ts")).not.toMatch(/"(social-proof|contact-us|video-call|how-it-works)"/)
+  })
+})
+
+describe("Pro gallery: the Blocks sidebar shows live families only", () => {
+  const base = "https://preview.fasla.smicolon.com"
+  const manifest = { families: { navbar: { status: "live", types: [{ n: 1, name: { en: "A", ar: "ب" } }] }, faq: { status: "soon" } } }
+
+  test("Install blocks always; a Figma-only family never", () => {
+    for (const b of [base, null]) for (const m of [manifest, null]) {
+      expect(sidebarShowsBlocksPath("/docs/blocks/install/", b, m)).toBe(true)
+      expect(sidebarShowsBlocksPath("/docs/blocks/shopping-cart/", b, m)).toBe(false)
+    }
+  })
+
+  test("a family with code: only if the manifest calls it live; none without a preview host", () => {
+    expect(sidebarShowsBlocksPath("/docs/blocks/navbar/", base, manifest)).toBe(true)
+    expect(sidebarShowsBlocksPath("/docs/blocks/faq/", base, manifest)).toBe(false)
+    expect(sidebarShowsBlocksPath("/docs/blocks/hero/", base, manifest)).toBe(false)
+    expect(sidebarShowsBlocksPath("/docs/blocks/faq/", base, null)).toBe(true)
+    expect(sidebarShowsBlocksPath("/docs/blocks/navbar/", null, manifest)).toBe(false)
+  })
+
+  test("the sidebar filters its Blocks links with it, and the section stays behind the switch", () => {
+    const sidebar = read("components/docs-sidebar.tsx")
+    expect(sidebar).toContain("blocksRoutes.filter((route) => sidebarShowsBlocksPath(route.path, base, manifest))")
+    expect(sidebar).toContain("{blocksLinks.map((route) => (")
+    expect(sidebar).toContain("{blocksRoutes.length > 0 && (")
   })
 })
 

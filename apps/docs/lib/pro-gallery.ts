@@ -40,8 +40,9 @@ export const GALLERY_FAMILIES = [
 
 /**
  * The families that exist only in Figma, with no code yet: one Coming soon
- * page each, after the families with code. The Arabic names are the proposals
- * in pro-audit/PRO-FAMILY-NAMES-AR.md, NOT YET APPROVED (2026-11-25).
+ * page each, after the families with code, hidden from the sidebar. The
+ * Arabic names are the ones proposed in pro-audit/PRO-FAMILY-NAMES-AR.md,
+ * approved 2026-11-25.
  */
 export const FIGMA_FAMILIES = [
   { path: "/docs/blocks/portfolio/", name: "Portfolio", ar: "معرض الأعمال" },
@@ -208,4 +209,25 @@ export function manifestFamily(manifest: unknown, family: string): ManifestFamil
       Number.isInteger(type?.n) && typeof type?.name?.en === "string" && typeof type?.name?.ar === "string"
   )
   return types.length > 0 ? { status: "live", desktop: desktopWidth(entry.desktop), types } : { status: "soon" }
+}
+
+/**
+ * The Blocks sidebar shows a family only while it is live. Which links stay,
+ * given the preview host's address and its manifest (null until it is read):
+ *
+ *   - Install blocks, and anything that is not a family page, always;
+ *   - a Figma-only family, never: it has nothing to show;
+ *   - with no preview host, no family: every family page says Coming soon;
+ *   - a family with code: while the manifest is not read (or cannot be),
+ *     yes, as it is expected live; once read, only if the manifest calls it live.
+ *
+ * The pages stay built and reachable from the home page and by address.
+ */
+export function sidebarShowsBlocksPath(path: string, base: string | null, manifest: unknown | null): boolean {
+  const key = familyKey(path)
+  if (FIGMA_FAMILIES.some((family) => family.path === path)) return false
+  if (!GALLERY_FAMILIES.some((family) => family.path === path)) return true
+  if (!base) return false
+  if (manifest === null) return true
+  return manifestFamily(manifest, key)?.status === "live"
 }

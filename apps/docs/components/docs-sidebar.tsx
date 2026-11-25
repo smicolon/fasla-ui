@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { cn } from "@/lib/utils"
 import { blocksRoutes, componentRouteGroups, routeText, templatesRoutes } from "@/lib/seo-routes"
+import { previewBase, sidebarShowsBlocksPath } from "@/lib/pro-gallery"
 import type { Locale } from "@/i18n/routing"
 
 /** Category keys as they appear in seo-routes, mapped to message keys. */
@@ -27,6 +28,33 @@ export function SidebarLabel({ text }: { text: string }) {
       {match[1]} <bdi className="whitespace-nowrap">{match[2]}</bdi>
     </>
   )
+}
+
+/**
+ * The Blocks section's links: Install blocks and the families that are live
+ * (lib/pro-gallery.ts, sidebarShowsBlocksPath). The status lives on the
+ * preview host, so its manifest is read once the section is on.
+ */
+function useBlocksLinks() {
+  // Written out here so the build inlines it.
+  const base = previewBase(process.env.NEXT_PUBLIC_PRO_PREVIEW_URL)
+  const [manifest, setManifest] = useState<unknown | null>(null)
+
+  useEffect(() => {
+    if (!base || blocksRoutes.length === 0) return
+    let cancelled = false
+    fetch(`${base}/manifest.json`, { credentials: "omit" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((value: unknown) => {
+        if (!cancelled && value) setManifest(value)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [base])
+
+  return blocksRoutes.filter((route) => sidebarShowsBlocksPath(route.path, base, manifest))
 }
 
 function DocsNav() {
@@ -52,6 +80,7 @@ function DocsNav() {
     )
 
   const groups = componentRouteGroups
+  const blocksLinks = useBlocksLinks()
 
   const gettingStarted = [
     { title: t("introduction"), path: "/docs/" },
@@ -85,7 +114,7 @@ function DocsNav() {
           <div className="space-y-2">
             <h4 className="text-sm font-semibold text-foreground">{t("blocks")}</h4>
             <ul className="space-y-1">
-              {blocksRoutes.map((route) => (
+              {blocksLinks.map((route) => (
                 <li key={route.path}>
                   <Link
                     href={p(route.path)}
