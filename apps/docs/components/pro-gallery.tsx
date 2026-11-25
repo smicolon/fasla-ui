@@ -101,16 +101,17 @@ export function ProGallery({
     )
   }
 
-  if (!load.family || load.family.status !== "live") return <>{soon}</>
+  const live = load.family
+  if (!live || live.status !== "live") return <>{soon}</>
 
   return (
     <div className="space-y-8">
-      {load.family.types.map((type) => (
+      {live.types.map((type) => (
         <TypeCard
           key={type.n}
           base={base}
           family={family}
-          desktop={load.family.desktop}
+          desktop={live.desktop}
           n={type.n}
           name={type.name[locale]}
           locale={locale}
