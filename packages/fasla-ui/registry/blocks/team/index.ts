@@ -1,0 +1,18 @@
+export {
+  REVEAL,
+  Reveal,
+  TeamFigures,
+  TeamHeader,
+  TeamPortrait,
+  TEAM_FOCUS,
+  TeamSection,
+  initialsOf,
+  useRevealOnce,
+  type RevealProps,
+  type TeamHeaderProps,
+  type TeamLocale,
+  type TeamPerson,
+  type TeamPhoto,
+  type TeamPortraitProps,
+  type TeamSectionProps,
+} from "./team"

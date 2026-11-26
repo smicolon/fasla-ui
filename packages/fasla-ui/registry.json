@@ -930,6 +930,2308 @@
         "effects",
         "text"
       ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:block",
+      "title": "Navbar",
+      "description": "The parts every Navbar block is built from: the padded bar, the logo, links and their active styles, a link that opens a menu, search, icon actions, the notification dot, the account, and the menu button that opens a Sheet on small screens.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "dropdown-menu",
+        "input",
+        "sheet",
+        "status-indicator"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar/navbar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-default",
+      "type": "registry:block",
+      "title": "Navbar: Default",
+      "description": "The logo and the links, the current one on a fill. On phones the links move into a Sheet.",
+      "dependencies": [],
+      "registryDependencies": [
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-default/NavbarDefault.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-default.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-with-dropdown",
+      "type": "registry:block",
+      "title": "Navbar: With Dropdown",
+      "description": "Default's bar, with a link that opens a menu of its pages.",
+      "dependencies": [],
+      "registryDependencies": [
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-with-dropdown/NavbarWithDropdown.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-with-dropdown.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-with-icon-indicator-avatar",
+      "type": "registry:block",
+      "title": "Navbar: With Icon Indicator & Avatar",
+      "description": "The logo, a bell with its notification dot, and the account's avatar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-with-icon-indicator-avatar/NavbarWithIconIndicatorAvatar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-with-icon-indicator-avatar.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-with-centered-logo",
+      "type": "registry:block",
+      "title": "Navbar: With Centered Logo",
+      "description": "The logo in the middle, the menu button at the start, search and the avatar at the end.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-with-centered-logo/NavbarWithCenteredLogo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-with-centered-logo.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-with-cta-button",
+      "type": "registry:block",
+      "title": "Navbar: With CTA Button",
+      "description": "The logo, the links in the middle and a button that stays on phones.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-with-cta-button/NavbarWithCtaButton.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-with-cta-button.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-with-submenu",
+      "type": "registry:block",
+      "title": "Navbar: With Submenu",
+      "description": "Search and the avatar over a second row of links. On phones the search field takes a row of its own.",
+      "dependencies": [],
+      "registryDependencies": [
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-with-submenu/NavbarWithSubmenu.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-with-submenu.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-rounded",
+      "type": "registry:block",
+      "title": "Navbar: Rounded",
+      "description": "The bar as a full-width pill, with a dot under the current link and a button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-rounded/NavbarRounded.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-rounded.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-with-search-input",
+      "type": "registry:block",
+      "title": "Navbar: With Search Input",
+      "description": "The logo, a search field and the avatar. On phones the search field takes a row of its own.",
+      "dependencies": [],
+      "registryDependencies": [
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-with-search-input/NavbarWithSearchInput.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-with-search-input.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-multiple-icon",
+      "type": "registry:block",
+      "title": "Navbar: Multiple Icon",
+      "description": "Notifications, messages, search and an account menu beside the logo.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-multiple-icon/NavbarMultipleIcon.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-multiple-icon.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-multiple-action",
+      "type": "registry:block",
+      "title": "Navbar: Multiple Action",
+      "description": "The links with a line under the current one, and Log in and Sign up buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-multiple-action/NavbarMultipleAction.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-multiple-action.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-extended-at-top",
+      "type": "registry:block",
+      "title": "Navbar: Extended at Top",
+      "description": "A primary band with the contact email and social links over the bar.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "navbar",
+        "social-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-extended-at-top/NavbarExtendedAtTop.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-extended-at-top.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-small",
+      "type": "registry:block",
+      "title": "Navbar: Small",
+      "description": "A compact card panel hanging from the top of the page, in the middle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-small/NavbarSmall.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-small.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-rounded-small",
+      "type": "registry:block",
+      "title": "Navbar: Rounded Small",
+      "description": "A compact pill in the middle of the page, with muted links.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-rounded-small/NavbarRoundedSmall.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-rounded-small.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-centered-floating",
+      "type": "registry:block",
+      "title": "Navbar: Centered Floating",
+      "description": "A slim pill in the middle of the page, with a round button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-centered-floating/NavbarCenteredFloating.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-centered-floating.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-active-action-with-border",
+      "type": "registry:block",
+      "title": "Navbar: Active Action with Border",
+      "description": "Muted links in the middle, a line under the current one, and a Log in button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-active-action-with-border/NavbarActiveActionWithBorder.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-active-action-with-border.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-active-action-with-round",
+      "type": "registry:block",
+      "title": "Navbar: Active Action with Round",
+      "description": "Muted links at the end, a dot under the current one, and a Log in button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-active-action-with-round/NavbarActiveActionWithRound.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-active-action-with-round.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "navbar-e-commerce",
+      "type": "registry:block",
+      "title": "Navbar: E-commerce",
+      "description": "A shop's header: search, home, wishlist, cart and the account, over a row of categories.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/navbar-e-commerce/NavbarECommerce.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/navbar-e-commerce.tsx"
+        }
+      ],
+      "categories": [
+        "navbar",
+        "marketing"
+      ]
+    },
+    {
+      "name": "faq-classic-centered",
+      "type": "registry:block",
+      "title": "FAQ: Classic Centered",
+      "description": "A centred header over one column of questions that open and close.",
+      "dependencies": [],
+      "registryDependencies": [
+        "accordion"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/faq-classic-centered/FaqClassicCentered.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/faq-classic-centered.tsx"
+        }
+      ],
+      "categories": [
+        "faq",
+        "marketing"
+      ]
+    },
+    {
+      "name": "faq-split-sticky",
+      "type": "registry:block",
+      "title": "FAQ: Split Sticky",
+      "description": "An intro with a contact button that stays in view beside the questions on wide screens.",
+      "dependencies": [],
+      "registryDependencies": [
+        "accordion",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/faq-split-sticky/faq-split-sticky.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/faq-split-sticky.tsx"
+        }
+      ],
+      "categories": [
+        "faq",
+        "marketing"
+      ]
+    },
+    {
+      "name": "faq-grouped-sections",
+      "type": "registry:block",
+      "title": "FAQ: Grouped Sections",
+      "description": "Questions in labelled groups, each label beside its questions, with a plus that turns into a cross.",
+      "dependencies": [],
+      "registryDependencies": [
+        "accordion"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/faq-grouped-sections/FaqGroupedSections.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/faq-grouped-sections.tsx"
+        }
+      ],
+      "categories": [
+        "faq",
+        "marketing"
+      ]
+    },
+    {
+      "name": "faq-newsletter-close",
+      "type": "registry:block",
+      "title": "FAQ: Newsletter Close",
+      "description": "Questions before a trial, then a sign-up band for the monthly release note with pending, success and error states.",
+      "dependencies": [],
+      "registryDependencies": [
+        "accordion",
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/faq-newsletter-close/FaqNewsletterClose.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/faq-newsletter-close.tsx"
+        }
+      ],
+      "categories": [
+        "faq",
+        "marketing"
+      ]
+    },
+    {
+      "name": "faq-media-split",
+      "type": "registry:block",
+      "title": "FAQ: Media Split",
+      "description": "A photo with a caption beside the heading and questions; pass your own photo.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "accordion"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/faq-media-split/FaqMediaSplit.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/faq-media-split.tsx"
+        }
+      ],
+      "categories": [
+        "faq",
+        "marketing"
+      ]
+    },
+    {
+      "name": "error-state-centered-minimal",
+      "type": "registry:block",
+      "title": "Error State: Centered Minimal",
+      "description": "A centred 404 page: an icon badge, the error code in display type, a heading, a line of help and two ways out.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/error-state-centered-minimal/ErrorStateCenteredMinimal.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/error-state-centered-minimal.tsx"
+        }
+      ],
+      "categories": [
+        "error-state",
+        "feedback"
+      ]
+    },
+    {
+      "name": "error-state-search-recovery",
+      "type": "registry:block",
+      "title": "Error State: Search Recovery",
+      "description": "A centred message over a search field and quick links, so the way out is a search.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/error-state-search-recovery/ErrorStateSearchRecovery.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/error-state-search-recovery.tsx"
+        }
+      ],
+      "categories": [
+        "error-state",
+        "feedback"
+      ]
+    },
+    {
+      "name": "error-state-light-editorial",
+      "type": "registry:block",
+      "title": "Error State: Light Editorial",
+      "description": "A quiet centred page in light weights, with the code as a small label and underlined links in place of buttons.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/blocks/error-state-light-editorial/ErrorStateLightEditorial.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/error-state-light-editorial.tsx"
+        }
+      ],
+      "categories": [
+        "error-state",
+        "feedback"
+      ]
+    },
+    {
+      "name": "error-state-layered-badge-centered",
+      "type": "registry:block",
+      "title": "Error State: Layered Badge Centered",
+      "description": "A centred message under an icon badge resting on two fanned cards, with a retry, a way back and a support line.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/error-state-layered-badge-centered/ErrorStateLayeredBadgeCentered.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/error-state-layered-badge-centered.tsx"
+        }
+      ],
+      "categories": [
+        "error-state",
+        "feedback"
+      ]
+    },
+    {
+      "name": "logo-cloud-centered-caption-row",
+      "type": "registry:block",
+      "title": "Logo Cloud: Centered Caption Row",
+      "description": "A short caption over one row of marks, wrapping to rows of three and then two on smaller screens.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/blocks/logo-cloud-centered-caption-row/LogoCloudCenteredCaptionRow.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/logo-cloud-centered-caption-row.tsx"
+        }
+      ],
+      "categories": [
+        "logo-cloud",
+        "marketing"
+      ]
+    },
+    {
+      "name": "logo-cloud-heading-grid",
+      "type": "registry:block",
+      "title": "Logo Cloud: Heading Grid",
+      "description": "A centred heading and supporting line over an even grid of marks, four, three or two to a row.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/blocks/logo-cloud-heading-grid/LogoCloudHeadingGrid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/logo-cloud-heading-grid.tsx"
+        }
+      ],
+      "categories": [
+        "logo-cloud",
+        "marketing"
+      ]
+    },
+    {
+      "name": "auth-centered-card-sign-in",
+      "type": "registry:block",
+      "title": "Authentications: Centered Card Sign In",
+      "description": "A sign-in card in the middle of the page, with email and password, remember me, and provider buttons under it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "input",
+        "social-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth-centered-card-sign-in/AuthCenteredCardSignIn.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/auth-centered-card-sign-in.tsx"
+        }
+      ],
+      "categories": [
+        "authentications",
+        "forms"
+      ]
+    },
+    {
+      "name": "auth-social-first-sign-in",
+      "type": "registry:block",
+      "title": "Authentications: Social-First Sign In",
+      "description": "Provider buttons first, then one email field, for a single screen that signs people in or up.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "social-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth-social-first-sign-in/AuthSocialFirstSignIn.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/auth-social-first-sign-in.tsx"
+        }
+      ],
+      "categories": [
+        "authentications",
+        "forms"
+      ]
+    },
+    {
+      "name": "auth-minimal-centered-sign-in",
+      "type": "registry:block",
+      "title": "Authentications: Minimal Centered Sign In",
+      "description": "A quiet sign-in column with no card: a large heading, two pill fields and one large button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth-minimal-centered-sign-in/AuthMinimalCenteredSignIn.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/auth-minimal-centered-sign-in.tsx"
+        }
+      ],
+      "categories": [
+        "authentications",
+        "forms"
+      ]
+    },
+    {
+      "name": "auth-tabbed-sign-in-sign-up",
+      "type": "registry:block",
+      "title": "Authentications: Tabbed Sign In / Sign Up",
+      "description": "One card that switches between signing in and creating an account, with provider icon buttons below.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "input",
+        "social-icons",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth-tabbed-sign-in-sign-up/AuthTabbedSignInSignUp.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/auth-tabbed-sign-in-sign-up.tsx"
+        }
+      ],
+      "categories": [
+        "authentications",
+        "forms"
+      ]
+    },
+    {
+      "name": "auth-forgot-password",
+      "type": "registry:block",
+      "title": "Authentications: Forgot Password",
+      "description": "An email field that sends a reset link, with a way back to sign in and two ways to get help.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth-forgot-password/AuthForgotPassword.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/auth-forgot-password.tsx"
+        }
+      ],
+      "categories": [
+        "authentications",
+        "forms"
+      ]
+    },
+    {
+      "name": "auth-photo-background-sign-in",
+      "type": "registry:block",
+      "title": "Authentications: Photo Background Sign In",
+      "description": "A sign-in card over a full-bleed photo; pass your own photo.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "input",
+        "social-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth-photo-background-sign-in/AuthPhotoBackgroundSignIn.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/auth-photo-background-sign-in.tsx"
+        }
+      ],
+      "categories": [
+        "authentications",
+        "forms"
+      ]
+    },
+    {
+      "name": "auth-waitlist-early-access",
+      "type": "registry:block",
+      "title": "Authentications: Waitlist Early Access",
+      "description": "A waitlist sign-up beside an art panel, with the queue and what members get on day one.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth-waitlist-early-access/AuthWaitlistEarlyAccess.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/auth-waitlist-early-access.tsx"
+        }
+      ],
+      "categories": [
+        "authentications",
+        "forms"
+      ]
+    },
+    {
+      "name": "gallery-culture-photo-grid",
+      "type": "registry:block",
+      "title": "Gallery: Culture Photo Grid",
+      "description": "A grid of captioned photos, a title and a date under each, three across on desktop; pass your own photos.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/blocks/gallery-culture-photo-grid/GalleryCulturePhotoGrid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/gallery-culture-photo-grid.tsx"
+        }
+      ],
+      "categories": [
+        "gallery",
+        "marketing"
+      ]
+    },
+    {
+      "name": "gallery-filter-tabs-grid",
+      "type": "registry:block",
+      "title": "Gallery: Filter Tabs + Grid",
+      "description": "A portfolio grid of project cards under tabs that filter it by category, with a live result count; pass your own photos.",
+      "dependencies": [],
+      "registryDependencies": [
+        "badge",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/gallery-filter-tabs-grid/GalleryFilterTabsGrid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/gallery-filter-tabs-grid.tsx"
+        }
+      ],
+      "categories": [
+        "gallery",
+        "marketing"
+      ]
+    },
+    {
+      "name": "gallery-social-feed-strip",
+      "type": "registry:block",
+      "title": "Gallery: Social Feed Strip",
+      "description": "A social profile row (avatar, handle, follower count, Follow) over a strip of six post tiles that show likes and comments on hover; pass your own photos.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "social-icons",
+        "theme-inverse"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/gallery-social-feed-strip/GallerySocialFeedStrip.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/gallery-social-feed-strip.tsx"
+        }
+      ],
+      "categories": [
+        "gallery",
+        "marketing"
+      ]
+    },
+    {
+      "name": "pricing",
+      "type": "registry:block",
+      "title": "Pricing",
+      "description": "The parts every Pricing block is built from: the section and its centred header, a price with its unit, the plan card, the list of features with a check before each, and the hairline between groups.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/pricing/pricing.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/pricing.tsx"
+        }
+      ],
+      "categories": [
+        "pricing",
+        "marketing"
+      ]
+    },
+    {
+      "name": "pricing-tiers",
+      "type": "registry:block",
+      "title": "Pricing: Pricing Tiers",
+      "description": "Three plan cards under a Monthly and Yearly toggle that swaps every price, with the recommended plan tinted.",
+      "dependencies": [],
+      "registryDependencies": [
+        "badge",
+        "tabs",
+        "pricing"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/pricing-tiers/PricingTiers.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/pricing-tiers.tsx"
+        }
+      ],
+      "categories": [
+        "pricing",
+        "marketing"
+      ]
+    },
+    {
+      "name": "hero-framed-full-bleed",
+      "type": "registry:block",
+      "title": "Hero: Framed Full-Bleed",
+      "description": "One large photo in a rounded frame with the pitch laid over it and a frosted proof card; pass your own photo and faces.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "theme-inverse"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-framed-full-bleed/HeroFramedFullBleed.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-framed-full-bleed.tsx"
+        }
+      ],
+      "categories": [
+        "hero",
+        "marketing"
+      ]
+    },
+    {
+      "name": "hero-split-band-headline",
+      "type": "registry:block",
+      "title": "Hero: Split Band Headline",
+      "description": "A split band, part colour and part photo, with an inset photo and a huge word across the split, above a badge, headline and paragraph; pass your own photos.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "theme-inverse"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-split-band-headline/HeroSplitBandHeadline.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-split-band-headline.tsx"
+        }
+      ],
+      "categories": [
+        "hero",
+        "marketing"
+      ]
+    },
+    {
+      "name": "hero-framed-studio-card",
+      "type": "registry:block",
+      "title": "Hero: Framed Studio Card",
+      "description": "A framed studio card with a client testimonial, two calls to action, a photo and a strip of client wordmarks; pass your own photos.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-framed-studio-card/HeroFramedStudioCard.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-framed-studio-card.tsx"
+        }
+      ],
+      "categories": [
+        "hero",
+        "marketing"
+      ]
+    },
+    {
+      "name": "hero-masked-type-reveal",
+      "type": "registry:block",
+      "title": "Hero: Masked Type Reveal",
+      "description": "A huge two-line word with a photo sweeping into its letters, a film-still card with a play link, and one button; pass your own photos.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "theme-inverse"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-masked-type-reveal/HeroMaskedTypeReveal.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-masked-type-reveal.tsx"
+        }
+      ],
+      "categories": [
+        "hero",
+        "marketing"
+      ]
+    },
+    {
+      "name": "hero-video-spotlight",
+      "type": "registry:block",
+      "title": "Hero: Video Spotlight",
+      "description": "A centred headline over a large film card that plays with native controls; pass your own video and poster.",
+      "dependencies": [],
+      "registryDependencies": [
+        "theme-inverse"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-video-spotlight/HeroVideoSpotlight.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-video-spotlight.tsx"
+        }
+      ],
+      "categories": [
+        "hero",
+        "marketing"
+      ]
+    },
+    {
+      "name": "hero-scramble-decode",
+      "type": "registry:block",
+      "title": "Hero: Scramble Decode",
+      "description": "A dark type-led hero whose headline decodes from scrambled glyphs once in view, beside a still glyph field and decode meter; no photos needed.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-scramble-decode/HeroScrambleDecode.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-scramble-decode.tsx"
+        }
+      ],
+      "categories": [
+        "hero",
+        "marketing"
+      ]
+    },
+    {
+      "name": "about-mission-statement-hero",
+      "type": "registry:block",
+      "title": "About: Mission Statement Hero",
+      "description": "A centred mission statement whose headline carries three small photo chips between its words, with a supporting line and two buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/about-mission-statement-hero/AboutMissionStatementHero.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/about-mission-statement-hero.tsx"
+        }
+      ],
+      "categories": [
+        "about",
+        "marketing"
+      ]
+    },
+    {
+      "name": "about-values-spotlight",
+      "type": "registry:block",
+      "title": "About: Values Spotlight",
+      "description": "A framed photo with plus-tick corners beside a list of three values, one highlighted as it reaches the middle of the screen.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/blocks/about-values-spotlight/AboutValuesSpotlight.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/about-values-spotlight.tsx"
+        }
+      ],
+      "categories": [
+        "about",
+        "marketing"
+      ]
+    },
+    {
+      "name": "about-approach-stack-cards",
+      "type": "registry:block",
+      "title": "About: Approach Stack Cards",
+      "description": "Three numbered cards for a company's story, approach and philosophy, beside a tall photo and a rail of social links.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "social-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/about-approach-stack-cards/AboutApproachStackCards.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/about-approach-stack-cards.tsx"
+        }
+      ],
+      "categories": [
+        "about",
+        "marketing"
+      ]
+    },
+    {
+      "name": "about-bento",
+      "type": "registry:block",
+      "title": "About: Bento",
+      "description": "A bento of five tiles: a statement with a hiring line, three counting figures, the team's capabilities as tags, a culture photo and a rated testimonial.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/about-bento/AboutBento.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/about-bento.tsx"
+        }
+      ],
+      "categories": [
+        "about",
+        "marketing"
+      ]
+    },
+    {
+      "name": "team",
+      "type": "registry:block",
+      "title": "Team",
+      "description": "The parts every Team block is built from: the section and its column, the header, a portrait that falls back to initials and the one-time entrance reveal.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/blocks/team/team.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/team.tsx"
+        }
+      ],
+      "categories": [
+        "team",
+        "marketing"
+      ]
+    },
+    {
+      "name": "team-leadership-grid",
+      "type": "registry:block",
+      "title": "Team: Leadership Grid",
+      "description": "Three leadership cards under a heading, each with a portrait, name, role, a short bio and a Read full bio button. Three across on Desktop, two on Tablet with the third alone at half width, stacked on phones.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "team"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/team-leadership-grid/TeamLeadershipGrid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/team-leadership-grid.tsx"
+        }
+      ],
+      "categories": [
+        "team",
+        "marketing"
+      ]
+    },
+    {
+      "name": "team-portrait-wall",
+      "type": "registry:block",
+      "title": "Team: Portrait Wall",
+      "description": "Twelve portraits with a name and role under each: six across on Desktop, four on Tablet, two on phones. They fade in on a diagonal wave; on hover devices, pointing at one dims the rest.",
+      "dependencies": [],
+      "registryDependencies": [
+        "team"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/team-portrait-wall/TeamPortraitWall.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/team-portrait-wall.tsx"
+        }
+      ],
+      "categories": [
+        "team",
+        "marketing"
+      ]
+    },
+    {
+      "name": "careers",
+      "type": "registry:block",
+      "title": "Careers",
+      "description": "The parts every Careers block is built from: the section and its 1248px column, the left-aligned header, a role's place, commitment and pay, the New badge, a role's button, the hairline, and the helpers that filter and count roles.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/careers/careers.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/careers.tsx"
+        }
+      ],
+      "categories": [
+        "careers",
+        "marketing"
+      ]
+    },
+    {
+      "name": "careers-open-roles-hairline-list",
+      "type": "registry:block",
+      "title": "Careers: Open Roles — Hairline List",
+      "description": "Team chips that filter a list of roles ruled by hairlines, each row with its place, pay and a View role button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "careers"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/careers-open-roles-hairline-list/CareersOpenRolesHairlineList.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/careers-open-roles-hairline-list.tsx"
+        }
+      ],
+      "categories": [
+        "careers",
+        "marketing"
+      ]
+    },
+    {
+      "name": "careers-featured-role-spotlight",
+      "type": "registry:block",
+      "title": "Careers: Featured Role Spotlight",
+      "description": "One role given the room: its title, team and summary, four fact tiles, Apply and Share buttons beside a photo, and the team's other roles as linked cards.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "careers"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/careers-featured-role-spotlight/CareersFeaturedRoleSpotlight.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/careers-featured-role-spotlight.tsx"
+        }
+      ],
+      "categories": [
+        "careers",
+        "marketing"
+      ]
+    },
+    {
+      "name": "careers-perks-benefits",
+      "type": "registry:block",
+      "title": "Careers: Perks & Benefits",
+      "description": "A photo beside six perks, each a mark, a title and a line, with a note and a See open roles button underneath.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "careers"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/careers-perks-benefits/CareersPerksBenefits.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/careers-perks-benefits.tsx"
+        }
+      ],
+      "categories": [
+        "careers",
+        "marketing"
+      ]
+    },
+    {
+      "name": "social-proof",
+      "type": "registry:block",
+      "title": "Social Proof",
+      "description": "The parts every Social Proof block is built from: the section and its centred header, the quote, the author line with its Avatar, five stars and the hairline (stand-ins for the Rating and Separator atoms), the previous and next arrows, and the motion helpers.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/social-proof/social-proof.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-proof.tsx"
+        }
+      ],
+      "categories": [
+        "social-proof",
+        "marketing"
+      ]
+    },
+    {
+      "name": "social-proof-classic-trio-grid",
+      "type": "registry:block",
+      "title": "Social Proof: Classic Trio Grid",
+      "description": "Three testimonial cards under a centred header, each with five stars, the quote and its author.",
+      "dependencies": [],
+      "registryDependencies": [
+        "social-proof"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/social-proof-classic-trio-grid/SocialProofClassicTrioGrid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-proof-classic-trio-grid.tsx"
+        }
+      ],
+      "categories": [
+        "social-proof",
+        "marketing"
+      ]
+    },
+    {
+      "name": "social-proof-vertical-column-wall",
+      "type": "registry:block",
+      "title": "Social Proof: Vertical Column Wall",
+      "description": "Twelve short quotes in offset columns inside a cropped stage, revealed once as the wall enters the view.",
+      "dependencies": [],
+      "registryDependencies": [
+        "social-proof"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/social-proof-vertical-column-wall/SocialProofVerticalColumnWall.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-proof-vertical-column-wall.tsx"
+        }
+      ],
+      "categories": [
+        "social-proof",
+        "marketing"
+      ]
+    },
+    {
+      "name": "social-proof-app-review-row",
+      "type": "registry:block",
+      "title": "Social Proof: App Review Row",
+      "description": "App store reviews three to a set, with previous and next arrows that page through further sets.",
+      "dependencies": [],
+      "registryDependencies": [
+        "social-icons",
+        "social-proof"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/social-proof-app-review-row/SocialProofAppReviewRow.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-proof-app-review-row.tsx"
+        }
+      ],
+      "categories": [
+        "social-proof",
+        "marketing"
+      ]
+    },
+    {
+      "name": "social-proof-dark-editorial-split",
+      "type": "registry:block",
+      "title": "Social Proof: Dark Editorial Split",
+      "description": "One quote on the inverse band beside a portrait of the author.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "theme-inverse",
+        "social-proof"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/social-proof-dark-editorial-split/SocialProofDarkEditorialSplit.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-proof-dark-editorial-split.tsx"
+        }
+      ],
+      "categories": [
+        "social-proof",
+        "marketing"
+      ]
+    },
+    {
+      "name": "social-proof-spotlight-carousel",
+      "type": "registry:block",
+      "title": "Social Proof: Spotlight Carousel",
+      "description": "One quote at a time with its author, stepped by arrows, dots, the arrow keys and a swipe on phones.",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "carousel",
+        "social-proof"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/social-proof-spotlight-carousel/SocialProofSpotlightCarousel.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-proof-spotlight-carousel.tsx"
+        }
+      ],
+      "categories": [
+        "social-proof",
+        "marketing"
+      ]
+    },
+    {
+      "name": "social-proof-progress-carousel",
+      "type": "registry:block",
+      "title": "Social Proof: Progress Carousel",
+      "description": "One customer story at a time on a card, with arrows, a counter and a progress bar that steps with the reader.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "progress",
+        "social-proof"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/social-proof-progress-carousel/SocialProofProgressCarousel.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-proof-progress-carousel.tsx"
+        }
+      ],
+      "categories": [
+        "social-proof",
+        "marketing"
+      ]
+    },
+    {
+      "name": "blog-cards-classic-3-up-grid",
+      "type": "registry:block",
+      "title": "Blog Cards: Classic 3-Up Grid",
+      "description": "A heading with an action button over three article cards: a cover, a category badge, the read time, a title, a summary and the author.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "avatar",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/blog-cards-classic-3-up-grid/BlogCardsClassic3UpGrid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/blog-cards-classic-3-up-grid.tsx"
+        }
+      ],
+      "categories": [
+        "blog-cards",
+        "marketing"
+      ]
+    },
+    {
+      "name": "blog-cards-featured-two-up",
+      "type": "registry:block",
+      "title": "Blog Cards: Featured + Two-Up",
+      "description": "A heading on a muted band over one large featured article and two smaller ones beside it, each with a cover, a category badge and an author.",
+      "dependencies": [],
+      "registryDependencies": [
+        "badge",
+        "avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/blog-cards-featured-two-up/BlogCardsFeaturedTwoUp.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/blog-cards-featured-two-up.tsx"
+        }
+      ],
+      "categories": [
+        "blog-cards",
+        "marketing"
+      ]
+    },
+    {
+      "name": "blog-cards-overlay-photo-trio",
+      "type": "registry:block",
+      "title": "Blog Cards: Overlay Photo Trio",
+      "description": "Three tall photo cards with the category, title and summary in white on a dark scrim along the bottom edge.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "theme-inverse"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/blog-cards-overlay-photo-trio/BlogCardsOverlayPhotoTrio.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/blog-cards-overlay-photo-trio.tsx"
+        }
+      ],
+      "categories": [
+        "blog-cards",
+        "marketing"
+      ]
+    },
+    {
+      "name": "contact-us",
+      "type": "registry:block",
+      "title": "Contact Us",
+      "description": "The parts every Contact Us block is built from: the section and its 1248px column, the header, the hairline, the form with its fields, its checks and its three outcomes, the social links and the entrance helper.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "date-picker",
+        "input",
+        "select",
+        "social-icons",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/contact-us/contact-us.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contact-us.tsx"
+        }
+      ],
+      "categories": [
+        "contact-us",
+        "marketing"
+      ]
+    },
+    {
+      "name": "contact-us-classic-centered",
+      "type": "registry:block",
+      "title": "Contact Us: Classic Centered",
+      "description": "A centred header over a bordered card: first and last name, work email, a topic select, the message and a privacy checkbox, with a reply promise beside the Send message button and the email address underneath.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "contact-us"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/contact-us-classic-centered/ContactUsClassicCentered.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contact-us-classic-centered.tsx"
+        }
+      ],
+      "categories": [
+        "contact-us",
+        "marketing"
+      ]
+    },
+    {
+      "name": "contact-us-ruled-split-form",
+      "type": "registry:block",
+      "title": "Contact Us: Ruled Split Form",
+      "description": "Two columns divided by a vertical rule: the heading, contact rows and social marks beside a form with a message counter.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "contact-us"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/contact-us-ruled-split-form/ContactUsRuledSplitForm.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contact-us-ruled-split-form.tsx"
+        }
+      ],
+      "categories": [
+        "contact-us",
+        "marketing"
+      ]
+    },
+    {
+      "name": "contact-us-map-split",
+      "type": "registry:block",
+      "title": "Contact Us: Map Split",
+      "description": "A photo slot with a pin card on top, beside the address rows, a Get directions link and an Email the studio link.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "contact-us"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/contact-us-map-split/ContactUsMapSplit.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contact-us-map-split.tsx"
+        }
+      ],
+      "categories": [
+        "contact-us",
+        "marketing"
+      ]
+    },
+    {
+      "name": "contact-us-named-owners",
+      "type": "registry:block",
+      "title": "Contact Us: Named Owners",
+      "description": "A directory of named owners with their emails, where to find and call the studio, and a dark form card.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "contact-us"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/contact-us-named-owners/ContactUsNamedOwners.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contact-us-named-owners.tsx"
+        }
+      ],
+      "categories": [
+        "contact-us",
+        "marketing"
+      ]
+    },
+    {
+      "name": "features",
+      "type": "registry:block",
+      "title": "Features",
+      "description": "The parts every Features block is built from: the section and its 1248px column, and the left-aligned header with its eyebrow.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/blocks/features/features.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/features.tsx"
+        }
+      ],
+      "categories": [
+        "features",
+        "marketing"
+      ]
+    },
+    {
+      "name": "features-icon-card-grid",
+      "type": "registry:block",
+      "title": "Features: Icon Card Grid",
+      "description": "A heading and a line over six bordered cards, each with an icon chip, a title and a line, three across on desktop.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "features"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/features-icon-card-grid/FeaturesIconCardGrid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/features-icon-card-grid.tsx"
+        }
+      ],
+      "categories": [
+        "features",
+        "marketing"
+      ]
+    },
+    {
+      "name": "features-split-photo-icon-list",
+      "type": "registry:block",
+      "title": "Features: Split Photo + Icon List",
+      "description": "Copy beside a square photo: a heading and a line over three items, each an icon chip, a title and a line.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "features"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/features-split-photo-icon-list/FeaturesSplitPhotoIconList.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/features-split-photo-icon-list.tsx"
+        }
+      ],
+      "categories": [
+        "features",
+        "marketing"
+      ]
+    },
+    {
+      "name": "features-media-rail",
+      "type": "registry:block",
+      "title": "Features: Media Rail",
+      "description": "A heading with a note over four tall photo tiles with a title and a line, a sideways rail on mobile.",
+      "dependencies": [],
+      "registryDependencies": [
+        "features"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/features-media-rail/FeaturesMediaRail.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/features-media-rail.tsx"
+        }
+      ],
+      "categories": [
+        "features",
+        "marketing"
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "The parts every Footer block is built from: the section and its 1280px column, the hairline, the brand block, the social row, a link column, the legal bar, and the newsletter form with its sent, error and invalid states.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "fasla-logo",
+        "input",
+        "social-icons"
+      ],
+      "categories": [
+        "footer",
+        "marketing"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/footer/footer.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-four-column-directory",
+      "type": "registry:block",
+      "title": "Footer: Four-Column Directory",
+      "description": "The brand block with five social marks beside four link columns, a hairline and the legal bar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "footer",
+        "social-icons"
+      ],
+      "categories": [
+        "footer",
+        "marketing"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/footer-four-column-directory/FooterFourColumnDirectory.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/footer-four-column-directory.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-wide-sitemap-mega",
+      "type": "registry:block",
+      "title": "Footer: Wide Sitemap Mega",
+      "description": "A wide sitemap of up to six link columns with language and region pickers, a status line and the legal bar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fasla-logo",
+        "footer",
+        "select",
+        "status-indicator"
+      ],
+      "categories": [
+        "footer",
+        "marketing"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/footer-wide-sitemap-mega/FooterWideSitemapMega.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/footer-wide-sitemap-mega.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-newsletter-split",
+      "type": "registry:block",
+      "title": "Footer: Newsletter Split",
+      "description": "A newsletter form beside the link grid, with sending, sent, error and invalid states.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fasla-logo",
+        "footer",
+        "social-icons"
+      ],
+      "categories": [
+        "footer",
+        "marketing"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/footer-newsletter-split/FooterNewsletterSplit.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/footer-newsletter-split.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-contact-first",
+      "type": "registry:block",
+      "title": "Footer: Contact-First",
+      "description": "A large email link and two offices with photos and addresses, over the legal bar.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "footer",
+        "social-icons"
+      ],
+      "categories": [
+        "footer",
+        "marketing"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/footer-contact-first/FooterContactFirst.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/footer-contact-first.tsx"
+        }
+      ]
+    },
+    {
+      "name": "how-it-works",
+      "type": "registry:block",
+      "title": "How it Works",
+      "description": "The parts every How it Works block is built from: the section and its 1248px column, the eyebrow, a run that keeps its order in Arabic, and the helpers that play a block's motion once when it comes into view.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/blocks/how-it-works/how-it-works.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/how-it-works.tsx"
+        }
+      ],
+      "categories": [
+        "how-it-works",
+        "marketing"
+      ]
+    },
+    {
+      "name": "how-it-works-numbered-photo-steps",
+      "type": "registry:block",
+      "title": "How it Works: Numbered Photo Steps",
+      "description": "A header over four step cards, each a photo with a number badge, a title and a line, four across on Desktop and two by two on Tablet.",
+      "dependencies": [],
+      "registryDependencies": [
+        "badge",
+        "how-it-works"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/how-it-works-numbered-photo-steps/HowItWorksNumberedPhotoSteps.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/how-it-works-numbered-photo-steps.tsx"
+        }
+      ],
+      "categories": [
+        "how-it-works",
+        "marketing"
+      ]
+    },
+    {
+      "name": "how-it-works-overlay-numeral-cards",
+      "type": "registry:block",
+      "title": "How it Works: Overlay Numeral Cards",
+      "description": "Four photo cards with a large numeral, a title and a line over a dark scrim that stays the same in Light and Dark.",
+      "dependencies": [],
+      "registryDependencies": [
+        "how-it-works"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/how-it-works-overlay-numeral-cards/HowItWorksOverlayNumeralCards.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/how-it-works-overlay-numeral-cards.tsx"
+        }
+      ],
+      "categories": [
+        "how-it-works",
+        "marketing"
+      ]
+    },
+    {
+      "name": "how-it-works-photo-rail-progress",
+      "type": "registry:block",
+      "title": "How it Works: Photo Rail + Progress",
+      "description": "A header with arrows over a rail of four photo cards that scrolls and snaps, with a progress bar and a counter that follow the rail.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "carousel",
+        "how-it-works",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/how-it-works-photo-rail-progress/HowItWorksPhotoRailProgress.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/how-it-works-photo-rail-progress.tsx"
+        }
+      ],
+      "categories": [
+        "how-it-works",
+        "marketing"
+      ]
+    },
+    {
+      "name": "how-it-works-center-spine-timeline",
+      "type": "registry:block",
+      "title": "How it Works: Center Spine Timeline",
+      "description": "Four weeks along a centre spine, copy on one side and a photo on the other, alternating; the spine draws once and each node pops as it reaches it, and on Tablet and Mobile it moves to a rail at the start.",
+      "dependencies": [],
+      "registryDependencies": [
+        "how-it-works"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/how-it-works-center-spine-timeline/HowItWorksCenterSpineTimeline.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/how-it-works-center-spine-timeline.tsx"
+        }
+      ],
+      "categories": [
+        "how-it-works",
+        "marketing"
+      ]
+    },
+    {
+      "name": "mahaam-navbar",
+      "type": "registry:block",
+      "title": "Mahaam: Navbar",
+      "description": "The Mahaam template's navbar: wordmark, links, a language switch and two actions, with a Sheet menu on Mobile and a slot for the pause toggle.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-navbar.tsx",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-navbar.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam-motion",
+      "type": "registry:block",
+      "title": "Mahaam: Motion helper",
+      "description": "The Mahaam template's small motion helper: reduced-motion, in-view and page-visibility hooks, a loop clock, and looping animations that can be paused.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-motion.ts",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-motion.ts"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam-photos",
+      "type": "registry:block",
+      "title": "Mahaam: People pictures",
+      "description": "The Mahaam template's default people pictures: the addresses of three fictional faces and portraits on Smicolon's host, and the key-by-key merge that lets a site replace some or all of them.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-photos.ts",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-photos.ts"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam-motion-toggle",
+      "type": "registry:block",
+      "title": "Mahaam: Motion toggle",
+      "description": "The Mahaam template's motion toggle: an outline icon button that shows Pause while the page plays and Play while it is paused. The template places it in its navbar.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-motion-toggle.tsx",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-motion-toggle.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam-hero",
+      "type": "registry:block",
+      "title": "Mahaam: Hero",
+      "description": "The Mahaam template's hero: the copy beside a stage with a day planner on it, where a voice note types itself and three task blocks drop into their slots.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "mahaam-motion",
+        "mahaam-photos"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-hero.tsx",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-hero.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam-logo-marquee",
+      "type": "registry:block",
+      "title": "Mahaam: Logo marquee",
+      "description": "The Mahaam template's logo strip: a caption over ten invented logos that scroll in a seamless loop.",
+      "dependencies": [],
+      "registryDependencies": [
+        "mahaam-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-logo-marquee.tsx",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-logo-marquee.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam-features",
+      "type": "registry:block",
+      "title": "Mahaam: Features",
+      "description": "The Mahaam template's features: a heading over three cards whose windows play on their own (languages stacking, a hand-off, a recap).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "mahaam-motion",
+        "mahaam-photos"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-features.tsx",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-features.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam-ask",
+      "type": "registry:block",
+      "title": "Mahaam: Ask",
+      "description": "The Mahaam template's ask section: two rows of memory cards scrolling opposite ways, and an ask box that types a question and opens a sourced answer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "mahaam-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-ask.tsx",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-ask.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam-banner",
+      "type": "registry:block",
+      "title": "Mahaam: Banner",
+      "description": "The Mahaam template's banner: an outlined panel with a voice icon, a line and two buttons, with rings that pulse out of its corner.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "mahaam-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-banner.tsx",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-banner.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam-testimonials",
+      "type": "registry:block",
+      "title": "Mahaam: Testimonials",
+      "description": "The Mahaam template's testimonials: three tinted cards stacked like a hand that turns on the arrows and the dots.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "mahaam-motion",
+        "mahaam-photos"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-testimonials.tsx",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-testimonials.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam-plans",
+      "type": "registry:block",
+      "title": "Mahaam: Plans",
+      "description": "The Mahaam template's plans: a Monthly / Yearly switch over Free, Pro and Team.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-plans.tsx",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-plans.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam-faq",
+      "type": "registry:block",
+      "title": "Mahaam: FAQ",
+      "description": "The Mahaam template's FAQ: the FAQ block's Split Sticky type with Mahaam's words, six questions that open one at a time.",
+      "dependencies": [],
+      "registryDependencies": [
+        "faq-split-sticky"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-faq.tsx",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-faq.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam-footer",
+      "type": "registry:block",
+      "title": "Mahaam: Footer",
+      "description": "The Mahaam template's footer: brand, store buttons and four link columns, an optional credits line, and a giant faint wordmark.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "mahaam-navbar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-footer.tsx",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-footer.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    },
+    {
+      "name": "mahaam",
+      "type": "registry:block",
+      "title": "Template: Mahaam",
+      "description": "Mahaam, a landing template for a fictional voice-first task assistant: ten sections, three breakpoints, English and Arabic, with a pause toggle for the motion. Its people pictures are fictional and load from Smicolon's host; pass your own to replace them.",
+      "dependencies": [],
+      "registryDependencies": [
+        "mahaam-navbar",
+        "mahaam-hero",
+        "mahaam-logo-marquee",
+        "mahaam-features",
+        "mahaam-ask",
+        "mahaam-banner",
+        "mahaam-testimonials",
+        "mahaam-plans",
+        "mahaam-faq",
+        "mahaam-footer",
+        "mahaam-motion-toggle",
+        "mahaam-photos"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mahaam/mahaam-template.tsx",
+          "type": "registry:block",
+          "target": "components/templates/mahaam-template.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
     }
   ]
 }

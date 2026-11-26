@@ -20,9 +20,10 @@ const files = (dir: string): string[] =>
   })
 const sources = files(REGISTRY).map((file) => ({ file: relative(REGISTRY, file), text: readFileSync(file, "utf8") }))
 // Brand artwork: a platform's mark and Fasla's own logo are drawn in the brand's
-// colours, which no theme supplies (Figma keeps them as raw hex too). Only
-// these two files may write colours out; they still read only theme tokens.
-const BRAND_ART = /^ui\/(social-icons|fasla-logo)\//
+// colours, which no theme supplies (Figma keeps them as raw hex too), and the
+// Mahaam template's country flags in their national colours. Only these files
+// may write colours out; they still read only theme tokens.
+const BRAND_ART = /^(ui\/(social-icons|fasla-logo)\/|blocks\/mahaam\/mahaam-features\.tsx$)/
 
 const PALETTE =
   /\b(?:bg|text|border|ring|from|to|via|fill|stroke|outline|shadow|divide|decoration|caret|accent|placeholder)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b|\b(?:bg|text|border|ring|fill|stroke)-(?:white|black)\b/g
@@ -35,8 +36,9 @@ const allowed = new Set(tokenNames(loadSources().mode))
 // including the sizes Base UI writes: its positioner's (`--available-width`)
 // and the accordion panel's measured height — Textarea's resize grip,
 // whose strokes are `currentColor`, and the Gallery and Hero blocks' own
-// positions (the compare divider, the masonry's grid areas, the arc's cards).
-const OWN = /^(tw-|radix-|beam-|glow-|shimmer-|spotlight-|text-reveal|leading-|font-|radius|border-radius|sw-|available-(width|height)$|anchor-(width|height)$|accordion-panel-height$|collapsible-panel-height$|textarea-grip-|gallery-|hero-|team-)/
+// positions (the compare divider, the masonry's grid areas, the arc's cards),
+// and the Mahaam template's own (its positions, delays and motion values).
+const OWN = /^(tw-|radix-|beam-|glow-|shimmer-|spotlight-|text-reveal|leading-|font-|radius|border-radius|sw-|available-(width|height)$|anchor-(width|height)$|accordion-panel-height$|collapsible-panel-height$|textarea-grip-|gallery-|hero-|team-|mahaam-)/
 
 describe("component colours", () => {
   it("use no Tailwind palette colours", () => {

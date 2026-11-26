@@ -12,9 +12,12 @@ const names = new Set(registry.items.map((i) => i.name))
 
 /** Registry components a file imports the way the source tree lays them out. */
 function importedComponents(source: string) {
-  return [...source.matchAll(/from ["'](?:\.\.\/)+(?:(?:ui|blocks|effects|hooks)\/)?([a-z0-9-]+)\/([a-z0-9-]+)["']/g)]
+  const fromFolders = [...source.matchAll(/from ["'](?:\.\.\/)+(?:(?:ui|blocks|effects|hooks)\/)?([a-z0-9-]+)\/([a-z0-9-]+)["']/g)]
     .filter(([, folder, file]) => folder === file && names.has(file!))
     .map(([, , file]) => file!)
+  // A template's parts share one folder and import each other as `./<name>`.
+  const siblings = [...source.matchAll(/from ["']\.\/([a-z0-9-]+)["']/g)].map(([, file]) => file!).filter((file) => names.has(file))
+  return [...fromFolders, ...siblings]
 }
 
 describe("registry dependencies", () => {
