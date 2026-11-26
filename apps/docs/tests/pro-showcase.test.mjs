@@ -115,3 +115,31 @@ describe("Pro showcase: the five cards with no block family", () => {
     expect(ar.order).toBe("ملخّص الطلب وتتبّعه")
   })
 })
+
+// Nothing on the home page promises what does not exist yet: no block count on
+// a card with no block code, no "templates" in the plans or the FAQ while no
+// template is out, and the template rail says they are on their way.
+describe("Pro showcase: no promise of blocks or templates that do not exist", () => {
+  const counts = Object.fromEntries([...showcase.matchAll(/\["([a-z]+)", "[a-z]+", (\d+), \d+\]/g)].map((m) => [m[1], Number(m[2])]))
+
+  test("only the cards with block code carry a count, the number of their Types", () => {
+    expect(counts).toEqual({
+      hero: 29, feat: 27, gallery: 22, ban: 0, auth: 26, price: 0, checkout: 0, order: 0,
+      dash: 0, prod: 0, chat: 0, ai: 0, faq: 26, err: 28, cal: 0, toast: 0,
+    })
+    expect(showcase).toContain('count > 0 ? t.rich("count", { count, num: String(count), n: ltr }) : soon("badge")')
+  })
+
+  test("the plans and the FAQ do not promise templates; the rail says they are on their way", () => {
+    for (const [locale, word] of [["en", /templates/i], ["ar", /قوالب|القوالب/]]) {
+      const landing = JSON.parse(readFileSync(path.join(docsRoot, `messages/${locale}.json`), "utf8")).landing
+      const plans = [landing.pricing.lede, ...["os", "pro", "team"].flatMap((plan) => landing.pricing[plan].features)]
+      expect(plans.filter((line) => word.test(line)), locale).toEqual([])
+      expect(landing.faq.items.filter((item) => word.test(item.q) || word.test(item.a)), locale).toEqual([])
+    }
+    const en = JSON.parse(readFileSync(path.join(docsRoot, "messages/en.json"), "utf8")).landing.templates
+    const ar = JSON.parse(readFileSync(path.join(docsRoot, "messages/ar.json"), "utf8")).landing.templates
+    expect(en.title).toBe("Templates, on their way.")
+    expect(ar.title).toBe("قوالب في الطريق.")
+  })
+})

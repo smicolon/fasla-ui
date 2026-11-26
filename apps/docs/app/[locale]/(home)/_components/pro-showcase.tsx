@@ -50,25 +50,27 @@ export function ThemedPicture({
 
 /**
  * The block families, in order: [message key, file name, block count, new
- * this release]. The counts are the figures the home page has always shown.
+ * this release]. The count is the number of Types the family has in code
+ * (Fasla Pro, 2026-11-25). A card with no block code has 0 and shows the
+ * Coming soon badge's words instead of a count.
  */
 const FAMILIES: [string, string, number, number][] = [
-  ["hero", "hero", 24, 2],
-  ["feat", "features", 32, 0],
-  ["gallery", "gallery", 14, 3],
-  ["ban", "banners", 12, 0],
-  ["auth", "auth", 9, 0],
-  ["price", "pricing", 11, 1],
-  ["checkout", "checkout", 8, 0],
-  ["order", "order", 6, 0],
-  ["dash", "dashboard", 10, 2],
-  ["prod", "product", 16, 0],
-  ["chat", "chat", 7, 0],
-  ["ai", "assistant", 6, 1],
-  ["faq", "faq", 9, 0],
-  ["err", "error", 8, 0],
-  ["cal", "calendar", 5, 0],
-  ["toast", "toast", 6, 1],
+  ["hero", "hero", 29, 2],
+  ["feat", "features", 27, 0],
+  ["gallery", "gallery", 22, 3],
+  ["ban", "banners", 0, 0],
+  ["auth", "auth", 26, 0],
+  ["price", "pricing", 0, 1],
+  ["checkout", "checkout", 0, 0],
+  ["order", "order", 0, 0],
+  ["dash", "dashboard", 0, 2],
+  ["prod", "product", 0, 0],
+  ["chat", "chat", 0, 0],
+  ["ai", "assistant", 0, 1],
+  ["faq", "faq", 26, 0],
+  ["err", "error", 28, 0],
+  ["cal", "calendar", 0, 0],
+  ["toast", "toast", 0, 1],
 ]
 
 /**
@@ -99,6 +101,7 @@ const ltr = (chunks: React.ReactNode) => <bdi dir="ltr">{chunks}</bdi>
 export async function ProBlocksShowcase() {
   const locale = await getLocale()
   const t = await getTranslations("landing.blocks")
+  const soon = await getTranslations("landing.soon")
 
   return (
     <section id="blocks" aria-labelledby="bl-h" className="py-[var(--l-section)]">
@@ -130,7 +133,7 @@ export async function ProBlocksShowcase() {
                       )}
                     </div>
                     <small className="text-sm font-medium text-muted-foreground">
-                      {t.rich("count", { count, num: String(count), n: ltr })}
+                      {count > 0 ? t.rich("count", { count, num: String(count), n: ltr }) : soon("badge")}
                     </small>
                   </div>
                 </Link>
@@ -158,7 +161,7 @@ export async function ProBlocksShowcase() {
 }
 
 /**
- * "Templates, ready for launch day." Six example sites in a rail that runs
+ * "Templates, on their way." Six example sites in a rail that runs
  * past the page edge; on hover each card scrolls through its page.
  */
 export async function ProTemplatesShowcase() {
