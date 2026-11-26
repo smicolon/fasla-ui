@@ -143,3 +143,31 @@ describe("Pro showcase: no promise of blocks or templates that do not exist", ()
     expect(ar.title).toBe("قوالب في الطريق.")
   })
 })
+
+// Fasla delivers no Figma file: the home page promises none. Left on purpose:
+// the footer's sentence about the Figma library, the "Figma" label of the
+// parity panel, and the component pages' "as in Figma" design references.
+describe("Home page: no promise of a Figma file", () => {
+  test("no landing text names Figma, except the footer credits", () => {
+    for (const locale of ["en", "ar"]) {
+      const landing = JSON.parse(readFileSync(path.join(docsRoot, `messages/${locale}.json`), "utf8")).landing
+      const hits = []
+      const walk = (value, at) => {
+        if (typeof value === "string") {
+          if (/figma|فيجما|فيغما/i.test(value)) hits.push(at)
+        } else if (value && typeof value === "object") for (const [key, child] of Object.entries(value)) walk(child, `${at}.${key}`)
+      }
+      walk(landing, "landing")
+      expect(hits, locale).toEqual(["landing.footer.credits"])
+    }
+  })
+
+  test("the open-source plan strikes through only the premium blocks line", () => {
+    const pricing = read("app/[locale]/(home)/_components/pricing-section.tsx")
+    expect(pricing).toContain("const MISSING: Record<string, number[]> = { os: [5], pro: [], team: [] }")
+    const en = JSON.parse(readFileSync(path.join(docsRoot, "messages/en.json"), "utf8")).landing
+    expect(en.pricing.os.features[5]).toBe("Premium blocks")
+    expect(en.pricing.os.features).toHaveLength(6)
+    expect(en.faq.items).toHaveLength(7)
+  })
+})

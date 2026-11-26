@@ -34,7 +34,7 @@ function QuestionArt() {
 }
 
 /**
- * "Honest questions." Eight questions beside a sticky heading. One answer is
+ * "Honest questions." Seven questions beside a sticky heading. One answer is
  * open at a time, the first to begin with. Fasla has no Accordion in code
  * yet, so this one is landing-only: a button that controls a region.
  */
