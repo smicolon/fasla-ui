@@ -30,8 +30,8 @@ describe("Pro gallery: the preview host's address", () => {
   })
 
   test("keeps only the origin of an https address, or a local one", () => {
-    expect(previewBase("https://preview.fasla.smicolon.com/")).toBe("https://preview.fasla.smicolon.com")
-    expect(previewBase("https://preview.fasla.smicolon.com/some/path")).toBe("https://preview.fasla.smicolon.com")
+    expect(previewBase("https://fasla-preview.smicolon.com/")).toBe("https://fasla-preview.smicolon.com")
+    expect(previewBase("https://fasla-preview.smicolon.com/some/path")).toBe("https://fasla-preview.smicolon.com")
     expect(previewBase("http://localhost:4411")).toBe("http://localhost:4411")
     expect(previewBase("http://preview.example.com")).toBe(null)
     expect(previewBase("not a url")).toBe(null)
@@ -45,11 +45,11 @@ describe("Pro gallery: the preview host's address", () => {
 
 describe("Pro gallery: addresses carry numbers, never registry names", () => {
   test("a frame is <host>/<locale>/<family>/<n>/, or <host>/<locale>/templates/<key>/", () => {
-    expect(frameSrc("https://preview.fasla.smicolon.com", "ar", "navbar/3", "dark")).toBe(
-      "https://preview.fasla.smicolon.com/ar/navbar/3/?theme=dark"
+    expect(frameSrc("https://fasla-preview.smicolon.com", "ar", "navbar/3", "dark")).toBe(
+      "https://fasla-preview.smicolon.com/ar/navbar/3/?theme=dark"
     )
-    expect(frameSrc("https://preview.fasla.smicolon.com", "en", "templates/mahaam", "light")).toBe(
-      "https://preview.fasla.smicolon.com/en/templates/mahaam/?theme=light"
+    expect(frameSrc("https://fasla-preview.smicolon.com", "en", "templates/mahaam", "light")).toBe(
+      "https://fasla-preview.smicolon.com/en/templates/mahaam/?theme=light"
     )
     expect(read(COMPONENT)).toContain("address={`${family}/${type.n}`}")
     expect(read(COMPONENT)).toContain("address={`templates/${template}`}")
@@ -120,7 +120,7 @@ describe("Pro gallery: addresses carry numbers, never registry names", () => {
 })
 
 describe("Pro gallery: the Blocks sidebar shows live families only", () => {
-  const base = "https://preview.fasla.smicolon.com"
+  const base = "https://fasla-preview.smicolon.com"
   const manifest = { families: { navbar: { status: "live", types: [{ n: 1, name: { en: "A", ar: "ب" } }] }, faq: { status: "soon" } } }
 
   test("Install blocks always; a Figma-only family never", () => {

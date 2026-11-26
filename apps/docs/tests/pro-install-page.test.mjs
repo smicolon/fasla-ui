@@ -154,7 +154,7 @@ describe("Install blocks page: content", () => {
       'const EXAMPLE_BLOCK = "navbar-default"',
       'const EXAMPLE_TEMPLATE = "mahaam"',
       '"npx @smicolon/fasla-ui@latest init"',
-      "https://pro.fasla.smicolon.com/r/{name}.json",
+      "https://fasla-pro.smicolon.com/r/{name}.json",
       '"Authorization": "Bearer \\${FASLA_PRO_TOKEN}"',
       '"FASLA_PRO_TOKEN=fpro_…"',
       "npx shadcn@latest add @fasla-pro/${EXAMPLE_BLOCK}",

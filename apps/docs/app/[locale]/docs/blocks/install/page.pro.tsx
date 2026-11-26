@@ -18,7 +18,7 @@ const EXAMPLE_TEMPLATE = "mahaam"
 
 const INIT = "npx @smicolon/fasla-ui@latest init"
 const REGISTRY_ENTRY = `"@fasla-pro": {
-  "url": "https://pro.fasla.smicolon.com/r/{name}.json",
+  "url": "https://fasla-pro.smicolon.com/r/{name}.json",
   "headers": {
     "Authorization": "Bearer \${FASLA_PRO_TOKEN}"
   }
