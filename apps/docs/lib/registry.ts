@@ -15,7 +15,9 @@ export function categoryOf(item: RegistryItem): RegistryCategory {
   return "primitives"
 }
 
-const items: RegistryItem[] = registry.items
+// The free blocks are registry items too (registry:block); the counts here are
+// the components', which the home page and the docs introduction state.
+const items: RegistryItem[] = registry.items.filter((item) => item.type !== "registry:block")
 
 export const registryCounts: Record<RegistryCategory, number> & { total: number } = {
   total: items.length,

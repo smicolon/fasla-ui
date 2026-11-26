@@ -21,7 +21,9 @@ export type Atom = {
 
 const pages = new Set<string>(componentRoutes.map((route) => route.path))
 
+// The components only: the free blocks (registry:block) are not atoms.
 export const atoms: Atom[] = (registry.items as Item[])
+  .filter((item) => item.type !== "registry:block")
   .map((item) => {
     const path = `/docs/components/${item.name}/`
     return {

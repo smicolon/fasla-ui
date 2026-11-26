@@ -32,7 +32,7 @@ describe("Home page components table", () => {
   test("keeps both items in the registry and the title's count at the registry total", async () => {
     const { atomCounts } = await import("../lib/atoms")
     for (const slug of hidden) expect(registry.items.some((item) => item.name === slug), slug).toBe(true)
-    expect(atomCounts.total).toBe(registry.items.length)
+    expect(atomCounts.total).toBe(registry.items.filter((item) => item.type !== "registry:block").length)
     expect(source).toContain('t("title", { count: atomCounts.total, n: fmt.format(atomCounts.total) })')
   })
 })

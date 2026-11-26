@@ -10,12 +10,15 @@ describe("Registry-derived component counts", () => {
     const { registryCounts } = await import("../lib/registry")
     const registry = JSON.parse(readFileSync(registryPath, "utf8"))
 
-    expect(registryCounts.total).toBe(registry.items.length)
+    const components = registry.items.filter((item) => item.type !== "registry:block")
+    expect(registryCounts.total).toBe(components.length)
     expect(registryCounts.primitives + registryCounts.effects).toBe(registryCounts.total)
-    // The free product: the 35 UI items and the 7 effects. Everything else is premium.
+    // The free components: the 35 UI items and the 7 effects. The free blocks are counted apart.
     expect(registryCounts.total).toBe(42)
     expect(registryCounts.effects).toBe(7)
-    expect(registry.items.some((item) => item.type === "registry:block")).toBe(false)
+    const blocks = registry.items.filter((item) => item.type === "registry:block").map((item) => item.name)
+    const freeBlocks = JSON.parse(readFileSync(path.resolve(docsRoot, "../../packages/fasla-ui/free-blocks.json"), "utf8")).items
+    expect(blocks).toEqual(freeBlocks)
   })
 
   test("are never hard-coded on the pages that state them", () => {
