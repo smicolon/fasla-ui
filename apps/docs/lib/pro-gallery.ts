@@ -231,3 +231,19 @@ export function sidebarShowsBlocksPath(path: string, base: string | null, manife
   if (manifest === null) return true
   return manifestFamily(manifest, key)?.status === "live"
 }
+
+/**
+ * The Templates sidebar shows a template only while it is live, the Blocks
+ * rule: a template with no code never; with no preview host, none; once the
+ * manifest is read, only those it calls live. Unlike a family, a template is
+ * not shown before the manifest is read: most are "soon", so nothing appears
+ * and then disappears. With no template live the section has no links and is
+ * not shown at all. The pages stay built and reachable from the home page's
+ * template cards and by address.
+ */
+export function sidebarShowsTemplatePath(path: string, base: string | null, manifest: unknown | null): boolean {
+  const template = GALLERY_TEMPLATES.find((entry) => entry.path === path)
+  if (!template?.code) return false
+  if (!base || manifest === null) return false
+  return manifestTemplate(manifest, familyKey(path))?.status === "live"
+}

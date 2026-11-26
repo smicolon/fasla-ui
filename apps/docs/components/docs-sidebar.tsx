@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { cn } from "@/lib/utils"
 import { blocksRoutes, componentRouteGroups, routeText, templatesRoutes } from "@/lib/seo-routes"
-import { previewBase, sidebarShowsBlocksPath } from "@/lib/pro-gallery"
+import { previewBase, sidebarShowsBlocksPath, sidebarShowsTemplatePath } from "@/lib/pro-gallery"
 import type { Locale } from "@/i18n/routing"
 
 /** Category keys as they appear in seo-routes, mapped to message keys. */
@@ -31,11 +31,12 @@ export function SidebarLabel({ text }: { text: string }) {
 }
 
 /**
- * The Blocks section's links: Install blocks and the families that are live
- * (lib/pro-gallery.ts, sidebarShowsBlocksPath). The status lives on the
- * preview host, so its manifest is read once the section is on.
+ * The Blocks and Templates sections' links: Install blocks and the families
+ * that are live (lib/pro-gallery.ts, sidebarShowsBlocksPath), and the templates
+ * that are live (sidebarShowsTemplatePath). The status lives on the preview
+ * host, so its manifest is read once the sections are on.
  */
-function useBlocksLinks() {
+function useProSectionLinks() {
   // Written out here so the build inlines it.
   const base = previewBase(process.env.NEXT_PUBLIC_PRO_PREVIEW_URL)
   const [manifest, setManifest] = useState<unknown | null>(null)
@@ -54,7 +55,10 @@ function useBlocksLinks() {
     }
   }, [base])
 
-  return blocksRoutes.filter((route) => sidebarShowsBlocksPath(route.path, base, manifest))
+  return {
+    blocks: blocksRoutes.filter((route) => sidebarShowsBlocksPath(route.path, base, manifest)),
+    templates: templatesRoutes.filter((route) => sidebarShowsTemplatePath(route.path, base, manifest)),
+  }
 }
 
 function DocsNav() {
@@ -80,7 +84,7 @@ function DocsNav() {
     )
 
   const groups = componentRouteGroups
-  const blocksLinks = useBlocksLinks()
+  const { blocks: blocksLinks, templates: templatesLinks } = useProSectionLinks()
 
   const gettingStarted = [
     { title: t("introduction"), path: "/docs/" },
@@ -129,11 +133,12 @@ function DocsNav() {
           </div>
         )}
 
-        {templatesRoutes.length > 0 && (
+        {/* Only live templates; with none live, no Templates section. */}
+        {templatesLinks.length > 0 && (
           <div className="space-y-2">
             <h4 className="text-sm font-semibold text-foreground">{t("templates")}</h4>
             <ul className="space-y-1">
-              {templatesRoutes.map((route) => (
+              {templatesLinks.map((route) => (
                 <li key={route.path}>
                   <Link
                     href={p(route.path)}

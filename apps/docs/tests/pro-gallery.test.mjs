@@ -15,6 +15,7 @@ import {
   manifestTemplate,
   previewBase,
   sidebarShowsBlocksPath,
+  sidebarShowsTemplatePath,
 } from "../lib/pro-gallery.ts"
 
 const docsRoot = path.resolve(import.meta.dir, "..")
@@ -135,6 +136,24 @@ describe("Pro gallery: the Blocks sidebar shows live families only", () => {
     expect(sidebarShowsBlocksPath("/docs/blocks/hero/", base, manifest)).toBe(false)
     expect(sidebarShowsBlocksPath("/docs/blocks/faq/", base, null)).toBe(true)
     expect(sidebarShowsBlocksPath("/docs/blocks/navbar/", null, manifest)).toBe(false)
+  })
+
+  test("a template: only if the manifest calls it live; none without a preview host, before the manifest is read, or with no code", () => {
+    const live = { families: {}, templates: { mahaam: { status: "live", desktop: 1440 }, rihla: { status: "live" } } }
+    const soon = { families: {}, templates: { mahaam: { status: "soon" } } }
+    expect(sidebarShowsTemplatePath("/docs/templates/mahaam/", base, live)).toBe(true)
+    expect(sidebarShowsTemplatePath("/docs/templates/mahaam/", base, soon)).toBe(false)
+    expect(sidebarShowsTemplatePath("/docs/templates/mahaam/", base, null)).toBe(false)
+    expect(sidebarShowsTemplatePath("/docs/templates/mahaam/", null, live)).toBe(false)
+    expect(sidebarShowsTemplatePath("/docs/templates/rihla/", base, live)).toBe(false)
+  })
+
+  test("the sidebar filters its Templates links the same way, and shows no section with none live", () => {
+    const sidebar = read("components/docs-sidebar.tsx")
+    expect(sidebar).toContain("templatesRoutes.filter((route) => sidebarShowsTemplatePath(route.path, base, manifest))")
+    expect(sidebar).toContain("{templatesLinks.length > 0 && (")
+    expect(sidebar).toContain("{templatesLinks.map((route) => (")
+    expect(sidebar).not.toContain("{templatesRoutes.map(")
   })
 
   test("the sidebar filters its Blocks links with it, and the section stays behind the switch", () => {
