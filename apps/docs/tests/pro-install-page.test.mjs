@@ -226,6 +226,9 @@ describe("Install blocks page: the docs header's Blocks link", () => {
     const { blocksLink } = await import("../lib/pro-install-page.ts")
     expect(blocksLink("en", true)).toBe("/en/docs/blocks/install/")
     expect(blocksLink("ar", false)).toBe("/ar/coming-soon/")
+    const { proSectionLink } = await import("../lib/pro-install-page.ts")
+    expect(proSectionLink("ar", "/docs/templates/mahaam/", true)).toBe("/ar/docs/templates/mahaam/")
+    expect(proSectionLink("en", "/docs/blocks/hero/", false)).toBe("/en/coming-soon/")
   })
 
   test("the header uses it for the bar and the phone menu, and leaves Templates on Coming soon", () => {

@@ -5,7 +5,7 @@ import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import { Button } from "@fasla-ui/ui/button/button"
 import { ArrowEndIcon } from "./icons"
-import { landingLinks } from "./links"
+import { landingLinks, templatePagePath } from "./links"
 
 /** The templates in order: [message key, picture height at 582px wide]. Brands are fictional. */
 const TEMPLATES: [string, number][] = [
@@ -24,7 +24,9 @@ const CHIPS = ["LTR · RTL", "React", "Tailwind CSS"]
 
 /**
  * The templates rail: arrows above, cards that run past the page edge, a
- * progress bar and "See all templates" below. In Arabic it starts from the
+ * progress bar and "See all templates" below. Each card opens its template's
+ * page once the docs' launch switch is on, else Coming soon; "See all
+ * templates" opens Coming soon. In Arabic it starts from the
  * right. Each card is a picture of the template's page; on hover the picture
  * scrolls from its top to its bottom (CSS only, and not at all with reduced
  * motion).
@@ -85,7 +87,7 @@ export function ProTemplateRail() {
           return (
             <Link
               key={key}
-              href={landingLinks.templates(locale)}
+              href={landingLinks.proPage(locale, templatePagePath(key))}
               aria-label={rtl ? `${name}، ${kind}` : `${name}, ${kind}`}
               className="group flex w-[var(--tp-w)] shrink-0 snap-start flex-col gap-3.5 rounded-2xl border bg-[color:var(--l-bg-2)] px-3 pb-[18px] pt-3 transition-[border-color,box-shadow] duration-300 [--tp-box:calc((var(--tp-w)-26px)*1.4)] [--tp-w:clamp(260px,22vw,320px)] hover:border-foreground/15 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground"
             >

@@ -41,5 +41,15 @@ export function clientMessages<T extends Record<string, unknown>>(messages: T): 
  * bundler sees a constant (see seo-routes.ts).
  */
 export function blocksLink(locale: string, enabled: boolean): string {
-  return `/${locale}${enabled ? PRO_INSTALL_PATH : "/coming-soon/"}`
+  return proSectionLink(locale, PRO_INSTALL_PATH, enabled)
+}
+
+/**
+ * Where a link to one page of the Blocks or Templates section goes (a family
+ * page such as /docs/blocks/hero/, or a template page): that page once the
+ * switch is on, else the Coming soon page, since the page is not built. The
+ * caller passes the switch the same way as for blocksLink.
+ */
+export function proSectionLink(locale: string, path: string, enabled: boolean): string {
+  return `/${locale}${enabled ? path : "/coming-soon/"}`
 }

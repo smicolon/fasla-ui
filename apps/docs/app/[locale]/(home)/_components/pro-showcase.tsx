@@ -4,16 +4,18 @@ import { Badge } from "@fasla-ui/ui/badge/badge"
 import { Button } from "@fasla-ui/ui/button/button"
 import { cn } from "@/lib/utils"
 import { ArrowEndIcon } from "./icons"
-import { CARD_SOON_PAGES, landingLinks } from "./links"
+import { CARD_FAMILY_PAGES, CARD_SOON_PAGES, landingLinks } from "./links"
 import { ProTemplateRail } from "./pro-template-rail"
 import { SectionHead, Stroked } from "./section-head"
 
 /**
  * The Fasla Pro showcase on the home page: the block families and the
  * templates, shown as pictures. The blocks and templates themselves are part
- * of Fasla Pro and are not in this repository; every template card opens the
- * Coming soon page, and the block cards and "Browse all blocks" open the
- * Install blocks page once its launch switch is on (links.ts).
+ * of Fasla Pro and are not in this repository. Once the docs' launch switch is
+ * on, each block card opens its family's page (or its own Coming soon page
+ * when no family is behind it), each template card its template's page, and
+ * "Browse all blocks" the Install blocks page; with the switch off they open
+ * Coming soon (links.ts).
  *
  * Each picture exists per language and theme in public/landing/pro/, named
  * `<section>-<item>-<en|ar>-<light|dark>.webp`. The language is chosen on the
@@ -70,14 +72,17 @@ const FAMILIES: [string, string, number, number][] = [
 ]
 
 /**
- * Where a card goes: its own Coming soon page when no block family is behind
- * it (CARD_SOON_PAGES), otherwise the Blocks link (Install blocks with the
- * launch switch on, Coming soon without).
+ * Where a card goes: its family's page in the Blocks section (CARD_FAMILY_PAGES:
+ * the live previews, or Coming soon; with the launch switch off, the Coming
+ * soon page), or its own Coming soon page when no block family is behind it
+ * (CARD_SOON_PAGES).
  */
 const cardHref = (key: string, locale: string) =>
-  key in CARD_SOON_PAGES
-    ? landingLinks.comingSoonItem(locale, CARD_SOON_PAGES[key as keyof typeof CARD_SOON_PAGES])
-    : landingLinks.blocks(locale)
+  key in CARD_FAMILY_PAGES
+    ? landingLinks.proPage(locale, CARD_FAMILY_PAGES[key as keyof typeof CARD_FAMILY_PAGES])
+    : key in CARD_SOON_PAGES
+      ? landingLinks.comingSoonItem(locale, CARD_SOON_PAGES[key as keyof typeof CARD_SOON_PAGES])
+      : landingLinks.blocks(locale)
 
 /** Narrower screens show fewer cards: twelve below 1180px, eight below 860px, four below 640px. */
 const hideFrom = (i: number) =>

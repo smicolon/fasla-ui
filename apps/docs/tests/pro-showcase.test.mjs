@@ -9,7 +9,7 @@ const rail = read("app/[locale]/(home)/_components/pro-template-rail.tsx")
 const pictures = path.join(docsRoot, "public/landing/pro")
 
 // The Fasla Pro showcase on the home page: pictures of the blocks and
-// templates, never their code, and every card opens Coming soon.
+// templates, never their code. Cards open their own page through landingLinks.
 describe("Fasla Pro showcase", () => {
   test("sits after the components table, Blocks then Templates", () => {
     const page = read("app/[locale]/(home)/page.tsx")
@@ -18,8 +18,8 @@ describe("Fasla Pro showcase", () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order)
   })
 
-  // The block cards follow the Install blocks page's switch (links.ts); the
-  // template cards go to Coming soon. Nothing links into /docs/ by a literal path.
+  // Every link goes through landingLinks (links.ts), which follows the launch
+  // switch. Nothing links into /docs/ by a literal path.
   test("links only through landingLinks: Coming soon, or the Install blocks page via its switch", () => {
     for (const source of [showcase, rail]) {
       expect(source.match(/href=\{landingLinks\.(blocks|templates)\(locale\)\}/g)?.length ?? 0).toBeGreaterThan(0)
@@ -52,8 +52,44 @@ describe("Fasla Pro showcase", () => {
   })
 })
 
+const { CARD_FAMILY_PAGES, CARD_SOON_PAGES, landingLinks, templatePagePath } = await import("../app/[locale]/(home)/_components/links.ts")
+const { FIGMA_FAMILIES, GALLERY_FAMILIES, GALLERY_TEMPLATES } = await import("../lib/pro-gallery.ts")
+
+describe("Pro showcase: each block card opens its own page", () => {
+  const cards = [...showcase.matchAll(/\["([a-z]+)", "[a-z]+", \d+, \d+\]/g)].map((m) => m[1])
+
+  test("every card is either a family card or one of the five with its own Coming soon page", () => {
+    expect(cards).toHaveLength(16)
+    const family = Object.keys(CARD_FAMILY_PAGES)
+    const soon = Object.keys(CARD_SOON_PAGES)
+    expect(family).toHaveLength(11)
+    expect([...family, ...soon].sort()).toEqual([...cards].sort())
+    expect(family.filter((key) => soon.includes(key))).toEqual([])
+  })
+
+  test("a family card names a real family page: with code (live gallery) or Figma only (Coming soon)", () => {
+    const pages = new Set([...GALLERY_FAMILIES, ...FIGMA_FAMILIES].map((family) => family.path))
+    for (const [key, page] of Object.entries(CARD_FAMILY_PAGES)) expect(pages.has(page), key).toBe(true)
+    expect(CARD_FAMILY_PAGES.price).toBe("/docs/blocks/billing-payments/")
+  })
+
+  test("a template card names its template's page", () => {
+    const keys = [...rail.matchAll(/\["([a-z]+)", \d+\]/g)].map((m) => m[1])
+    const pages = new Set(GALLERY_TEMPLATES.map((template) => template.path))
+    expect(keys.map(templatePagePath).every((page) => pages.has(page))).toBe(true)
+    expect(rail).toContain("href={landingLinks.proPage(locale, templatePagePath(key))}")
+    expect(rail).toContain("<Link href={landingLinks.templates(locale)}>{t(\"all\")}</Link>")
+  })
+
+  test("a card's page link follows the launch switch: the page when on, Coming soon when off", () => {
+    expect(showcase).toContain("landingLinks.proPage(locale, CARD_FAMILY_PAGES[")
+    const on = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
+    expect(landingLinks.proPage("ar", "/docs/blocks/faq/")).toBe(on ? "/ar/docs/blocks/faq/" : "/ar/coming-soon/")
+  })
+})
+
 describe("Pro showcase: the five cards with no block family", () => {
-  test("each links to its own Coming soon page; the other cards keep the Blocks link", async () => {
+  test("each links to its own Coming soon page", async () => {
     const { CARD_SOON_PAGES, landingLinks } = await import("../app/[locale]/(home)/_components/links.ts")
     expect(CARD_SOON_PAGES).toEqual({ dash: "dashboard", chat: "messages", ai: "ai-assistant", cal: "date-pickers", toast: "notifications" })
     expect(landingLinks.comingSoonItem("ar", "messages")).toBe("/ar/coming-soon/messages/")
