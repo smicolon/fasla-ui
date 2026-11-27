@@ -1,9 +1,9 @@
 import * as React from "react"
 
 /*
- * Example data for the Logo Cloud blocks: the 34 marks of Figma's Brand Logos
- * set (43444:219984), copied from its SVG exports. No block ships a brand:
- * the docs previews and the Storybook stories pass these in as `logos`.
+ * Example data for the Logo Cloud stories: the 34 marks of Figma's Brand Logos
+ * set, copied from its SVG exports. No block ships a brand: the stories pass
+ * these in as `logos`.
  *
  * Each mark keeps the colour mode Figma gives it, in both themes; nothing
  * switches with the theme. `original` keeps the brand's own colours, which
