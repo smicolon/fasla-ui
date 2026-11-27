@@ -8,6 +8,7 @@ import { Badge } from "@fasla-ui/ui/badge/badge"
 import { cn } from "@/lib/utils"
 import { blocksRoutes, componentRouteGroups, freeRoutes, routeText, templatesRoutes } from "@/lib/seo-routes"
 import { GALLERY_TEMPLATES, previewBase, sidebarShowsBlocksPath, sidebarShowsTemplatePath } from "@/lib/pro-gallery"
+import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 import type { Locale } from "@/i18n/routing"
 
 /** Category keys as they appear in seo-routes, mapped to message keys. */
@@ -62,6 +63,12 @@ function useProSectionLinks() {
   }
 }
 
+/** The Blocks section's links with the Free blocks page right after Install blocks (first when there is none). */
+function withFreeBlocks<T extends { path: string }>(links: T[]): (T | (typeof freeRoutes)[number])[] {
+  const at = links.findIndex((route) => route.path === PRO_INSTALL_PATH) + 1
+  return [...links.slice(0, at), ...freeRoutes, ...links.slice(at)]
+}
+
 function DocsNav() {
   const pathname = usePathname()
   const locale = useLocale() as Locale
@@ -95,24 +102,6 @@ function DocsNav() {
   return (
     <>
       <nav className="space-y-6">
-        {/* First in the sidebar: the Free blocks page, behind its own switch
-            (lib/free-blocks.ts); with it off there is no route and no link. */}
-        {freeRoutes.length > 0 && (
-          <ul className="space-y-1">
-            {freeRoutes.map((route) => (
-              <li key={route.path}>
-                <Link
-                  href={p(route.path)}
-                  aria-current={isActive(route.path) ? "page" : undefined}
-                  className={cn(linkClass(isActive(route.path)), "font-semibold text-foreground")}
-                >
-                  {routeText(route, locale).h1}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-
         <div className="space-y-2">
           <h4 className="text-sm font-semibold text-foreground">{t("gettingStarted")}</h4>
           <ul className="space-y-1">
@@ -133,11 +122,14 @@ function DocsNav() {
         {/* The Blocks and Templates sections are behind the launch-day switch
             (lib/pro-install-page.ts): while it is off there are no routes and
             no section at all. */}
-        {blocksRoutes.length > 0 && (
+        {/* The Free blocks page comes right after Install blocks; it has its
+            own switch (lib/free-blocks.ts), so with only that one on the
+            section holds it alone. */}
+        {(blocksRoutes.length > 0 || freeRoutes.length > 0) && (
           <div className="space-y-2">
             <h4 className="text-sm font-semibold text-foreground">{t("blocks")}</h4>
             <ul className="space-y-1">
-              {blocksLinks.map((route) => (
+              {withFreeBlocks(blocksLinks).map((route) => (
                 <li key={route.path}>
                   <Link
                     href={p(route.path)}

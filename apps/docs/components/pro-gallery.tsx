@@ -6,6 +6,7 @@ import { useTheme } from "next-themes"
 import { ExternalLink, Lock, Monitor, Moon, Smartphone, Sun, Tablet } from "lucide-react"
 import { Badge } from "@fasla-ui/ui/badge/badge"
 import { Button } from "@fasla-ui/ui/button/button"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@fasla-ui/ui/tabs/tabs"
 import { CodeBlock } from "@/components/component-preview"
 import { InstallCommand } from "@/components/install-command"
 import { cn } from "@/lib/utils"
@@ -388,10 +389,12 @@ function RegistrySource({ slug, labels }: { slug: string; labels: GalleryLabels 
 }
 
 /**
- * The Free blocks page's gallery: a row of filter buttons (All, then one per
- * family; it scrolls sideways on a phone) over every free Type, each with its
- * preview, its code and its install command. The frames load lazily, as the
- * reader scrolls to them.
+ * The Free blocks page's gallery: a row of line tabs (Tabs, `bordered`: All,
+ * then one per family) in one row that scrolls sideways when it does not fit,
+ * over every free Type, each with its preview, its code and its install
+ * command. The frames load lazily, as the reader scrolls to them. Only the
+ * family headings reach the page's table of contents: the cards sit in a
+ * [data-toc-ignore] box.
  */
 export function FreeGallery({
   base,
@@ -412,23 +415,17 @@ export function FreeGallery({
 
   return (
     <div className="space-y-8">
-      <div role="group" aria-label={filter.label} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-        {[{ key: "all", label: filter.all }, ...families.map((family) => ({ key: family.key, label: familyName(family) }))].map((option) => (
-          <button
-            key={option.key}
-            type="button"
-            aria-pressed={shown === option.key}
-            onClick={() => setShown(option.key)}
-            className={cn(
-              "inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-border px-4 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fasla-red",
-              shown === option.key && "border-foreground bg-foreground text-background hover:text-background"
-            )}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-
+      <Tabs value={shown} onValueChange={(value) => setShown(String(value))}>
+        <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          <TabsList variant="bordered" aria-label={filter.label}>
+            {[{ key: "all", label: filter.all }, ...families.map((family) => ({ key: family.key, label: familyName(family) }))].map((option) => (
+              <TabsTrigger key={option.key} value={option.key}>
+                {option.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
+        <TabsContent value={shown} className="mt-8 space-y-8">
       {visible.map((family) => (
         <section key={family.key} aria-labelledby={`free-${family.key}`} className="space-y-6">
           <div className="flex items-baseline gap-3">
@@ -437,6 +434,7 @@ export function FreeGallery({
             </h2>
             <span className="text-sm text-muted-foreground">{filter.count.replace("{n}", String(family.types.length))}</span>
           </div>
+          <div data-toc-ignore className="space-y-6">
           {family.types.map((type) => (
             <TypeCard
               key={type.n}
@@ -451,8 +449,11 @@ export function FreeGallery({
               heading="h3"
             />
           ))}
+          </div>
         </section>
       ))}
+        </TabsContent>
+      </Tabs>
     </div>
   )
 }

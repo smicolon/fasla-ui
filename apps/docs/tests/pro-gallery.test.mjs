@@ -158,8 +158,9 @@ describe("Pro gallery: the Blocks sidebar shows live families only", () => {
   test("the sidebar filters its Blocks links with it, and the section stays behind the switch", () => {
     const sidebar = read("components/docs-sidebar.tsx")
     expect(sidebar).toContain("blocksRoutes.filter((route) => sidebarShowsBlocksPath(route.path, base, manifest))")
-    expect(sidebar).toContain("{blocksLinks.map((route) => (")
-    expect(sidebar).toContain("{blocksRoutes.length > 0 && (")
+    expect(sidebar).toContain("{withFreeBlocks(blocksLinks).map((route) => (")
+    // The section also shows with the Free blocks switch alone, for the Free blocks page.
+    expect(sidebar).toContain("{(blocksRoutes.length > 0 || freeRoutes.length > 0) && (")
   })
 })
 

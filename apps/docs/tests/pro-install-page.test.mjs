@@ -108,7 +108,7 @@ describe("Install blocks page: the launch-day switch", () => {
 
   test("the sidebar draws the Blocks section only from the switched routes", () => {
     const sidebar = read("components/docs-sidebar.tsx")
-    expect(sidebar).toContain("blocksRoutes.length > 0 &&")
+    expect(sidebar).toContain("(blocksRoutes.length > 0 || freeRoutes.length > 0) &&")
     expect(sidebar).toContain('t("blocks")')
     // Blocks comes right after Getting started.
     expect(sidebar.indexOf("blocksRoutes.length > 0")).toBeGreaterThan(sidebar.indexOf('t("gettingStarted")'))

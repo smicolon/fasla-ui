@@ -95,18 +95,20 @@ describe("Free blocks: the switch", () => {
 })
 
 describe("Free blocks: the page and the sidebar", () => {
-  test("the sidebar's first item is Free blocks, before Getting started", () => {
+  test("the sidebar puts Free blocks right after Install blocks, in the Blocks section", () => {
     const sidebar = read("components/docs-sidebar.tsx")
-    expect(sidebar.indexOf("freeRoutes.map((route)")).toBeGreaterThan(0)
-    expect(sidebar.indexOf("freeRoutes.map((route)")).toBeLessThan(sidebar.indexOf('t("gettingStarted")'))
+    expect(sidebar).toContain("const at = links.findIndex((route) => route.path === PRO_INSTALL_PATH) + 1")
+    expect(sidebar).toContain("return [...links.slice(0, at), ...freeRoutes, ...links.slice(at)]")
+    expect(sidebar).toContain("{(blocksRoutes.length > 0 || freeRoutes.length > 0) && (")
   })
 
-  test("the page has a filter per family plus All, scrolling sideways on a phone, and lazy frames", () => {
+  test("the page has line tabs (All, then one per family) in one row that scrolls sideways, lazy frames, and only the families in its table of contents", () => {
     const gallery = read("components/pro-gallery.tsx")
     expect(read("app/[locale]/docs/free-blocks/page.free.tsx")).toContain("<FreeGallery")
+    expect(gallery).toContain('<TabsList variant="bordered" aria-label={filter.label}>')
     expect(gallery).toContain('[{ key: "all", label: filter.all }, ...families.map(')
-    expect(gallery).toContain("overflow-x-auto")
-    expect(gallery).toContain("whitespace-nowrap")
+    expect(gallery).toContain('<div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">')
+    expect(gallery).toContain('<div data-toc-ignore className="space-y-6">')
     expect(gallery).toContain('loading="lazy"')
   })
 
