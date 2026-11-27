@@ -28,17 +28,30 @@ export function galleryLabels(g: GalleryT): GalleryLabels {
     loading: g("loading"),
     loadFailed: g("loadFailed"),
     retry: g("retry"),
+    freeBadge: g("free.badge"),
+    show: g("free.show"),
+    preview: g("free.preview"),
+    code: g("free.code"),
+    codeLoading: g("free.codeLoading"),
+    codeFailed: g("free.codeFailed"),
+    previewUnavailable: g("free.previewUnavailable"),
   }
 }
 
-/** The page's heading and the Pro label. */
-export function GalleryHeading({ name, proBadge }: { name: string; proBadge: string }) {
+/** The page's heading and its label: Pro, or Free for a free page. */
+export function GalleryHeading({ name, proBadge, freeBadge }: { name: string; proBadge?: string; freeBadge?: string }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <h1 className="text-4xl font-bold">{name}</h1>
-      <Badge variant="soft" tone="primary" size="md">
-        {proBadge}
-      </Badge>
+      {freeBadge ? (
+        <Badge variant="soft" tone="success" size="md">
+          {freeBadge}
+        </Badge>
+      ) : (
+        <Badge variant="soft" tone="primary" size="md">
+          {proBadge}
+        </Badge>
+      )}
     </div>
   )
 }

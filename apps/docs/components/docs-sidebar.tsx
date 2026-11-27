@@ -4,9 +4,10 @@ import { useEffect, useId, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
+import { Badge } from "@fasla-ui/ui/badge/badge"
 import { cn } from "@/lib/utils"
-import { blocksRoutes, componentRouteGroups, routeText, templatesRoutes } from "@/lib/seo-routes"
-import { previewBase, sidebarShowsBlocksPath, sidebarShowsTemplatePath } from "@/lib/pro-gallery"
+import { blocksRoutes, componentRouteGroups, freeRoutes, routeText, templatesRoutes } from "@/lib/seo-routes"
+import { GALLERY_TEMPLATES, previewBase, sidebarShowsBlocksPath, sidebarShowsTemplatePath } from "@/lib/pro-gallery"
 import type { Locale } from "@/i18n/routing"
 
 /** Category keys as they appear in seo-routes, mapped to message keys. */
@@ -42,7 +43,7 @@ function useProSectionLinks() {
   const [manifest, setManifest] = useState<unknown | null>(null)
 
   useEffect(() => {
-    if (!base || blocksRoutes.length === 0) return
+    if (!base || (blocksRoutes.length === 0 && templatesRoutes.length === 0)) return
     let cancelled = false
     fetch(`${base}/manifest.json`, { credentials: "omit" })
       .then((response) => (response.ok ? response.json() : null))
@@ -94,6 +95,24 @@ function DocsNav() {
   return (
     <>
       <nav className="space-y-6">
+        {/* First in the sidebar: the Free blocks page, behind its own switch
+            (lib/free-blocks.ts); with it off there is no route and no link. */}
+        {freeRoutes.length > 0 && (
+          <ul className="space-y-1">
+            {freeRoutes.map((route) => (
+              <li key={route.path}>
+                <Link
+                  href={p(route.path)}
+                  aria-current={isActive(route.path) ? "page" : undefined}
+                  className={cn(linkClass(isActive(route.path)), "font-semibold text-foreground")}
+                >
+                  {routeText(route, locale).h1}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+
         <div className="space-y-2">
           <h4 className="text-sm font-semibold text-foreground">{t("gettingStarted")}</h4>
           <ul className="space-y-1">
@@ -143,9 +162,14 @@ function DocsNav() {
                   <Link
                     href={p(route.path)}
                     aria-current={isActive(route.path) ? "page" : undefined}
-                    className={linkClass(isActive(route.path))}
+                    className={cn(linkClass(isActive(route.path)), "flex items-center gap-2")}
                   >
                     {routeText(route, locale).h1}
+                    {GALLERY_TEMPLATES.some((template) => template.path === route.path && template.free) ? (
+                      <Badge variant="soft" tone="success" size="sm">
+                        {t("free")}
+                      </Badge>
+                    ) : null}
                   </Link>
                 </li>
               ))}

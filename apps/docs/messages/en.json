@@ -245,7 +245,8 @@
         "controlled": "Control the collapsed state",
         "router": "Link with your router",
         "plan": "Add the plan card"
-      }
+      },
+      "free": "Free"
     },
     "onThisPage": "On this page",
     "copyCode": "Copy code",
@@ -505,6 +506,16 @@
         "link": "Install blocks",
         "figma": "This family is designed in Figma and on its way to code. Its live previews will appear here once it is built.",
         "template": "This template is on its way. Its live preview will appear here once it is ready."
+      },
+      "free": {
+        "badge": "Free",
+        "show": "Show",
+        "preview": "Preview",
+        "code": "Code",
+        "codeLoading": "Loading the code…",
+        "codeFailed": "The code couldn't be loaded. Reload the page to try again.",
+        "previewUnavailable": "The live preview isn’t available here yet. The install command and the code are above.",
+        "template": "Free and open source: try it live, read its code and add it with one command."
       }
     },
     "propsTable": {
@@ -2964,6 +2975,12 @@
         "glowContainer": "A container with a glow that slides round its border.",
         "className": "Extra classes for the component."
       }
+    },
+    "freeBlocks": {
+      "lead": "Blocks you can use for free, under the MIT license. Each one is live in English and Arabic, light and dark, at desktop, tablet and phone width, with its code and a one-line install.",
+      "filterLabel": "Show the blocks of",
+      "all": "All",
+      "count": "{n} free"
     }
   },
   "copyCommand": {
@@ -3223,6 +3240,7 @@
       "lede": "Copy a full-width section into your app. Every block ships in English and Arabic and mirrors to right-to-left on its own.",
       "all": "Browse all blocks",
       "count": "{count, plural, one {{num} block} other {{num} blocks}}",
+      "countFree": "{count, plural, one {{num} block} other {{num} blocks}} · {freeNum} free",
       "new": "+{num} New",
       "families": {
         "hero": "Hero",
@@ -3460,7 +3478,7 @@
           "All {count} components, LTR and RTL",
           "CLI that copies the source into your project",
           "Community support on GitHub",
-          "Premium blocks"
+          "Free blocks to start"
         ]
       },
       "pro": {
@@ -3470,7 +3488,7 @@
           "Single user access",
           "Unlimited commercial projects",
           "Everything in Open source",
-          "All premium blocks",
+          "Every Pro block",
           "Lifetime access and free updates",
           "Support within 48 business hours"
         ]

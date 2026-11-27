@@ -61,8 +61,8 @@ describe("Pro gallery: addresses carry numbers, never registry names", () => {
   })
 
   test("the families so far, by page address, with the approved Arabic names", () => {
+    // Navbar is free in full: it is on the Free blocks page, not in the Pro list.
     expect(GALLERY_FAMILIES.map(({ path, ar }) => [familyKey(path), ar])).toEqual([
-      ["navbar", "شريط التنقل"],
       ["hero", "القسم الرئيسي"],
       ["pricing", "الأسعار"],
       ["footer", "التذييل"],
@@ -121,7 +121,7 @@ describe("Pro gallery: addresses carry numbers, never registry names", () => {
 
 describe("Pro gallery: the Blocks sidebar shows live families only", () => {
   const base = "https://fasla-preview.smicolon.com"
-  const manifest = { families: { navbar: { status: "live", types: [{ n: 1, name: { en: "A", ar: "ب" } }] }, faq: { status: "soon" } } }
+  const manifest = { families: { pricing: { status: "live", types: [{ n: 1, name: { en: "A", ar: "ب" } }] }, faq: { status: "soon" } } }
 
   test("Install blocks always; a Figma-only family never", () => {
     for (const b of [base, null]) for (const m of [manifest, null]) {
@@ -131,20 +131,19 @@ describe("Pro gallery: the Blocks sidebar shows live families only", () => {
   })
 
   test("a family with code: only if the manifest calls it live; none without a preview host", () => {
-    expect(sidebarShowsBlocksPath("/docs/blocks/navbar/", base, manifest)).toBe(true)
+    expect(sidebarShowsBlocksPath("/docs/blocks/pricing/", base, manifest)).toBe(true)
     expect(sidebarShowsBlocksPath("/docs/blocks/faq/", base, manifest)).toBe(false)
     expect(sidebarShowsBlocksPath("/docs/blocks/hero/", base, manifest)).toBe(false)
     expect(sidebarShowsBlocksPath("/docs/blocks/faq/", base, null)).toBe(true)
-    expect(sidebarShowsBlocksPath("/docs/blocks/navbar/", null, manifest)).toBe(false)
+    expect(sidebarShowsBlocksPath("/docs/blocks/pricing/", null, manifest)).toBe(false)
   })
 
-  test("a template: only if the manifest calls it live; none without a preview host, before the manifest is read, or with no code", () => {
+  test("a template: the free one (Mahaam) always; a Pro one only if the manifest calls it live, and never with no code", () => {
     const live = { families: {}, templates: { mahaam: { status: "live", desktop: 1440 }, rihla: { status: "live" } } }
     const soon = { families: {}, templates: { mahaam: { status: "soon" } } }
-    expect(sidebarShowsTemplatePath("/docs/templates/mahaam/", base, live)).toBe(true)
-    expect(sidebarShowsTemplatePath("/docs/templates/mahaam/", base, soon)).toBe(false)
-    expect(sidebarShowsTemplatePath("/docs/templates/mahaam/", base, null)).toBe(false)
-    expect(sidebarShowsTemplatePath("/docs/templates/mahaam/", null, live)).toBe(false)
+    for (const [b, m] of [[base, live], [base, soon], [base, null], [null, live], [null, null]]) {
+      expect(sidebarShowsTemplatePath("/docs/templates/mahaam/", b, m)).toBe(true)
+    }
     expect(sidebarShowsTemplatePath("/docs/templates/rihla/", base, live)).toBe(false)
   })
 
@@ -229,13 +228,24 @@ describe("Pro gallery: preview only", () => {
   })
 
   test("no code, no copy button, no registry, no install command", () => {
-    for (const file of [PAGE, TEMPLATE_PAGE, COMPONENT, "components/pro-gallery-page.tsx", "lib/pro-gallery.ts"]) {
+    for (const file of [PAGE, TEMPLATE_PAGE, "components/pro-gallery-page.tsx", "lib/pro-gallery.ts"]) {
       const source = read(file)
       expect(source, file).not.toContain("CodeBlock")
       expect(source, file).not.toContain("clipboard")
       expect(source, file).not.toContain("CopyCommand")
       expect(source, file).not.toMatch(/\/r\/|registry\.json|npx |shadcn@/)
     }
+  })
+
+  test("the card shows code and an install command only for a free block, never for a Pro one", () => {
+    const source = read(COMPONENT)
+    expect(source).toContain("{free ? <InstallCommand name={free} /> : null}")
+    expect(source).toContain('{free && view === "code" ? <RegistrySource slug={free} labels={labels} /> : null}')
+    // A Pro template's card is never free.
+    expect(source).toContain("return <TypeCard base={base} address={`templates/${template}`} desktop={live.desktop} name={name} locale={locale} labels={labels} />")
+    // The registry is read only for a free block's own code, on this site.
+    expect(source.match(/\/r\//g)).toHaveLength(2)
+    expect(source).not.toMatch(/registry\.json|shadcn@|clipboard|CopyCommand/)
   })
 
   test("every card has the Pro label, Get Code with a lock, and the three switchers", () => {

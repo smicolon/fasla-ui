@@ -17,7 +17,7 @@
 export const PRO_INSTALL_PATH = "/docs/blocks/install/" as const
 
 /** The Blocks section's message groups that only its server pages read. */
-const SERVER_ONLY = ["blocksInstall", "blocksGallery"] as const
+const SERVER_ONLY = ["blocksInstall", "blocksGallery", "freeBlocks"] as const
 
 /**
  * The messages handed to the browser, without the Blocks section's own text

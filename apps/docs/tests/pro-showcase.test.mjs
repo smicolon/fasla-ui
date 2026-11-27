@@ -127,7 +127,16 @@ describe("Pro showcase: no promise of blocks or templates that do not exist", ()
       hero: 29, feat: 27, gallery: 22, ban: 0, auth: 26, price: 0, checkout: 0, order: 0,
       dash: 0, prod: 0, chat: 0, ai: 0, faq: 26, err: 28, cal: 0, toast: 0,
     })
-    expect(showcase).toContain('count > 0 ? t.rich("count", { count, num: String(count), n: ltr }) : soon("badge")')
+    expect(showcase).toContain('t.rich("countFree", {')
+    expect(showcase).toContain(': t.rich("count", { count, num: String(count), n: ltr })')
+  })
+
+  test("a card with free Types says how many: 29 blocks · 6 free, without a number on the plans", async () => {
+    const { freeCount } = await import("../lib/free-blocks")
+    expect(["hero", "features", "gallery", "authentications", "faq", "error-state"].map(freeCount)).toEqual([6, 3, 3, 7, 5, 4])
+    const en = JSON.parse(readFileSync(path.join(docsRoot, "messages/en.json"), "utf8")).landing
+    expect(en.blocks.countFree).toBe("{count, plural, one {{num} block} other {{num} blocks}} · {freeNum} free")
+    for (const line of [...en.pricing.os.features, ...en.pricing.pro.features]) expect(line).not.toMatch(/\d+ (free|Pro|premium) block/i)
   })
 
   test("the plans and the FAQ do not promise templates; the rail says they are on their way", () => {
@@ -162,11 +171,12 @@ describe("Home page: no promise of a Figma file", () => {
     }
   })
 
-  test("the open-source plan strikes through only the premium blocks line", () => {
+  test("the open-source plan strikes through nothing: it has free blocks, the Pro plan every Pro block", () => {
     const pricing = read("app/[locale]/(home)/_components/pricing-section.tsx")
-    expect(pricing).toContain("const MISSING: Record<string, number[]> = { os: [5], pro: [], team: [] }")
+    expect(pricing).toContain("const MISSING: Record<string, number[]> = { os: [], pro: [], team: [] }")
     const en = JSON.parse(readFileSync(path.join(docsRoot, "messages/en.json"), "utf8")).landing
-    expect(en.pricing.os.features[5]).toBe("Premium blocks")
+    expect(en.pricing.os.features[5]).toBe("Free blocks to start")
+    expect(en.pricing.pro.features[3]).toBe("Every Pro block")
     expect(en.pricing.os.features).toHaveLength(6)
     expect(en.faq.items).toHaveLength(7)
   })

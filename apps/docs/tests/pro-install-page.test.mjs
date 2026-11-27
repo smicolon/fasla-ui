@@ -51,8 +51,8 @@ describe("Install blocks page: the launch-day switch", () => {
     expect(out.routes).toContain(PATH)
     // Install blocks stays the section's first page; the family galleries follow.
     expect(out.blocks[0]).toEqual({ path: PATH, h1: "Install blocks", ar: "تثبيت الكتل" })
+    // Navbar is free in full: it is on the Free blocks page, not in this list.
     expect(out.blocks.slice(1).map((route) => route.path)).toEqual([
-      "/docs/blocks/navbar/",
       "/docs/blocks/hero/",
       "/docs/blocks/pricing/",
       "/docs/blocks/footer/",
@@ -122,8 +122,9 @@ describe("Install blocks page: the launch-day switch", () => {
     expect(client.docs).not.toHaveProperty("blocksInstall")
     // The gallery pages hand their client part only the labels it shows.
     expect(client.docs).not.toHaveProperty("blocksGallery")
+    expect(client.docs).not.toHaveProperty("freeBlocks")
     expect(client.docs.sidebar).toEqual(en.docs.sidebar)
-    expect(Object.keys(client.docs)).toHaveLength(Object.keys(en.docs).length - 2)
+    expect(Object.keys(client.docs)).toHaveLength(Object.keys(en.docs).length - 3)
     expect(en.docs).toHaveProperty("blocksInstall")
     expect(en.docs).toHaveProperty("blocksGallery")
     expect(read("app/[locale]/layout.tsx")).toContain("clientMessages(await getMessages())")
@@ -131,7 +132,7 @@ describe("Install blocks page: the launch-day switch", () => {
 
   test("the route and the header read the documented variable where they use it", () => {
     expect(read("lib/seo-routes.ts")).toContain(
-      'process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"\n    ? [...catalogue, proInstallRoute, ...galleryRoutes, ...figmaRoutes, ...templateRoutes]'
+      '...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [proInstallRoute, ...galleryRoutes, ...figmaRoutes, ...templateRoutes] : []),'
     )
     expect(read("components/site-header.tsx")).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"')
     expect(read("lib/pro-install-page.ts")).toContain(`"${PATH}"`)

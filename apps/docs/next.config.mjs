@@ -30,6 +30,17 @@ export function proInstallPageEnabled(phase, env = process.env) {
   return env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" || phase === PHASE_DEVELOPMENT_SERVER
 }
 
+/**
+ * The Free blocks switch (lib/free-blocks.ts): the Free blocks page and the
+ * Mahaam template page are `page.free.tsx` files, built only when `free.tsx`
+ * is a page extension. On in `next dev`; in a build only when
+ * NEXT_PUBLIC_FREE_BLOCKS is "1". Independent of the Pro switch, so the free
+ * blocks can open first.
+ */
+export function freeBlocksEnabled(phase, env = process.env) {
+  return env.NEXT_PUBLIC_FREE_BLOCKS === "1" || phase === PHASE_DEVELOPMENT_SERVER
+}
+
 const pageExtensions = ["js", "jsx", "mdx", "ts", "tsx"]
 
 /** @type {import('next').NextConfig} */
@@ -48,10 +59,17 @@ export default function config(phase) {
   return withNextIntl(
     withMDX({
       ...nextConfig,
-      pageExtensions: proInstallPageEnabled(phase) ? [...pageExtensions, "pro.tsx"] : pageExtensions,
-      // Inlined into every bundle as a constant, so with the switch off the
-      // page's route is dropped from the client code, not just hidden.
-      env: { NEXT_PUBLIC_PRO_INSTALL_PAGE: proInstallPageEnabled(phase) ? "1" : "0" },
+      pageExtensions: [
+        ...pageExtensions,
+        ...(proInstallPageEnabled(phase) ? ["pro.tsx"] : []),
+        ...(freeBlocksEnabled(phase) ? ["free.tsx"] : []),
+      ],
+      // Inlined into every bundle as constants, so with a switch off its
+      // pages' routes are dropped from the client code, not just hidden.
+      env: {
+        NEXT_PUBLIC_PRO_INSTALL_PAGE: proInstallPageEnabled(phase) ? "1" : "0",
+        NEXT_PUBLIC_FREE_BLOCKS: freeBlocksEnabled(phase) ? "1" : "0",
+      },
     }),
   )
 }

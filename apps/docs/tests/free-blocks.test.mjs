@@ -1,0 +1,127 @@
+import { describe, expect, test } from "bun:test"
+import { spawnSync } from "node:child_process"
+import { readFileSync } from "node:fs"
+import path from "node:path"
+
+const docsRoot = path.resolve(import.meta.dir, "..")
+const read = (file) => readFileSync(path.join(docsRoot, file), "utf8")
+const pkg = path.resolve(docsRoot, "../../packages/fasla-ui")
+
+function withSwitches(free, pro, code) {
+  const env = { ...process.env, NODE_ENV: "production" }
+  delete env.NEXT_PUBLIC_FREE_BLOCKS
+  delete env.NEXT_PUBLIC_PRO_INSTALL_PAGE
+  if (free !== undefined) env.NEXT_PUBLIC_FREE_BLOCKS = free
+  if (pro !== undefined) env.NEXT_PUBLIC_PRO_INSTALL_PAGE = pro
+  const result = spawnSync("bun", ["-e", code], { cwd: docsRoot, env, encoding: "utf8" })
+  if (result.status !== 0) throw new Error(result.stderr)
+  return JSON.parse(result.stdout.trim().split("\n").at(-1))
+}
+
+const ROUTES = `
+  const { routes, freeRoutes, templatesRoutes } = await import("./lib/seo-routes.ts")
+  const { default: sitemap } = await import("./app/sitemap.ts")
+  console.log(JSON.stringify({
+    routes: routes.map((r) => r.path),
+    free: freeRoutes.map((r) => ({ path: r.path, h1: r.h1, ar: r.ar.h1 })),
+    templates: templatesRoutes.map((r) => r.path),
+    sitemap: sitemap().map((e) => e.url),
+  }))
+`
+
+describe("Free blocks: the list", () => {
+  test("is the free registry's blocks: every free Type by family and number, with Mahaam", async () => {
+    const { FREE_FAMILIES, FREE_TYPES, FREE_TEMPLATE } = await import("../lib/free-blocks.ts")
+    const list = JSON.parse(readFileSync(path.join(pkg, "free-blocks.json"), "utf8")).items
+    const registry = JSON.parse(readFileSync(path.join(pkg, "registry.json"), "utf8")).items
+    const shared = new Set(FREE_FAMILIES.map((family) => family.key))
+    const types = list.filter((name) => !shared.has(name) && registry.find((item) => item.name === name).categories[0] !== "template")
+    expect(FREE_TYPES.map((type) => type.slug).sort()).toEqual(types.sort())
+    expect(FREE_TYPES).toHaveLength(78)
+    expect(FREE_FAMILIES).toHaveLength(17)
+    expect(list).toContain(FREE_TEMPLATE.slug)
+    for (const type of FREE_TYPES) {
+      expect(type.slug.startsWith(type.family === "authentications" ? "auth-" : `${type.family}-`), type.slug).toBe(true)
+      expect(type.name.en && type.name.ar, type.slug).toBeTruthy()
+    }
+  })
+
+  test("keeps each Type's number in its family, as Figma and the preview host number it", async () => {
+    const { freeType } = await import("../lib/free-blocks.ts")
+    expect(freeType("hero", 6)?.slug).toBe("hero-framed-full-bleed")
+    expect(freeType("faq", 2)?.slug).toBe("faq-split-sticky")
+    expect(freeType("hero", 1)).toBeUndefined()
+  })
+
+  test("installs with the Fasla CLI, no token", async () => {
+    const { freeInstallCommand } = await import("../lib/free-blocks.ts")
+    expect(freeInstallCommand("hero-framed-full-bleed")).toBe("npx @smicolon/fasla-ui@latest add hero-framed-full-bleed")
+    expect(read("components/install-command.tsx")).toContain("npx @smicolon/fasla-ui@latest add ${name}")
+  })
+})
+
+describe("Free blocks: the switch", () => {
+  test("is its own page extension and its own variable, on in next dev", () => {
+    const config = read("next.config.mjs")
+    expect(config).toContain('...(freeBlocksEnabled(phase) ? ["free.tsx"] : []),')
+    expect(config).toContain('NEXT_PUBLIC_FREE_BLOCKS: freeBlocksEnabled(phase) ? "1" : "0",')
+    expect(config).toContain('env.NEXT_PUBLIC_FREE_BLOCKS === "1" || phase === PHASE_DEVELOPMENT_SERVER')
+  })
+
+  test("off: no Free blocks page and no Mahaam page in the routes or the sitemap", () => {
+    for (const value of [undefined, "", "0", "true"]) {
+      const out = withSwitches(value, undefined, ROUTES)
+      expect(out.free).toEqual([])
+      expect(out.routes).not.toContain("/docs/free-blocks/")
+      expect(out.routes).not.toContain("/docs/templates/mahaam/")
+      expect(out.sitemap.filter((url) => url.includes("free-blocks") || url.includes("/templates/"))).toEqual([])
+    }
+  })
+
+  test("on: the Free blocks page and Mahaam's, in both languages, with the Pro switch off", () => {
+    const out = withSwitches("1", undefined, ROUTES)
+    expect(out.free).toEqual([{ path: "/docs/free-blocks/", h1: "Free blocks", ar: "الكتل المجانية" }])
+    expect(out.templates).toEqual(["/docs/templates/mahaam/"])
+    expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/free-blocks/")
+    expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/templates/mahaam/")
+    expect(out.routes.some((route) => route.startsWith("/docs/blocks/"))).toBe(false)
+  })
+
+  test("with both on, the Pro template pages leave Mahaam to its own page", () => {
+    const out = withSwitches("1", "1", ROUTES)
+    expect(out.templates.filter((route) => route === "/docs/templates/mahaam/")).toHaveLength(1)
+    expect(read("app/[locale]/docs/templates/[template]/page.pro.tsx")).toContain("GALLERY_TEMPLATES.filter((template) => !template.free)")
+  })
+})
+
+describe("Free blocks: the page and the sidebar", () => {
+  test("the sidebar's first item is Free blocks, before Getting started", () => {
+    const sidebar = read("components/docs-sidebar.tsx")
+    expect(sidebar.indexOf("freeRoutes.map((route)")).toBeGreaterThan(0)
+    expect(sidebar.indexOf("freeRoutes.map((route)")).toBeLessThan(sidebar.indexOf('t("gettingStarted")'))
+  })
+
+  test("the page has a filter per family plus All, scrolling sideways on a phone, and lazy frames", () => {
+    const gallery = read("components/pro-gallery.tsx")
+    expect(read("app/[locale]/docs/free-blocks/page.free.tsx")).toContain("<FreeGallery")
+    expect(gallery).toContain('[{ key: "all", label: filter.all }, ...families.map(')
+    expect(gallery).toContain("overflow-x-auto")
+    expect(gallery).toContain("whitespace-nowrap")
+    expect(gallery).toContain('loading="lazy"')
+  })
+
+  test("Mahaam's page is free: its Free label, preview, code and install command", () => {
+    const page = read("app/[locale]/docs/templates/mahaam/page.free.tsx")
+    expect(page).toContain('<GalleryHeading name={name} freeBadge={g("free.badge")} />')
+    expect(page).toContain("<FreeTemplate")
+  })
+
+  test("speaks Arabic on /ar: every Free blocks string is in both catalogues", () => {
+    for (const locale of ["en", "ar"]) {
+      const docs = JSON.parse(read(`messages/${locale}.json`)).docs
+      expect(Object.keys(docs.freeBlocks).sort()).toEqual(["all", "count", "filterLabel", "lead"])
+      expect(Object.keys(docs.blocksGallery.free).sort()).toEqual(["badge", "code", "codeFailed", "codeLoading", "preview", "previewUnavailable", "show", "template"])
+    }
+    expect(JSON.parse(read("messages/ar.json")).docs.blocksGallery.free.badge).toBe("مجاني")
+  })
+})

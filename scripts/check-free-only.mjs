@@ -93,6 +93,8 @@ const PRO_SECTION_PAGES = new Set([
   "apps/docs/app/[locale]/docs/blocks/install/page.pro.tsx",
   "apps/docs/app/[locale]/docs/blocks/[family]/page.pro.tsx",
   "apps/docs/app/[locale]/docs/templates/[template]/page.pro.tsx",
+  // The free template's page (Mahaam): its preview frame, and its code from the free registry.
+  "apps/docs/app/[locale]/docs/templates/mahaam/page.free.tsx",
 ])
 const isProPath = (file) => PRO_PATHS.test(file) && !PRO_SECTION_PAGES.has(file) && !isFreeBlockFile(file) && !isFreeStory(file)
 const proPaths = tracked.filter(isProPath)

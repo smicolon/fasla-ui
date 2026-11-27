@@ -14,8 +14,9 @@ import type { Locale } from "@/i18n/routing"
  * `page.pro.tsx`, so it is built only when the launch-day switch is on.
  */
 
+// Mahaam is free: its own page, templates/mahaam/page.free.tsx, is built with the Free blocks switch.
 export function generateStaticParams() {
-  return GALLERY_TEMPLATES.map(({ path }) => ({ template: familyKey(path) }))
+  return GALLERY_TEMPLATES.filter((template) => !template.free).map(({ path }) => ({ template: familyKey(path) }))
 }
 
 export const dynamicParams = false

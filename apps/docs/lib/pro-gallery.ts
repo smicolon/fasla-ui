@@ -18,7 +18,6 @@
  * `messages` is the family's key under docs.blocksGallery.lead.
  */
 export const GALLERY_FAMILIES = [
-  { path: "/docs/blocks/navbar/", name: "Navbar", ar: "شريط التنقل", messages: "navbar" },
   { path: "/docs/blocks/hero/", name: "Hero", ar: "القسم الرئيسي", messages: "hero" },
   { path: "/docs/blocks/pricing/", name: "Pricing", ar: "الأسعار", messages: "pricing" },
   { path: "/docs/blocks/footer/", name: "Footer", ar: "التذييل", messages: "footer" },
@@ -68,16 +67,17 @@ export const FIGMA_FAMILIES = [
 /**
  * The templates, one page each at /docs/templates/<key>/, with the names the
  * home page's template rail already shows (landing.templates.items). Mahaam
- * is the one with code: its page frames the preview host once the manifest
- * calls it live. The other five are names only and show Coming soon.
+ * is the one with code, and it is free: its page (templates/mahaam/page.free.tsx)
+ * is built with the Free blocks switch and shows its preview, code and install
+ * command. The other five are names only and show Coming soon.
  */
 export const GALLERY_TEMPLATES = [
-  { path: "/docs/templates/mahaam/", name: "Mahaam", ar: "مهام", code: true },
-  { path: "/docs/templates/rihla/", name: "Rihla", ar: "رحلة", code: false },
-  { path: "/docs/templates/qahwahouse/", name: "Qahwa House", ar: "بيت القهوة", code: false },
-  { path: "/docs/templates/sanad/", name: "Sanad", ar: "سند", code: false },
-  { path: "/docs/templates/dar/", name: "Dar", ar: "دار", code: false },
-  { path: "/docs/templates/majalla/", name: "Majalla", ar: "مجلة", code: false },
+  { path: "/docs/templates/mahaam/", name: "Mahaam", ar: "مهام", code: true, free: true },
+  { path: "/docs/templates/rihla/", name: "Rihla", ar: "رحلة", code: false, free: false },
+  { path: "/docs/templates/qahwahouse/", name: "Qahwa House", ar: "بيت القهوة", code: false, free: false },
+  { path: "/docs/templates/sanad/", name: "Sanad", ar: "سند", code: false, free: false },
+  { path: "/docs/templates/dar/", name: "Dar", ar: "دار", code: false, free: false },
+  { path: "/docs/templates/majalla/", name: "Majalla", ar: "مجلة", code: false, free: false },
 ] as const
 
 export type GalleryTemplate = (typeof GALLERY_TEMPLATES)[number]
@@ -233,16 +233,18 @@ export function sidebarShowsBlocksPath(path: string, base: string | null, manife
 }
 
 /**
- * The Templates sidebar shows a template only while it is live, the Blocks
- * rule: a template with no code never; with no preview host, none; once the
- * manifest is read, only those it calls live. Unlike a family, a template is
- * not shown before the manifest is read: most are "soon", so nothing appears
- * and then disappears. With no template live the section has no links and is
- * not shown at all. The pages stay built and reachable from the home page's
- * template cards and by address.
+ * The Templates sidebar shows a free template always (its page is built with
+ * the Free blocks switch, and it shows its code without the preview host), and
+ * a Pro template only while it is live, the Blocks rule: a template with no
+ * code never; with no preview host, none; once the manifest is read, only those
+ * it calls live. Unlike a family, a Pro template is not shown before the
+ * manifest is read: most are "soon", so nothing appears and then disappears.
+ * With no link the section is not shown at all. The pages stay built and
+ * reachable from the home page's template cards and by address.
  */
 export function sidebarShowsTemplatePath(path: string, base: string | null, manifest: unknown | null): boolean {
   const template = GALLERY_TEMPLATES.find((entry) => entry.path === path)
+  if (template?.free) return true
   if (!template?.code) return false
   if (!base || manifest === null) return false
   return manifestTemplate(manifest, familyKey(path))?.status === "live"

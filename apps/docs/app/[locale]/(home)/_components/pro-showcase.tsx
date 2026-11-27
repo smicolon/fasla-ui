@@ -2,6 +2,7 @@ import Link from "next/link"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Badge } from "@fasla-ui/ui/badge/badge"
 import { Button } from "@fasla-ui/ui/button/button"
+import { freeCount } from "@/lib/free-blocks"
 import { cn } from "@/lib/utils"
 import { ArrowEndIcon } from "./icons"
 import { CARD_FAMILY_PAGES, CARD_SOON_PAGES, landingLinks } from "./links"
@@ -86,6 +87,9 @@ const cardHref = (key: string, locale: string) =>
       ? landingLinks.comingSoonItem(locale, CARD_SOON_PAGES[key as keyof typeof CARD_SOON_PAGES])
       : landingLinks.blocks(locale)
 
+/** The block family behind a card's file name, for its count of free Types. */
+const FREE_FAMILY: Record<string, string> = { hero: "hero", features: "features", gallery: "gallery", auth: "authentications", faq: "faq", error: "error-state" }
+
 /** Narrower screens show fewer cards: twelve below 1180px, eight below 860px, four below 640px. */
 const hideFrom = (i: number) =>
   cn(i >= 12 && "max-[1180px]:hidden", i >= 8 && "max-[860px]:hidden", i >= 4 && "max-[640px]:hidden")
@@ -133,7 +137,17 @@ export async function ProBlocksShowcase() {
                       )}
                     </div>
                     <small className="text-sm font-medium text-muted-foreground">
-                      {count > 0 ? t.rich("count", { count, num: String(count), n: ltr }) : soon("badge")}
+                      {count > 0
+                        ? freeCount(FREE_FAMILY[file] ?? "") > 0
+                          ? t.rich("countFree", {
+                              count,
+                              num: String(count),
+                              free: freeCount(FREE_FAMILY[file] ?? ""),
+                              freeNum: String(freeCount(FREE_FAMILY[file] ?? "")),
+                              n: ltr,
+                            })
+                          : t.rich("count", { count, num: String(count), n: ltr })
+                        : soon("badge")}
                     </small>
                   </div>
                 </Link>

@@ -6,7 +6,10 @@ import { useTheme } from "next-themes"
 import { ExternalLink, Lock, Monitor, Moon, Smartphone, Sun, Tablet } from "lucide-react"
 import { Badge } from "@fasla-ui/ui/badge/badge"
 import { Button } from "@fasla-ui/ui/button/button"
+import { CodeBlock } from "@/components/component-preview"
+import { InstallCommand } from "@/components/install-command"
 import { cn } from "@/lib/utils"
+import { freeType, type FreeFamily } from "@/lib/free-blocks"
 import {
   PREVIEW_MESSAGE,
   frameScale,
@@ -40,6 +43,14 @@ export type GalleryLabels = {
   loading: string
   loadFailed: string
   retry: string
+  /** The free blocks' labels: the badge, the Preview and Code switch and the code's states. */
+  freeBadge: string
+  show: string
+  preview: string
+  code: string
+  codeLoading: string
+  codeFailed: string
+  previewUnavailable: string
 }
 
 type Load<T> = { state: "loading" } | { state: "failed" } | { state: "ready"; entry: T | null }
@@ -130,6 +141,7 @@ export function ProGallery({
           name={type.name[locale]}
           locale={locale}
           labels={labels}
+          free={freeType(family, type.n)?.slug}
         />
       ))}
     </div>
@@ -199,51 +211,99 @@ function Segmented<T extends string>({
   )
 }
 
-/** One Type, or one template: its name, the Pro label, Get Code, the three switchers and the frame. */
+/**
+ * One Type, or one template: its name, its label, the three switchers and the
+ * frame. A Pro one has Get Code; a free one (`free`, its registry name) has a
+ * Preview and Code switch and its install command instead.
+ */
 function TypeCard({
   base,
   address,
   desktop,
   name,
+  caption,
   locale,
   labels,
+  free,
+  heading = "h2",
 }: {
-  base: string
+  /** The preview host, or null where it is not set: a free card still shows its code. */
+  base: string | null
   /** The frame's address on the preview host: `navbar/3`, or `templates/mahaam`. */
   address: string
-  /** The family's (or template's) desktop canvas width, from the manifest. */
+  /** The family's (or template's) desktop canvas width. */
   desktop: number
   name: string
+  /** A line under the name, such as the family and the number. */
+  caption?: string
   locale: FrameLocale
   labels: GalleryLabels
+  free?: string
+  heading?: "h2" | "h3"
 }) {
   const { resolvedTheme } = useTheme()
   const [viewport, setViewport] = React.useState<Viewport>("desktop")
   const [chosenTheme, setChosenTheme] = React.useState<Theme | null>(null)
   const [frameLocale, setFrameLocale] = React.useState<FrameLocale>(locale)
+  const [view, setView] = React.useState<"preview" | "code">("preview")
   // The site's theme until the reader picks one for this card.
   const theme: Theme = chosenTheme ?? (resolvedTheme === "dark" ? "dark" : "light")
   const id = address.replace("/", "-")
+  const Heading = heading
+  const showPreview = !free || view === "preview"
 
   return (
     <section aria-labelledby={`${id}-title`} className="scroll-mt-24 space-y-4 rounded-xl border border-border p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <h2 id={`${id}-title`} className="text-xl font-semibold">
-            {name}
-          </h2>
-          <Badge variant="soft" tone="primary" size="sm">
-            {labels.proBadge}
-          </Badge>
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <Heading id={`${id}-title`} className="text-xl font-semibold">
+              {name}
+            </Heading>
+            {free ? (
+              <Badge variant="soft" tone="success" size="sm">
+                {labels.freeBadge}
+              </Badge>
+            ) : (
+              <Badge variant="soft" tone="primary" size="sm">
+                {labels.proBadge}
+              </Badge>
+            )}
+          </div>
+          {caption ? <p className="text-sm text-muted-foreground">{caption}</p> : null}
         </div>
-        <Button asChild size="sm">
-          <Link href={getCodeHref(locale)}>
-            <Lock aria-hidden="true" />
-            {labels.getCode}
-          </Link>
-        </Button>
+        {free ? (
+          <Segmented
+            label={labels.show}
+            value={view}
+            onChange={setView}
+            options={[
+              { value: "preview", label: labels.preview },
+              { value: "code", label: labels.code },
+            ]}
+          />
+        ) : (
+          <Button asChild size="sm">
+            <Link href={getCodeHref(locale)}>
+              <Lock aria-hidden="true" />
+              {labels.getCode}
+            </Link>
+          </Button>
+        )}
       </div>
 
+      {free ? <InstallCommand name={free} /> : null}
+
+      {free && view === "code" ? <RegistrySource slug={free} labels={labels} /> : null}
+
+      {showPreview && !base ? (
+        <p role="status" className="rounded-md border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+          {labels.previewUnavailable}
+        </p>
+      ) : null}
+
+      {showPreview && base ? (
+      <>
       <div className="flex flex-wrap items-center gap-2">
         <Segmented
           label={labels.viewport}
@@ -290,8 +350,132 @@ function TypeCard({
         width={frameWidth(viewport, desktop)}
         title={labels.frameTitle.replace("{name}", name)}
       />
+      </>
+      ) : null}
     </section>
   )
+}
+
+/**
+ * A free block's source, as the registry publishes it on this site
+ * (/r/<name>.json), fetched when the Code view first opens: every file of the
+ * item, the path above each when there is more than one.
+ */
+function RegistrySource({ slug, labels }: { slug: string; labels: GalleryLabels }) {
+  const [source, setSource] = React.useState<string | null | undefined>(undefined)
+  React.useEffect(() => {
+    let cancelled = false
+    fetch(`/r/${slug}.json`)
+      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+      .then((item: { files?: { target?: string; path?: string; content?: string }[] }) => {
+        const files = item.files ?? []
+        const text =
+          files.length === 1
+            ? (files[0]!.content ?? "")
+            : files.map((file) => `// ${file.target ?? file.path}\n${file.content ?? ""}`).join("\n\n")
+        if (!cancelled) setSource(text)
+      })
+      .catch(() => {
+        if (!cancelled) setSource(null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [slug])
+  if (source === undefined) return <p role="status" className="text-sm text-muted-foreground">{labels.codeLoading}</p>
+  if (source === null) return <p role="alert" className="text-sm text-muted-foreground">{labels.codeFailed}</p>
+  return <CodeBlock>{source}</CodeBlock>
+}
+
+/**
+ * The Free blocks page's gallery: a row of filter buttons (All, then one per
+ * family; it scrolls sideways on a phone) over every free Type, each with its
+ * preview, its code and its install command. The frames load lazily, as the
+ * reader scrolls to them.
+ */
+export function FreeGallery({
+  base,
+  families,
+  locale,
+  labels,
+  filter,
+}: {
+  base: string | null
+  families: FreeFamily[]
+  locale: FrameLocale
+  labels: GalleryLabels
+  filter: { label: string; all: string; count: string }
+}) {
+  const [shown, setShown] = React.useState<string>("all")
+  const visible = shown === "all" ? families : families.filter((family) => family.key === shown)
+  const familyName = (family: FreeFamily) => (locale === "ar" ? family.ar : family.name)
+
+  return (
+    <div className="space-y-8">
+      <div role="group" aria-label={filter.label} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        {[{ key: "all", label: filter.all }, ...families.map((family) => ({ key: family.key, label: familyName(family) }))].map((option) => (
+          <button
+            key={option.key}
+            type="button"
+            aria-pressed={shown === option.key}
+            onClick={() => setShown(option.key)}
+            className={cn(
+              "inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-border px-4 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fasla-red",
+              shown === option.key && "border-foreground bg-foreground text-background hover:text-background"
+            )}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+
+      {visible.map((family) => (
+        <section key={family.key} aria-labelledby={`free-${family.key}`} className="space-y-6">
+          <div className="flex items-baseline gap-3">
+            <h2 id={`free-${family.key}`} className="text-2xl font-semibold">
+              {familyName(family)}
+            </h2>
+            <span className="text-sm text-muted-foreground">{filter.count.replace("{n}", String(family.types.length))}</span>
+          </div>
+          {family.types.map((type) => (
+            <TypeCard
+              key={type.n}
+              base={base}
+              address={`${family.key}/${type.n}`}
+              desktop={family.desktop}
+              name={type.name[locale]}
+              caption={`${familyName(family)} ${type.n}`}
+              locale={locale}
+              labels={labels}
+              free={type.slug}
+              heading="h3"
+            />
+          ))}
+        </section>
+      ))}
+    </div>
+  )
+}
+
+/** The free template in one frame, with its code and install command. */
+export function FreeTemplate({
+  base,
+  template,
+  slug,
+  name,
+  desktop,
+  locale,
+  labels,
+}: {
+  base: string | null
+  template: string
+  slug: string
+  name: string
+  desktop: number
+  locale: FrameLocale
+  labels: GalleryLabels
+}) {
+  return <TypeCard base={base} address={`templates/${template}`} desktop={desktop} name={name} locale={locale} labels={labels} free={slug} />
 }
 
 /** The available width of an element, kept current. */

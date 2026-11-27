@@ -71,7 +71,13 @@ describe("Top-level section links", () => {
     const files = readdirSync(blocksDir, { recursive: true }).map(String).sort()
     expect(files).toEqual(["[family]", path.join("[family]", "page.pro.tsx"), "install", path.join("install", "page.pro.tsx")])
     const templatesDir = path.join(docsRoot, "app/[locale]/docs/templates")
-    expect(readdirSync(templatesDir, { recursive: true }).map(String).sort()).toEqual(["[template]", path.join("[template]", "page.pro.tsx")])
+    // Mahaam is free: its own page, built with the Free blocks switch (page.free.tsx).
+    expect(readdirSync(templatesDir, { recursive: true }).map(String).sort()).toEqual([
+      "[template]",
+      path.join("[template]", "page.pro.tsx"),
+      "mahaam",
+      path.join("mahaam", "page.free.tsx"),
+    ])
   })
 
   test("the Storybook link is relative and opens the Button docs in this site's Storybook", async () => {

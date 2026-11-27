@@ -16,6 +16,7 @@ describe("free-only check: the Blocks and Templates sections' own pages", () => 
       "apps/docs/app/[locale]/docs/blocks/install/page.pro.tsx",
       "apps/docs/app/[locale]/docs/blocks/[family]/page.pro.tsx",
       "apps/docs/app/[locale]/docs/templates/[template]/page.pro.tsx",
+      "apps/docs/app/[locale]/docs/templates/mahaam/page.free.tsx",
     ])
   })
 

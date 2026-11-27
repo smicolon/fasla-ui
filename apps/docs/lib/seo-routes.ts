@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { locales, defaultLocale, type Locale } from "@/i18n/routing"
 import { registryCounts } from "@/lib/registry"
 import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
+import { FREE_BLOCKS_PATH } from "@/lib/free-blocks"
 import { FIGMA_FAMILIES, GALLERY_FAMILIES, GALLERY_TEMPLATES } from "@/lib/pro-gallery"
 
 export const SITE_URL = "https://fasla.smicolon.com"
@@ -65,7 +66,17 @@ type TemplatesRoute = {
   ar: { title: string; description: string; h1: string }
 }
 
-export type SeoRoute = CoreRoute | ComponentRoute | BlocksRoute | TemplatesRoute
+/** The Free blocks page. Its body is Arabic on /ar. */
+type FreeRoute = {
+  kind: "free"
+  path: typeof FREE_BLOCKS_PATH
+  title: string
+  description: string
+  h1: string
+  ar: { title: string; description: string; h1: string }
+}
+
+export type SeoRoute = CoreRoute | ComponentRoute | BlocksRoute | TemplatesRoute | FreeRoute
 
 /** Every route the site can have; `routes` below is the ones this build publishes. */
 const catalogue = [
@@ -778,8 +789,8 @@ const figmaRoutes = FIGMA_FAMILIES.map(
     }) satisfies BlocksRoute
 )
 
-/** The templates' pages, after the Blocks section and behind the same switch. */
-const templateRoutes = GALLERY_TEMPLATES.map(
+/** The Pro templates' pages, after the Blocks section and behind the same switch. */
+const templateRoutes = GALLERY_TEMPLATES.filter((template) => !template.free).map(
   (template) =>
     ({
       kind: "templates",
@@ -795,8 +806,43 @@ const templateRoutes = GALLERY_TEMPLATES.map(
     }) satisfies TemplatesRoute
 )
 
+/** The Free blocks page, first in the sidebar, behind the Free blocks switch (lib/free-blocks.ts). */
+const freeRoute = {
+  kind: "free",
+  path: FREE_BLOCKS_PATH,
+  title: "Free blocks for React and Tailwind CSS, in English and Arabic | Fasla",
+  description:
+    "Free, open-source blocks for React and Tailwind CSS: live in English and Arabic, light and dark, with their code and a one-line install.",
+  h1: "Free blocks",
+  ar: {
+    title: "كتل مجانية لمشاريع React وTailwind CSS بالعربية والإنجليزية | فاصلة",
+    description:
+      "كتل مجانية مفتوحة المصدر لمشاريع React وTailwind CSS: تعمل مباشرةً بالعربية والإنجليزية، في الوضع الفاتح والداكن، مع شيفرتها وأمر تثبيت من سطر واحد.",
+    h1: "الكتل المجانية",
+  },
+} as const satisfies FreeRoute
+
+/** The free template's page (Mahaam), behind the Free blocks switch. */
+const freeTemplateRoutes = GALLERY_TEMPLATES.filter((template) => template.free).map(
+  (template) =>
+    ({
+      kind: "templates",
+      path: template.path,
+      title: `${template.name}, a free bilingual template for React and Tailwind CSS | Fasla`,
+      description: `${template.name}: a complete English and Arabic site template for React and Tailwind CSS, free and open source.`,
+      h1: template.name,
+      ar: {
+        title: `${template.ar}، قالب مجاني ثنائي اللغة لمشاريع React وTailwind CSS | فاصلة`,
+        description: `${template.ar}: قالب موقع كامل بالعربية والإنجليزية لمشاريع React وTailwind CSS، مجاني ومفتوح المصدر.`,
+        h1: template.ar,
+      },
+    }) satisfies TemplatesRoute
+)
+
 type CatalogueRoute =
   | (typeof catalogue)[number]
+  | typeof freeRoute
+  | (typeof freeTemplateRoutes)[number]
   | typeof proInstallRoute
   | (typeof galleryRoutes)[number]
   | (typeof figmaRoutes)[number]
@@ -809,10 +855,13 @@ type CatalogueRoute =
  */
 // The variable is written out here, not read through lib/pro-install-page.ts:
 // the bundler only drops the dead branch when it can see the constant.
-export const routes: readonly CatalogueRoute[] =
-  process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
-    ? [...catalogue, proInstallRoute, ...galleryRoutes, ...figmaRoutes, ...templateRoutes]
-    : catalogue
+// The Free blocks switch, likewise: the Free blocks page and Mahaam's.
+export const routes: readonly CatalogueRoute[] = [
+  ...catalogue,
+  ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? [freeRoute] : []),
+  ...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [proInstallRoute, ...galleryRoutes, ...figmaRoutes, ...templateRoutes] : []),
+  ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? freeTemplateRoutes : []),
+]
 
 export type RoutePath = CatalogueRoute["path"]
 
@@ -826,7 +875,12 @@ export const blocksRoutes = routes.filter(
   (route): route is Extract<CatalogueRoute, { kind: "blocks" }> => route.kind === "blocks"
 )
 
-/** The Templates section's pages, empty while the switch is off. */
+/** The Free blocks page, absent while its switch is off. */
+export const freeRoutes = routes.filter(
+  (route): route is Extract<CatalogueRoute, { kind: "free" }> => route.kind === "free"
+)
+
+/** The Templates section's pages: Mahaam with the Free blocks switch, the others with the Pro switch. */
 export const templatesRoutes = routes.filter(
   (route): route is Extract<CatalogueRoute, { kind: "templates" }> => route.kind === "templates"
 )
