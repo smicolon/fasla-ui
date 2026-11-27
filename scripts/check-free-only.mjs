@@ -146,7 +146,11 @@ const declared = new Set(
 const nameHits = []
 for (const [file, text] of blockTexts) {
   const plain = text.replace(/data-slot=["'][^"']*["']|\[data-slot=["'][^"']*["']\]/g, "")
-  for (const match of plain.matchAll(KEBAB)) if (!freeBlockNames.has(match[0]) && !fileStems.has(match[0])) nameHits.push(`${file}: ${match[0]}`)
+  for (const match of plain.matchAll(KEBAB)) {
+    // A file name in a path (`/images/hero/team-laptops-table.webp`) is not a block name.
+    const inPath = plain[match.index - 1] === "/" || /^\.(webp|jpe?g|png|svg|mp4|webm)\b/.test(plain.slice(match.index + match[0].length))
+    if (!inPath && !freeBlockNames.has(match[0]) && !fileStems.has(match[0])) nameHits.push(`${file}: ${match[0]}`)
+  }
   for (const match of plain.matchAll(PASCAL)) if (!declared.has(match[0])) nameHits.push(`${file}: ${match[0]}`)
 }
 if (nameHits.length) fail(`${nameHits.length} names in free block files are not free blocks: ${nameHits.slice(0, 8).join("; ")}`)
