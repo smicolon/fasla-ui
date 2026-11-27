@@ -48,12 +48,17 @@ export const GroupedSections: StoryObj<typeof FaqGroupedSections> = {
   render: (args, context) => <FaqGroupedSections locale={localeOf(context)} {...args} />,
 }
 
+/** The photo is Figma's, from apps/docs/public/free/; the block ships without one. */
 export const MediaSplit: StoryObj<typeof FaqMediaSplit> = {
   name: "Media Split",
   argTypes: faqArgTypes(FaqMediaSplit, faqMediaSplitCopy),
   render: (args, context) => (
     <FaqMediaSplit
       locale={localeOf(context)}
+      image={{
+        src: "/free/blocks/faq/media-split.jpg",
+        alt: localeOf(context) === "ar" ? "شخصان من فريق الدعم يعملان على حاسوبيهما" : "Two support specialists working at their laptops",
+      }}
       {...args}
     />
   ),

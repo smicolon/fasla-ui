@@ -1,12 +1,12 @@
 import type { ArgTypes } from "@storybook/react"
 import { blockArgTypes, type BlockCopy } from "../block-arg-types"
+import { heroPhotos } from "./hero-photos"
 
 /**
  * For Hero.stories.tsx, beside it. The blocks bring their own English and
  * Arabic copy; the stories only pick the language from the Direction toolbar,
- * so a story shows the copy Figma has for that direction. The demo photos stay
- * with the docs previews, so these stories show each Type's muted
- * placeholders.
+ * so a story shows the copy Figma has for that direction. The demo photos are
+ * Figma's, from apps/docs/public/free/.
  */
 
 /** Figma's three breakpoints, as the viewport toolbar's choices. */
@@ -22,7 +22,7 @@ type StoryContext = { globals: { direction?: string } }
 export const localeOf = (context: StoryContext): "en" | "ar" => (context.globals.direction === "rtl" ? "ar" : "en")
 
 /** The props that give a Type its demo photos and faces, described in the toolbar's language. */
-export const photoPropsOf = (_type: string, _context: StoryContext) => ({})
+export const photoPropsOf = (type: string, context: StoryContext): Record<string, unknown> => heroPhotos[type]?.[localeOf(context)] ?? {}
 
 /**
  * Controls for one block's story: the shared rules in `../block-arg-types`,

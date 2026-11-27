@@ -11,7 +11,9 @@ import { MahaamNavbar, mahaamNavbarCopy } from "../../../../../packages/fasla-ui
 import { MahaamTemplate } from "../../../../../packages/fasla-ui/registry/blocks/mahaam/mahaam-template"
 import { MahaamPlans, mahaamPlansCopy } from "../../../../../packages/fasla-ui/registry/blocks/mahaam/mahaam-plans"
 import { MahaamTestimonials, mahaamTestimonialsCopy } from "../../../../../packages/fasla-ui/registry/blocks/mahaam/mahaam-testimonials"
+import { mahaamHeroPhotoProps, mahaamPhotoProps } from "./mahaam-photos"
 import { localeOf, localeProps, mahaamArgTypes, mahaamViewports, motionOf } from "./mahaam-story-kit"
+import { mahaamDemoCredits } from "./mahaam-demo-credits"
 
 /**
  * Mahaam: the landing template in one canvas, then one story per section.
@@ -53,7 +55,7 @@ const MOTION = ["paused", "still", "reducedMotion"]
 export const WholePage: StoryObj<typeof MahaamTemplate> = {
   name: "Whole page",
   tags: ["!dev", "!autodocs"],
-  render: (args, context) => <MahaamTemplate {...localeProps(context)} {...motionOf(context)} {...args} />,
+  render: (args, context) => <MahaamTemplate {...localeProps(context)} {...motionOf(context)} photos={mahaamPhotoProps} credits={mahaamDemoCredits[localeOf(context)]} {...args} />,
 }
 
 export const Navbar: StoryObj<typeof MahaamNavbar> = {
@@ -65,7 +67,7 @@ export const Navbar: StoryObj<typeof MahaamNavbar> = {
 export const Hero: StoryObj<typeof MahaamHero> = {
   name: "Hero",
   argTypes: mahaamArgTypes(MahaamHero, mahaamHeroCopy, [...MOTION, "frame"]),
-  render: (args, context) => <MahaamHero locale={localeOf(context)} {...motionOf(context)} {...args} />,
+  render: (args, context) => <MahaamHero locale={localeOf(context)} {...motionOf(context)} {...mahaamHeroPhotoProps} {...args} />,
 }
 
 export const LogoMarquee: StoryObj<typeof MahaamLogoMarquee> = {
@@ -77,7 +79,7 @@ export const LogoMarquee: StoryObj<typeof MahaamLogoMarquee> = {
 export const Features: StoryObj<typeof MahaamFeatures> = {
   name: "Features",
   argTypes: mahaamArgTypes(MahaamFeatures, mahaamFeaturesCopy, [...MOTION, "progress"]),
-  render: (args, context) => <MahaamFeatures locale={localeOf(context)} {...motionOf(context)} {...args} />,
+  render: (args, context) => <MahaamFeatures locale={localeOf(context)} {...motionOf(context)} avatars={mahaamPhotoProps.avatars} {...args} />,
 }
 
 export const Ask: StoryObj<typeof MahaamAsk> = {
@@ -95,7 +97,7 @@ export const Banner: StoryObj<typeof MahaamBanner> = {
 export const Testimonials: StoryObj<typeof MahaamTestimonials> = {
   name: "Testimonials",
   argTypes: mahaamArgTypes(MahaamTestimonials, mahaamTestimonialsCopy, ["reducedMotion", "items"]),
-  render: (args, context) => <MahaamTestimonials locale={localeOf(context)} reducedMotion={motionOf(context).reducedMotion} {...args} />,
+  render: (args, context) => <MahaamTestimonials locale={localeOf(context)} reducedMotion={motionOf(context).reducedMotion} portraits={mahaamPhotoProps.portraits} {...args} />,
 }
 
 export const Plans: StoryObj<typeof MahaamPlans> = {
@@ -113,5 +115,5 @@ export const Faq: StoryObj<typeof MahaamFaq> = {
 export const Footer: StoryObj<typeof MahaamFooter> = {
   name: "Footer",
   argTypes: mahaamArgTypes(MahaamFooter, mahaamFooterCopy),
-  render: (args, context) => <MahaamFooter locale={localeOf(context)} {...args} />,
+  render: (args, context) => <MahaamFooter locale={localeOf(context)} credits={mahaamDemoCredits[localeOf(context)]} {...args} />,
 }

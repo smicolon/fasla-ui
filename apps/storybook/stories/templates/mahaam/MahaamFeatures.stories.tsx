@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { MahaamFeatures } from "../../../../../packages/fasla-ui/registry/blocks/mahaam/mahaam-features"
+import { mahaamPhotoProps } from "./mahaam-photos"
 import { label, localeOf, mahaamViewports, motionOf, variant } from "./mahaam-story-kit"
 
 /**
@@ -14,7 +15,7 @@ const meta: Meta<typeof MahaamFeatures> = {
   title: "Templates/Mahaam States/Features",
   component: MahaamFeatures,
   parameters: { layout: "fullscreen", viewport: { viewports: mahaamViewports } },
-  render: (args, context) => <MahaamFeatures locale={localeOf(context)} {...motionOf(context)} {...args} />,
+  render: (args, context) => <MahaamFeatures locale={localeOf(context)} {...motionOf(context)} avatars={mahaamPhotoProps.avatars} {...args} />,
 }
 export default meta
 

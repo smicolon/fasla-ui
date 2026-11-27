@@ -1,5 +1,6 @@
 import type { ArgTypes } from "@storybook/react"
 import { blockArgTypes, type BlockCopy } from "../block-arg-types"
+import { teamPhotos } from "./team-photos"
 
 /**
  * For Team.stories.tsx, beside it. The blocks
@@ -27,7 +28,7 @@ type Copy = { en: object; ar: object }
  * The props that give a Type its demo photos, described in the toolbar's
  * language: the block's own copy lists with a photo on each person.
  */
-export const photoPropsOf = (_type: string, _context: StoryContext, _copy: Copy) => ({})
+export const photoPropsOf = (type: string, context: StoryContext, _copy?: unknown): Record<string, unknown> => teamPhotos[type]?.[localeOf(context)] ?? {}
 
 /**
  * The empty state: every list of people the block's copy holds, set to none,

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { LogoCloudCenteredCaptionRow, logoCloudCenteredCaptionRowCopy } from "../../../../../packages/fasla-ui/registry/blocks/logo-cloud-centered-caption-row/LogoCloudCenteredCaptionRow"
 import { LogoCloudHeadingGrid, logoCloudHeadingGridCopy } from "../../../../../packages/fasla-ui/registry/blocks/logo-cloud-heading-grid/LogoCloudHeadingGrid"
 import { localeOf, logoCloudArgTypes, logoCloudViewports } from "./logo-cloud-story-kit"
+import { LOGO_CLOUD_EXAMPLES } from "./logo-cloud-examples"
 
 /**
  * Logo Cloud: the 22 Types of the Figma set, one block each. Sixteen pair the
@@ -34,7 +35,7 @@ export const CenteredCaptionRow: StoryObj<typeof LogoCloudCenteredCaptionRow> = 
   name: "Centered Caption Row",
   argTypes: logoCloudArgTypes(LogoCloudCenteredCaptionRow, logoCloudCenteredCaptionRowCopy),
   render: (args, context) => (
-    <LogoCloudCenteredCaptionRow locale={localeOf(context)} {...args} />
+    <LogoCloudCenteredCaptionRow locale={localeOf(context)} {...LOGO_CLOUD_EXAMPLES[localeOf(context)]["logo-cloud-centered-caption-row"]} {...args} />
   ),
 }
 
@@ -42,19 +43,19 @@ export const CenteredCaptionRowNoLogos: StoryObj<typeof LogoCloudCenteredCaption
   tags: ["!dev", "!autodocs"],
   name: "Centered Caption Row: No logos",
   argTypes: logoCloudArgTypes(LogoCloudCenteredCaptionRow, logoCloudCenteredCaptionRowCopy),
-  render: (args, context) => <LogoCloudCenteredCaptionRow locale={localeOf(context)} {...args} />,
+  render: (args, context) => <LogoCloudCenteredCaptionRow locale={localeOf(context)} {...LOGO_CLOUD_EXAMPLES[localeOf(context)]["logo-cloud-centered-caption-row"]} {...args} />,
 }
 
 export const HeadingGrid: StoryObj<typeof LogoCloudHeadingGrid> = {
   name: "Heading Grid",
   argTypes: logoCloudArgTypes(LogoCloudHeadingGrid, logoCloudHeadingGridCopy),
-  render: (args, context) => <LogoCloudHeadingGrid locale={localeOf(context)} {...args} />,
+  render: (args, context) => <LogoCloudHeadingGrid locale={localeOf(context)} {...LOGO_CLOUD_EXAMPLES[localeOf(context)]["logo-cloud-heading-grid"]} {...args} />,
 }
 
 export const HeadingGridNoLogos: StoryObj<typeof LogoCloudHeadingGrid> = {
   tags: ["!dev", "!autodocs"],
   name: "Heading Grid: No logos",
   argTypes: logoCloudArgTypes(LogoCloudHeadingGrid, logoCloudHeadingGridCopy),
-  render: (args, context) => <LogoCloudHeadingGrid locale={localeOf(context)} {...args} />,
+  render: (args, context) => <LogoCloudHeadingGrid locale={localeOf(context)} {...LOGO_CLOUD_EXAMPLES[localeOf(context)]["logo-cloud-heading-grid"]} {...args} />,
 }
 

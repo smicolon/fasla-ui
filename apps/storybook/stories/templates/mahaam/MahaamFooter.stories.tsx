@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { MahaamFooter } from "../../../../../packages/fasla-ui/registry/blocks/mahaam/mahaam-footer"
 import { label, localeOf, mahaamViewports, variant } from "./mahaam-story-kit"
+import { mahaamDemoCredits } from "./mahaam-demo-credits"
 
 /**
  * The per-state stories of the Mahaam footer: Final, Playing, Paused and Reduced motion, per breakpoint
@@ -14,7 +15,7 @@ const meta: Meta<typeof MahaamFooter> = {
   title: "Templates/Mahaam States/Footer",
   component: MahaamFooter,
   parameters: { layout: "fullscreen", viewport: { viewports: mahaamViewports } },
-  render: (args, context) => <MahaamFooter locale={localeOf(context)} {...args} />,
+  render: (args, context) => <MahaamFooter locale={localeOf(context)} credits={mahaamDemoCredits[localeOf(context)]} {...args} />,
 }
 export default meta
 

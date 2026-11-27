@@ -1,5 +1,6 @@
 import type { ArgTypes } from "@storybook/react"
 import { blockArgTypes, type BlockCopy } from "../block-arg-types"
+import { howItWorksPhotos } from "./how-it-works-photos"
 
 /**
  * For HowItWorks.stories.tsx, beside it. The blocks bring their own English
@@ -22,7 +23,7 @@ type StoryContext = { globals: { direction?: string } }
 export const localeOf = (context: StoryContext): "en" | "ar" => (context.globals.direction === "rtl" ? "ar" : "en")
 
 /** The props that give a Type its demo photos, described in the toolbar's language. */
-export const photoPropsOf = (_type: string, _context: StoryContext) => ({})
+export const photoPropsOf = (type: string, context: StoryContext): Record<string, unknown> => howItWorksPhotos[type]?.[localeOf(context)] ?? {}
 
 /**
  * Controls for one block's story: the shared rules in `../block-arg-types`,

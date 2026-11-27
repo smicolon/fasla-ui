@@ -1,12 +1,12 @@
 import type { ArgTypes } from "@storybook/react"
 import { blockArgTypes, type BlockCopy } from "../block-arg-types"
+import { blogCardsPhotos } from "./blog-cards-photos"
 
 /**
  * For BlogCards.stories.tsx, beside it. The blocks bring their own English and
  * Arabic copy; the stories only pick the language from the Direction toolbar,
- * so a story shows the copy Figma has for that direction. The demo photos stay
- * with the docs previews, so these stories show each Type's muted
- * placeholders.
+ * so a story shows the copy Figma has for that direction. The demo photos are
+ * Figma's, from apps/docs/public/free/.
  */
 
 /** Figma's three breakpoints, as the viewport toolbar's choices. */
@@ -27,7 +27,7 @@ type Copy = { en: object; ar: object }
  * The props that give a Type its demo photos, described in the toolbar's
  * language: the block's own copy list with a photo on each item.
  */
-export const photoPropsOf = (_type: string, _context: StoryContext, _copy: Copy) => ({})
+export const photoPropsOf = (type: string, context: StoryContext, _copy?: unknown): Record<string, unknown> => blogCardsPhotos[type]?.[localeOf(context)] ?? {}
 
 /**
  * The empty state: every list the block's copy holds, and its photos, set

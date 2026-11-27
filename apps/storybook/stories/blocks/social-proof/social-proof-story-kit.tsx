@@ -22,7 +22,24 @@ type StoryContext = { globals: { direction?: string } }
 export const localeOf = (context: StoryContext): "en" | "ar" => (context.globals.direction === "rtl" ? "ar" : "en")
 
 /** The demo photos every story passes. */
-export const photos: Record<string, string> = {}
+export const photos: Record<string, string> = {
+  "adel-qasim": "/free/images/social-proof/adel-qasim.webp",
+  "bader-al-ghamdi": "/free/images/social-proof/bader-al-ghamdi.webp",
+  "fahad-salem": "/free/images/social-proof/fahad-salem.webp",
+  "hani-jaber": "/free/images/social-proof/hani-jaber.webp",
+  "khalid-saad": "/free/images/social-proof/khalid-saad.webp",
+  "majed-nouri": "/free/images/social-proof/majed-nouri.webp",
+  "omar-haddad": "/free/images/social-proof/omar-haddad.webp",
+  "rashed-al-amri": "/free/images/social-proof/rashed-al-amri.webp",
+  "sami-naji": "/free/images/social-proof/sami-naji.webp",
+  "tariq-zaki": "/free/images/social-proof/tariq-zaki.webp",
+  "yousef-amin": "/free/images/social-proof/yousef-amin.webp",
+  "ziad-karam": "/free/images/social-proof/ziad-karam.webp",
+  "progress-carousel-1": "/free/images/social-proof/desk-monitor-tablet-phone.webp",
+  "progress-carousel-2": "/free/images/social-proof/two-men-meeting-table.webp",
+  "progress-carousel-3": "/free/images/social-proof/colour-swatches-desk.webp",
+  "progress-carousel-4": "/free/images/social-proof/laptop-code-cafe.webp"
+}
 
 /**
  * Props every Social Proof block may take that a Controls row can't show:
