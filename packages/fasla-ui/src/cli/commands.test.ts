@@ -47,6 +47,8 @@ vi.mock("./registry", async (importOriginal) => {
     // Depends on a URL under our registry that names no component and no
     // theme item: a dependency removed or misspelt, not a theme item.
     { name: "ghost-block", type: "registry:block", registryDependencies: ["https://fasla.smicolon.com/r/badge.json", "https://fasla.smicolon.com/r/ghost.json"], files: [{ path: "registry/blocks/ghost-block/GhostBlock.tsx", type: "registry:block", target: "components/blocks/ghost-block.tsx", content: `// From Fasla UI (@fasla/ghost-block): https://fasla.smicolon.com\nexport const GhostBlock = () => null\n` }] },
+    // A template: its file targets components/templates/, and imports a block from there.
+    { name: "tiny-template", type: "registry:block", categories: ["template"], files: [{ path: "registry/blocks/tiny/tiny-template.tsx", type: "registry:block", target: "components/templates/tiny-template.tsx", content: `// From Fasla UI (@fasla/tiny-template): https://fasla.smicolon.com\nimport { DarkBlock } from "../blocks/dark-block"\nexport const TinyTemplate = () => DarkBlock()\n` }] },
     // An effect: a registry:ui item whose category says what it is.
     { name: "shine", type: "registry:ui", categories: ["effects", "text"], files: [{ path: "registry/effects/shine/shine.tsx", type: "registry:ui", target: "", content: `// From Fasla UI (@fasla/shine): https://fasla.smicolon.com\nexport const Shine = () => null\n` }] },
     // Broken registry entries, for what add says when a component writes nothing.
@@ -990,6 +992,23 @@ describe("add: dependencies", () => {
     // Only chip was asked for, so badge is there because its dependency was followed.
     expect(await fs.pathExists(path.join(dir, "components/ui/badge.tsx"))).toBe(true)
     expect(await fs.pathExists(path.join(dir, "components/ui/chip.tsx"))).toBe(true)
+  })
+})
+
+describe("add: templates", () => {
+  it("writes a template's file to components/templates/, as its target says, and its imports stay as written", async () => {
+    const dir = await nextApp({
+      "components.json": JSON.stringify({ aliases: { components: "@/components", utils: "@/lib/utils" } }),
+    })
+    const log = vi.spyOn(console, "log").mockImplementation(() => {})
+    await run("add", "tiny-template", "--yes", "--no-install", "--cwd", dir)
+    const printed = log.mock.calls.map((c) => c.join(" ")).join("\n")
+    log.mockRestore()
+    const file = path.join(dir, "components/templates/tiny-template.tsx")
+    expect(await fs.pathExists(file)).toBe(true)
+    expect(await fs.pathExists(path.join(dir, "components/blocks/tiny-template.tsx"))).toBe(false)
+    expect(await fs.readFile(file, "utf8")).toContain(`from "../blocks/dark-block"`)
+    expect(printed).toContain(`from "@/components/templates/tiny-template"`)
   })
 })
 
