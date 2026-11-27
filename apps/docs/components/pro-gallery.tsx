@@ -411,12 +411,46 @@ export function FreeGallery({
 }) {
   const [shown, setShown] = React.useState<string>("all")
   const visible = shown === "all" ? families : families.filter((family) => family.key === shown)
+  const rowRef = React.useRef<HTMLDivElement>(null)
+
+  // The chosen tab scrolls into view inside the row (not the page).
+  React.useEffect(() => {
+    const row = rowRef.current
+    const tab = row?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
+    if (!row || !tab) return
+    const rowBox = row.getBoundingClientRect()
+    const tabBox = tab.getBoundingClientRect()
+    if (tabBox.left < rowBox.left) row.scrollBy({ left: tabBox.left - rowBox.left - 16, behavior: "smooth" })
+    else if (tabBox.right > rowBox.right) row.scrollBy({ left: tabBox.right - rowBox.right + 16, behavior: "smooth" })
+  }, [shown])
+
+  // The row has no scrollbar, so a mouse wheel moves it sideways while it
+  // can still move that way; at either end the wheel scrolls the page.
+  React.useEffect(() => {
+    const row = rowRef.current
+    if (!row) return
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
+      const max = row.scrollWidth - row.clientWidth
+      if (max <= 0) return
+      // In RTL scrollLeft runs from 0 down to -max: the end of the row is to the left.
+      const toEnd = getComputedStyle(row).direction === "rtl" ? -1 : 1
+      const position = Math.abs(row.scrollLeft)
+      const forward = event.deltaY > 0
+      if ((forward && position >= max - 1) || (!forward && position <= 0)) return
+      event.preventDefault()
+      row.scrollBy({ left: event.deltaY * toEnd })
+    }
+    row.addEventListener("wheel", onWheel, { passive: false })
+    return () => row.removeEventListener("wheel", onWheel)
+  }, [])
   const familyName = (family: FreeFamily) => (locale === "ar" ? family.ar : family.name)
 
   return (
     <div className="space-y-8">
       <Tabs value={shown} onValueChange={(value) => setShown(String(value))}>
-        <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+        {/* No scrollbar over the labels: it scrolls by trackpad, finger, wheel and keyboard. */}
+        <div ref={rowRef} className="scrollbar-hide -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <TabsList variant="bordered" aria-label={filter.label}>
             {[{ key: "all", label: filter.all }, ...families.map((family) => ({ key: family.key, label: familyName(family) }))].map((option) => (
               <TabsTrigger key={option.key} value={option.key}>
