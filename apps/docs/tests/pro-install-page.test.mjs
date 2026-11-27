@@ -150,16 +150,14 @@ describe("Install blocks page: content", () => {
     expect(ar.docs.sidebar.blocks).toBe("الكتل")
   })
 
-  test("uses the tested commands and the real example block and template", () => {
+  test("uses the tested commands and a real Pro example block", () => {
     for (const line of [
-      'const EXAMPLE_BLOCK = "navbar-default"',
-      'const EXAMPLE_TEMPLATE = "mahaam"',
+      'const EXAMPLE_BLOCK = "hero-editorial-arch"',
       '"npx @smicolon/fasla-ui@latest init"',
       "https://fasla-pro.smicolon.com/r/{name}.json",
       '"Authorization": "Bearer \\${FASLA_PRO_TOKEN}"',
       '"FASLA_PRO_TOKEN=fpro_…"',
       "npx shadcn@latest add @fasla-pro/${EXAMPLE_BLOCK}",
-      "npx shadcn@latest add @fasla-pro/${EXAMPLE_TEMPLATE}",
       "${ADD_BLOCK} --yes --overwrite",
       '"npx shadcn@latest add https://fasla.smicolon.com/r/theme-base.json"',
       `'git add -A && git commit -m "Before Fasla Pro"'`,
@@ -171,7 +169,7 @@ describe("Install blocks page: content", () => {
   test("shows every command in the shared code block with its copy button", () => {
     expect(page).toContain('import { CodeBlock } from "@/components/component-preview"')
     expect(page).not.toContain("<pre")
-    expect(page.match(/<CodeBlock language=/g)).toHaveLength(9)
+    expect(page.match(/<CodeBlock language=/g)).toHaveLength(8)
   })
 
   test("the Next.js 16 font note sits after the theme step, with the tested line", () => {
@@ -188,15 +186,13 @@ describe("Install blocks page: content", () => {
     expect(page.indexOf('"existing.font"')).toBeLessThan(page.indexOf('"existing.registry"'))
   })
 
-  test("templates are installable: the template section is there, the old limit is gone", () => {
-    expect(en.docs.blocksInstall.template.title).toBe("Install a template")
-    expect(ar.docs.blocksInstall.template.title).toBe("تثبيت قالب")
-    expect(en.docs.blocksInstall.template.photos).toBe(
-      "The template’s sample photos are loaded from Fasla’s server (assets.smicolon.com). Before you go live, replace them with your own photos or host them yourself.",
-    )
-    expect(ar.docs.blocksInstall.template.photos).toBe(
-      "تُحمَّل الصور التجريبية للقالب من خادم فاصلة (assets.smicolon.com). قبل النشر، استبدلها بصورك أو استضفها بنفسك.",
-    )
+  test("has no template step until a Pro template has code (Mahaam is free), and the example is no free block", async () => {
+    const { FREE_TYPES } = await import("../lib/free-blocks.ts")
+    expect(en.docs.blocksInstall).not.toHaveProperty("template")
+    expect(ar.docs.blocksInstall).not.toHaveProperty("template")
+    expect(page).not.toMatch(/EXAMPLE_TEMPLATE|ADD_TEMPLATE|"template\./)
+    expect(page).not.toContain("@fasla-pro/mahaam")
+    expect(FREE_TYPES.map((type) => type.slug)).not.toContain("hero-editorial-arch")
     expect(Object.keys(en.docs.blocksInstall.limits)).toEqual(["title", "monorepo"])
     const all = JSON.stringify([en.docs.blocksInstall, ar.docs.blocksInstall])
     expect(all).not.toMatch(/not available through the registry|غير متاحة عبر السجل|ship no images|من دون صور/)
@@ -322,15 +318,6 @@ describe("Install blocks page: the landing header and footer Blocks link", () =>
   })
 })
 
-describe("Install blocks page: the pause button sentence", () => {
-  test("says the button is in the navbar and, on a phone, in the menu", () => {
-    const en = JSON.parse(read("messages/en.json")).docs.blocksInstall.template.pause
-    const ar = JSON.parse(read("messages/ar.json")).docs.blocksInstall.template.pause
-    expect(en).toBe("The template has its own pause button for its motion: in the navbar, and in the menu on a phone.")
-    expect(ar).toBe("في القالب زر خاص لإيقاف حركته: في شريط التنقل، وفي القائمة على الهاتف.")
-  })
-})
-
 describe("Install blocks page: Arabic wording", () => {
   const ar = JSON.parse(read("messages/ar.json")).docs.blocksInstall
   const text = JSON.stringify(ar)
@@ -345,14 +332,11 @@ describe("Install blocks page: Arabic wording", () => {
     expect(ar.requirements.plan.startsWith("الخطة الاحترافية أو خطة الفريق،")).toBe(true)
   })
 
-  test("the template section: no «المميزة», Mahaam in prose, mahaam only in the command", () => {
-    expect(ar.template.folder).toBe("تُثبَّت القوالب، مثل <bdi>Mahaam</bdi>، في المجلد <code>components/templates/</code>.")
+  test("no «المميزة», and Mahaam is named nowhere on the page now that it is free", () => {
     expect(text).not.toContain("المميزة")
-    expect(text).not.toContain("mahaam")
-    expect(read(PAGE)).toContain('const EXAMPLE_TEMPLATE = "mahaam"')
+    expect(text).not.toMatch(/mahaam|Mahaam/)
     const enText = JSON.stringify(JSON.parse(read("messages/en.json")).docs.blocksInstall)
-    expect(enText).toContain("such as Mahaam,")
-    expect(enText).not.toContain("mahaam")
+    expect(enText).not.toMatch(/mahaam|Mahaam/)
   })
 
   // A list of Latin names in an Arabic sentence reads backwards when the names

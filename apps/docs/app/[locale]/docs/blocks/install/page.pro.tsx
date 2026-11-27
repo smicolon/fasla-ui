@@ -11,10 +11,11 @@ import { CodeBlock } from "@/components/component-preview"
  * run in the compat and Mahaam tests; keep it that way.
  */
 
-/** The example block: a real Pro block, shown on the site. */
-const EXAMPLE_BLOCK = "navbar-default"
-/** The one template in the Pro registry. */
-const EXAMPLE_TEMPLATE = "mahaam"
+/**
+ * The example block: a real Pro block, shown on the site (Hero 1). No template
+ * step: Mahaam is free now, and no Pro template has code yet.
+ */
+const EXAMPLE_BLOCK = "hero-editorial-arch"
 
 const INIT = "npx @smicolon/fasla-ui@latest init"
 const REGISTRY_ENTRY = `"@fasla-pro": {
@@ -27,7 +28,6 @@ const TOKEN_LINE = "FASLA_PRO_TOKEN=fpro_…"
 const ADD_BLOCK = `npx shadcn@latest add @fasla-pro/${EXAMPLE_BLOCK}`
 const COMMIT = 'git add -A && git commit -m "Before Fasla Pro"'
 const THEME = "npx shadcn@latest add https://fasla.smicolon.com/r/theme-base.json"
-const ADD_TEMPLATE = `npx shadcn@latest add @fasla-pro/${EXAMPLE_TEMPLATE}`
 const ADD_CI = `${ADD_BLOCK} --yes --overwrite`
 
 /** The errors a buyer can meet, with the text shadcn or the registry prints. */
@@ -130,17 +130,6 @@ export default async function InstallBlocksPage({
             <CodeBlock language="bash">{ADD_BLOCK}</CodeBlock>
           </div>
         </div>
-      </section>
-
-      <section className="space-y-4">
-        <h2 className="text-2xl font-semibold">{i("template.title")}</h2>
-        <p className="text-muted-foreground">{i.rich("template.body", code)}</p>
-        <CodeBlock language="bash">{ADD_TEMPLATE}</CodeBlock>
-        <ul className="list-disc space-y-2 ps-6 text-muted-foreground">
-          <li>{i.rich("template.folder", code)}</li>
-          <li>{i("template.photos")}</li>
-          <li>{i("template.pause")}</li>
-        </ul>
       </section>
 
       <section className="space-y-4">

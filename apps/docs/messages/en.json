@@ -411,13 +411,6 @@
         "registry": "3. Add the Pro registry entry to <code>components.json</code> and the token to <code>.env.local</code>, exactly as in steps 2 and 3 of the new project.",
         "add": "4. Install a block. If shadcn asks to replace files such as <code>button.tsx</code>, answer yes: these are the Fasla versions the blocks need."
       },
-      "template": {
-        "title": "Install a template",
-        "body": "Use the template’s <code>@fasla-pro/</code> name. The blocks and components it uses are added with it.",
-        "folder": "Templates, such as Mahaam, install into <code>components/templates/</code>.",
-        "photos": "The template’s sample photos are loaded from Fasla’s server (assets.smicolon.com). Before you go live, replace them with your own photos or host them yourself.",
-        "pause": "The template has its own pause button for its motion: in the navbar, and in the menu on a phone."
-      },
       "ci": {
         "title": "Install in CI",
         "body": "In CI always use <code>--yes --overwrite</code>. Without <code>--overwrite</code>, shadcn can stop halfway after writing one file and still exit with success, so a build can be green with a block missing. The flag replaces files that have the same name."
