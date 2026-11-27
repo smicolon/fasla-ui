@@ -10,7 +10,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@fasla-ui/ui/tabs/tabs
 import { CodeBlock } from "@/components/component-preview"
 import { InstallCommand } from "@/components/install-command"
 import { cn } from "@/lib/utils"
-import { freeType, type FreeFamily } from "@/lib/free-blocks"
+import { familyFromHash, familyInView, freeType, hashFor, highlightedFamily, underlinedTab, type FreeFamily } from "@/lib/free-blocks"
+import { setTocActive } from "@/lib/toc-sync"
 import {
   PREVIEW_MESSAGE,
   frameScale,
@@ -409,20 +410,74 @@ export function FreeGallery({
   labels: GalleryLabels
   filter: { label: string; all: string; count: string }
 }) {
+  const keys = React.useMemo(() => families.map((family) => family.key), [families])
+  // The tab the reader chose: "all" or a family. It follows the address hash
+  // (#footer), so a link opens its tab; no hash is "all".
   const [shown, setShown] = React.useState<string>("all")
-  const visible = shown === "all" ? families : families.filter((family) => family.key === shown)
+  // With "all": the family whose heading has scrolled up past the header.
+  const [inView, setInView] = React.useState<string | null>(null)
   const rowRef = React.useRef<HTMLDivElement>(null)
+  const tab = underlinedTab(shown, inView)
 
-  // The chosen tab scrolls into view inside the row (not the page).
+  React.useEffect(() => {
+    const fromHash = () => {
+      const family = familyFromHash(window.location.hash, keys)
+      setShown(family)
+      setInView(null)
+      // Once the other families are hidden, bring the chosen one's heading to the top.
+      if (family !== "all") requestAnimationFrame(() => document.getElementById(family)?.scrollIntoView({ block: "start" }))
+    }
+    fromHash()
+    window.addEventListener("hashchange", fromHash)
+    return () => window.removeEventListener("hashchange", fromHash)
+  }, [keys])
+
+  /** A choice from the tabs: show it, write its hash, and bring the row back into view. */
+  const choose = (value: string) => {
+    if (value === shown) return
+    setShown(value)
+    setInView(null)
+    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${hashFor(value)}`)
+    const row = rowRef.current
+    if (row && row.getBoundingClientRect().top < 0) row.scrollIntoView({ block: "start" })
+  }
+
+  // With "all", the family in view follows the scroll.
+  React.useEffect(() => {
+    if (shown !== "all") return
+    const update = () => {
+      const tops = keys.flatMap((key) => {
+        const heading = document.getElementById(key)
+        return heading ? [{ key, top: heading.getBoundingClientRect().top }] : []
+      })
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      setInView(familyInView(tops, 104, atBottom))
+    }
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+    }
+  }, [shown, keys])
+
+  // The "On this page" list highlights the same family; handed back on leaving the page.
+  React.useEffect(() => {
+    setTocActive(highlightedFamily(shown, inView, keys[0] ?? ""))
+  }, [shown, inView, keys])
+  React.useEffect(() => () => setTocActive(undefined), [])
+
+  // The underlined tab scrolls into view inside the row (not the page).
   React.useEffect(() => {
     const row = rowRef.current
-    const tab = row?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
-    if (!row || !tab) return
+    const active = row?.querySelector<HTMLElement>(`[role="tab"][data-key="${tab}"]`)
+    if (!row || !active) return
     const rowBox = row.getBoundingClientRect()
-    const tabBox = tab.getBoundingClientRect()
+    const tabBox = active.getBoundingClientRect()
     if (tabBox.left < rowBox.left) row.scrollBy({ left: tabBox.left - rowBox.left - 16, behavior: "smooth" })
     else if (tabBox.right > rowBox.right) row.scrollBy({ left: tabBox.right - rowBox.right + 16, behavior: "smooth" })
-  }, [shown])
+  }, [tab])
 
   // The row has no scrollbar, so a mouse wheel moves it sideways while it
   // can still move that way; at either end the wheel scrolls the page.
@@ -448,22 +503,25 @@ export function FreeGallery({
 
   return (
     <div className="space-y-8">
-      <Tabs value={shown} onValueChange={(value) => setShown(String(value))}>
+      <Tabs value={tab} onValueChange={(value) => choose(String(value))}>
         {/* No scrollbar over the labels: it scrolls by trackpad, finger, wheel and keyboard. */}
         <div ref={rowRef} className="scrollbar-hide -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <TabsList variant="bordered" aria-label={filter.label}>
             {[{ key: "all", label: filter.all }, ...families.map((family) => ({ key: family.key, label: familyName(family) }))].map((option) => (
-              <TabsTrigger key={option.key} value={option.key}>
+              // A click also chooses the tab already underlined while "all" scrolls by.
+              <TabsTrigger key={option.key} value={option.key} data-key={option.key} onClick={() => choose(option.key)}>
                 {option.label}
               </TabsTrigger>
             ))}
           </TabsList>
         </div>
-        <TabsContent value={shown} className="mt-8 space-y-8">
-      {visible.map((family) => (
-        <section key={family.key} aria-labelledby={`free-${family.key}`} className="space-y-6">
+        <TabsContent value={tab} className="mt-8 space-y-8">
+      {/* Every family stays in the page, the others hidden, so the "On this
+          page" list and a #family link always find its heading. */}
+      {families.map((family) => (
+        <section key={family.key} hidden={shown !== "all" && shown !== family.key} aria-labelledby={family.key} className="space-y-6">
           <div className="flex items-baseline gap-3">
-            <h2 id={`free-${family.key}`} className="text-2xl font-semibold">
+            <h2 id={family.key} className="scroll-mt-24 text-2xl font-semibold">
               {familyName(family)}
             </h2>
             <span className="text-sm text-muted-foreground">{filter.count.replace("{n}", String(family.types.length))}</span>

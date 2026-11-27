@@ -254,3 +254,40 @@ export const FREE_TEMPLATE_PATH = "/docs/templates/mahaam/" as const
 
 /** The command that installs a free block: the Fasla CLI, no token. */
 export const freeInstallCommand = (slug: string) => `npx @smicolon/fasla-ui@latest add ${slug}`
+
+/**
+ * The Free blocks page's tabs, its "On this page" list and the address hash
+ * stay on one family. `shown` is the tab the reader chose ("all" or a family
+ * key); `inView` is, while "all" is shown, the family whose heading has
+ * scrolled up past the header (null above the first one).
+ */
+
+/** The family a hash names (`#footer`), or "all" for none or an unknown one. */
+export function familyFromHash(hash: string, keys: readonly string[]): string {
+  const key = decodeURIComponent(hash.replace(/^#/, ""))
+  return keys.includes(key) ? key : "all"
+}
+
+/** The hash a choice writes: `#footer`, or none for "all". */
+export const hashFor = (shown: string) => (shown === "all" ? "" : `#${shown}`)
+
+/**
+ * The family in view: the last whose heading's top is at or above `offset`;
+ * at the bottom of the page, the last family; null above the first heading.
+ */
+export function familyInView(tops: { key: string; top: number }[], offset: number, atBottom: boolean): string | null {
+  if (tops.length === 0) return null
+  if (atBottom) return tops[tops.length - 1]!.key
+  let current: string | null = null
+  for (const { key, top } of tops) {
+    if (top <= offset) current = key
+    else break
+  }
+  return current
+}
+
+/** The tab underlined: the chosen family, or with "all" the family in view (else "all"). */
+export const underlinedTab = (shown: string, inView: string | null) => (shown === "all" ? (inView ?? "all") : shown)
+
+/** The "On this page" item highlighted: the chosen family, or with "all" the family in view (else the first). */
+export const highlightedFamily = (shown: string, inView: string | null, first: string) => (shown === "all" ? (inView ?? first) : shown)

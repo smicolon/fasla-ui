@@ -128,3 +128,70 @@ describe("Free blocks: the page and the sidebar", () => {
     expect(JSON.parse(read("messages/ar.json")).docs.blocksGallery.free.badge).toBe("مجاني")
   })
 })
+
+describe("Free blocks: the tabs, the On this page list and the hash stay on one family", () => {
+  const keys = ["navbar", "hero", "footer", "about"]
+
+  test("a hash opens its family's tab; no hash, or an unknown one, opens All", async () => {
+    const { familyFromHash, hashFor } = await import("../lib/free-blocks.ts")
+    expect(familyFromHash("#footer", keys)).toBe("footer")
+    expect(familyFromHash("", keys)).toBe("all")
+    expect(familyFromHash("#nothing", keys)).toBe("all")
+    expect(hashFor("footer")).toBe("#footer")
+    expect(hashFor("all")).toBe("")
+  })
+
+  test("with All, the family in view is the last heading past the header; none above the first; the last at the bottom", async () => {
+    const { familyInView } = await import("../lib/free-blocks.ts")
+    const tops = (...values) => keys.map((key, i) => ({ key, top: values[i] }))
+    expect(familyInView(tops(300, 900, 1600, 2400), 104, false)).toBeNull()
+    expect(familyInView(tops(-500, 80, 700, 1400), 104, false)).toBe("hero")
+    expect(familyInView(tops(-2000, -1400, -300, 600), 104, false)).toBe("footer")
+    expect(familyInView(tops(-2000, -1400, -300, 600), 104, true)).toBe("about")
+  })
+
+  test("the underlined tab and the highlighted list item are the same family", async () => {
+    const { underlinedTab, highlightedFamily } = await import("../lib/free-blocks.ts")
+    // A chosen family: both on it.
+    expect(underlinedTab("footer", null)).toBe("footer")
+    expect(highlightedFamily("footer", null, "navbar")).toBe("footer")
+    // All, scrolled to Hero: both on Hero.
+    expect(underlinedTab("all", "hero")).toBe("hero")
+    expect(highlightedFamily("all", "hero", "navbar")).toBe("hero")
+    // All, at the top: the tab on All, the list on the first family.
+    expect(underlinedTab("all", null)).toBe("all")
+    expect(highlightedFamily("all", null, "navbar")).toBe("navbar")
+  })
+
+  test("the page drives the list through one store, and hands it back when it leaves", async () => {
+    const { setTocActive, subscribeTocActive, tocActive } = await import("../lib/toc-sync.ts")
+    const seen = []
+    const stop = subscribeTocActive((id) => seen.push(id))
+    setTocActive("footer")
+    setTocActive("footer")
+    setTocActive("hero")
+    setTocActive(undefined)
+    stop()
+    setTocActive("about")
+    expect(seen).toEqual(["footer", "hero", undefined])
+    expect(tocActive()).toBe("about")
+    setTocActive(undefined)
+  })
+
+  test("the list follows the page when driven, and its links write the hash the tabs read", () => {
+    const toc = read("components/docs-toc.tsx")
+    expect(toc).toContain("const driven = tocActive()")
+    expect(toc).toContain("const unsubscribe = subscribeTocActive(update)")
+    expect(toc).toContain("href={`#${item.id}`}")
+    const gallery = read("components/pro-gallery.tsx")
+    expect(gallery).toContain('window.addEventListener("hashchange", fromHash)')
+    expect(gallery).toContain("setTocActive(highlightedFamily(shown, inView, keys[0] ?? \"\"))")
+    expect(gallery).toContain("React.useEffect(() => () => setTocActive(undefined), [])")
+    expect(gallery).toContain('window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${hashFor(value)}`)')
+    // The family heading's id is the family key, the hash and the list's link.
+    expect(gallery).toContain('<h2 id={family.key} className="scroll-mt-24 text-2xl font-semibold">')
+    // Every family stays in the page, hidden when another is chosen.
+    expect(gallery).toContain('hidden={shown !== "all" && shown !== family.key}')
+    expect(gallery).toContain('<Tabs value={tab} onValueChange={(value) => choose(String(value))}>')
+  })
+})
