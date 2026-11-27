@@ -195,3 +195,17 @@ describe("Free blocks: the tabs, the On this page list and the hash stay on one 
     expect(gallery).toContain('<Tabs value={tab} onValueChange={(value) => choose(String(value))}>')
   })
 })
+
+describe("Free blocks: the Pro family pages' search description", () => {
+  test("a family with free Types says some are free; Video Call, with none, stays all Pro", () => {
+    const out = withSwitches("1", "1", `
+      const { routes } = await import("./lib/seo-routes.ts")
+      const pick = (path) => { const r = routes.find((x) => x.path === path); return [r.description, r.ar.description] }
+      console.log(JSON.stringify({ hero: pick("/docs/blocks/hero/"), videoCall: pick("/docs/blocks/video-call/") }))
+    `)
+    expect(out.hero[0]).toEndWith("at desktop, tablet and phone width. Some are free; the others are part of Fasla Pro.")
+    expect(out.hero[1]).toEndWith("على سطح المكتب والجهاز اللوحي والهاتف. بعضها مجاني، والباقي جزء من فاصلة Pro.")
+    expect(out.videoCall[0]).toEndWith("at desktop, tablet and phone width. Part of Fasla Pro.")
+    expect(out.videoCall[1]).toEndWith("على سطح المكتب والجهاز اللوحي والهاتف. جزء من فاصلة Pro.")
+  })
+})

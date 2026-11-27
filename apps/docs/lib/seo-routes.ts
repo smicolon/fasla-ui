@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import { locales, defaultLocale, type Locale } from "@/i18n/routing"
 import { registryCounts } from "@/lib/registry"
 import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
-import { FREE_BLOCKS_PATH } from "@/lib/free-blocks"
-import { FIGMA_FAMILIES, GALLERY_FAMILIES, GALLERY_TEMPLATES } from "@/lib/pro-gallery"
+import { FREE_BLOCKS_PATH, freeCount } from "@/lib/free-blocks"
+import { FIGMA_FAMILIES, GALLERY_FAMILIES, GALLERY_TEMPLATES, familyKey } from "@/lib/pro-gallery"
 
 export const SITE_URL = "https://fasla.smicolon.com"
 
@@ -762,11 +762,12 @@ const galleryRoutes = GALLERY_FAMILIES.map(
       kind: "blocks",
       path: family.path,
       title: `${family.name} blocks for React and Tailwind CSS | Fasla Pro`,
-      description: `${family.name} sections for React and Tailwind CSS, live in English and Arabic, light and dark, at desktop, tablet and phone width. Part of Fasla Pro.`,
+      // A family with free Types says so; Video Call, with none, is all Pro.
+      description: `${family.name} sections for React and Tailwind CSS, live in English and Arabic, light and dark, at desktop, tablet and phone width. ${freeCount(familyKey(family.path)) > 0 ? "Some are free; the others are part of Fasla Pro." : "Part of Fasla Pro."}`,
       h1: family.name,
       ar: {
         title: `كتل ${family.ar} لمشاريع React وTailwind CSS | فاصلة Pro`,
-        description: `كتل ${family.ar} لمشاريع React وTailwind CSS، تعمل مباشرةً بالعربية والإنجليزية، في الوضع الفاتح والداكن، على سطح المكتب والجهاز اللوحي والهاتف. جزء من فاصلة Pro.`,
+        description: `كتل ${family.ar} لمشاريع React وTailwind CSS، تعمل مباشرةً بالعربية والإنجليزية، في الوضع الفاتح والداكن، على سطح المكتب والجهاز اللوحي والهاتف. ${freeCount(familyKey(family.path)) > 0 ? "بعضها مجاني، والباقي جزء من فاصلة Pro." : "جزء من فاصلة Pro."}`,
         h1: family.ar,
       },
     }) satisfies BlocksRoute
