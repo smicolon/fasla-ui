@@ -19,7 +19,7 @@ export interface Resolved {
 /**
  * The registry item a `registryDependencies` entry points at, or undefined if
  * it isn't one of ours. The registry writes dependencies on its own items as
- * full URLs, `https://ui.smicolon.com/r/status-indicator.json`, so the shadcn
+ * full URLs, `https://fasla.smicolon.com/r/status-indicator.json`, so the shadcn
  * CLI resolves them too; a bare name is still accepted from an older registry.
  * A URL is ours only under one of `bases`, so a third-party URL that happens to
  * end in a known name is still skipped.

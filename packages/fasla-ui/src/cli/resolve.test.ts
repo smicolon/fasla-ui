@@ -3,7 +3,7 @@ import { describeAdded, registryItemName, resolveWithDependencies, rewriteCompon
 import { NAMESPACE, THEME_ITEMS, namespaceUrl, type RegistryItem } from "./registry"
 import { buildThemeItems } from "../../theme/theme-items.mjs"
 
-const BASE = "https://ui.smicolon.com/r"
+const BASE = "https://fasla.smicolon.com/r"
 
 const item = (name: string, registryDependencies: string[] = []): RegistryItem => ({
   name,

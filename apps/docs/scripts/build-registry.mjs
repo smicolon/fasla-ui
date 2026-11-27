@@ -17,13 +17,11 @@ const Fasla_UI_DIR = path.join(ROOT_DIR, "packages/fasla-ui")
 const OUTPUT_DIR = path.join(__dirname, "../public/r")
 
 /**
- * Where every item's dependencies on other Fasla items point, as full URLs.
- * It stays ui.smicolon.com although the site moved to fasla.smicolon.com:
- * published CLIs only follow a dependency under ui.smicolon.com/r, and skip
- * one anywhere else. ui.smicolon.com keeps serving /r/* with no redirect. See
- * docs/DOMAINS.md before changing it.
+ * Where every item's dependencies on other Fasla items point, as full URLs:
+ * the site's own registry. The old host keeps serving /r/* for configs that
+ * still point there; see docs/DOMAINS.md for the CLI versions this affects.
  */
-export const DEPENDENCY_REGISTRY_URL = "https://ui.smicolon.com/r"
+export const DEPENDENCY_REGISTRY_URL = "https://fasla.smicolon.com/r"
 
 /**
  * The base the build writes dependencies under. CI builds against a local

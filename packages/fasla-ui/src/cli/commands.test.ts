@@ -39,14 +39,14 @@ vi.mock("./registry", async (importOriginal) => {
     // Built on Base UI, as the real tabs is.
     { name: "tabs", type: "registry:ui", dependencies: ["@base-ui/react"], files: [{ path: "registry/ui/tabs/tabs.tsx", type: "registry:ui", target: "", content: `// From Fasla UI (@fasla/tabs): https://fasla.smicolon.com\nimport { cn } from "@/lib/utils"\nexport const Tabs = () => cn("t")\n` }] },
     { name: "badge", type: "registry:ui", files: [{ path: "registry/ui/badge/badge.tsx", type: "registry:ui", target: "", content: `// From Fasla UI (@fasla/badge): https://fasla.smicolon.com\nimport { cn } from "@/lib/utils"\nexport const Badge = () => cn("x")\n` }] },
-    // Its dependency on badge points at ui.smicolon.com, as the published registry's do.
-    { name: "chip", type: "registry:ui", registryDependencies: ["https://ui.smicolon.com/r/badge.json"], files: [{ path: "registry/ui/chip/chip.tsx", type: "registry:ui", target: "", content: `// From Fasla UI (@fasla/chip): https://fasla.smicolon.com\nexport const Chip = () => null\n` }] },
+    // Its dependency on badge points at fasla.smicolon.com, as the published registry's do.
+    { name: "chip", type: "registry:ui", registryDependencies: ["https://fasla.smicolon.com/r/badge.json"], files: [{ path: "registry/ui/chip/chip.tsx", type: "registry:ui", target: "", content: `// From Fasla UI (@fasla/chip): https://fasla.smicolon.com\nexport const Chip = () => null\n` }] },
     // An item on an inverted surface: it needs theme-inverse, a theme item
     // published beside the components but not in the index.
-    { name: "dark-block", type: "registry:block", registryDependencies: ["https://ui.smicolon.com/r/theme-inverse.json"], files: [{ path: "registry/blocks/dark-block/DarkBlock.tsx", type: "registry:block", target: "components/blocks/dark-block.tsx", content: `// From Fasla UI (@fasla/dark-block): https://fasla.smicolon.com\nexport const DarkBlock = () => null\n` }] },
+    { name: "dark-block", type: "registry:block", registryDependencies: ["https://fasla.smicolon.com/r/theme-inverse.json"], files: [{ path: "registry/blocks/dark-block/DarkBlock.tsx", type: "registry:block", target: "components/blocks/dark-block.tsx", content: `// From Fasla UI (@fasla/dark-block): https://fasla.smicolon.com\nexport const DarkBlock = () => null\n` }] },
     // Depends on a URL under our registry that names no component and no
     // theme item: a dependency removed or misspelt, not a theme item.
-    { name: "ghost-block", type: "registry:block", registryDependencies: ["https://ui.smicolon.com/r/badge.json", "https://ui.smicolon.com/r/ghost.json"], files: [{ path: "registry/blocks/ghost-block/GhostBlock.tsx", type: "registry:block", target: "components/blocks/ghost-block.tsx", content: `// From Fasla UI (@fasla/ghost-block): https://fasla.smicolon.com\nexport const GhostBlock = () => null\n` }] },
+    { name: "ghost-block", type: "registry:block", registryDependencies: ["https://fasla.smicolon.com/r/badge.json", "https://fasla.smicolon.com/r/ghost.json"], files: [{ path: "registry/blocks/ghost-block/GhostBlock.tsx", type: "registry:block", target: "components/blocks/ghost-block.tsx", content: `// From Fasla UI (@fasla/ghost-block): https://fasla.smicolon.com\nexport const GhostBlock = () => null\n` }] },
     // An effect: a registry:ui item whose category says what it is.
     { name: "shine", type: "registry:ui", categories: ["effects", "text"], files: [{ path: "registry/effects/shine/shine.tsx", type: "registry:ui", target: "", content: `// From Fasla UI (@fasla/shine): https://fasla.smicolon.com\nexport const Shine = () => null\n` }] },
     // Broken registry entries, for what add says when a component writes nothing.
@@ -982,7 +982,7 @@ describe("init: where the stylesheet and Tailwind are", () => {
 })
 
 describe("add: dependencies", () => {
-  it("follows a dependency under ui.smicolon.com, where the registry's dependencies point", async () => {
+  it("follows a dependency under ui.smicolon.com, where older registries' dependencies point", async () => {
     const dir = await nextApp({
       "components.json": JSON.stringify({ aliases: { components: "@/components", utils: "@/lib/utils" }, registries: { "@fasla": "x/{name}" } }),
     })
@@ -1032,7 +1032,7 @@ describe("add: theme items a component depends on", () => {
     expect(themeItemsApplied).toEqual([])
     expect(await fs.pathExists(path.join(dir, "components/ui/badge.tsx"))).toBe(true)
     expect(stderr.join("").replace(/\x1b\[[0-9;]*m/g, "")).toContain(
-      "Not resolvable from this registry, install separately: https://ui.smicolon.com/r/ghost.json"
+      "Not resolvable from this registry, install separately: https://fasla.smicolon.com/r/ghost.json"
     )
   })
 
