@@ -55,10 +55,13 @@ export async function LandingFooter() {
         <p className="mt-6 max-w-[90ch] text-xs text-muted-foreground">{t("credits")}</p>
         <LegalLinks className="mt-6 text-xs" />
         {/* Decorative: the page already names Fasla. The word is set in the
-            page's language and leads its reading direction. */}
+            page's language and leads its reading direction. At up to 300px with
+            a 0.8 line height its glyph boxes reach about 70px above the block,
+            over the legal links: pointer-events-none keeps it out of hit
+            testing, so those links get the hover and the click. */}
         <div
           aria-hidden="true"
-          className="mt-14 flex select-none items-end gap-[.12em] pb-[.04em] text-[clamp(72px,19vw,300px)] font-bold leading-[.8] tracking-[-0.04em] text-foreground rtl:leading-none"
+          className="pointer-events-none mt-14 flex select-none items-end gap-[.12em] pb-[.04em] text-[clamp(72px,19vw,300px)] font-bold leading-[.8] tracking-[-0.04em] text-foreground rtl:leading-none"
         >
           <FaslaMark className="mb-[.06em] size-[.7em] rtl:mb-[.2em]" />
           <span>{t("word")}</span>

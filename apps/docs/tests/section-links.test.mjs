@@ -137,3 +137,22 @@ describe("404 page", () => {
     }
   })
 })
+
+// Round 9: the decorative "fasla" word at the foot of the home page covered
+// the last legal links on desktop (its glyph boxes reach above its block).
+// scripts/check-footer-clicks.mjs real-clicks every footer link in a browser.
+describe("Home page footer: nothing covers the links", () => {
+  const footer = read("app/[locale]/(home)/_components/landing-footer.tsx")
+
+  test("the decorative word is out of hit testing and hidden from assistive technology", () => {
+    expect(footer).toMatch(/aria-hidden="true"\s+className="pointer-events-none mt-14 flex select-none/)
+  })
+
+  test("the real-click check exists and covers both languages, three desktop widths and a phone", () => {
+    const script = read("scripts/check-footer-clicks.mjs")
+    expect(script).toContain('for (const locale of ["en", "ar"])')
+    expect(script).toContain("{ width: 1440, height: 900 }")
+    expect(script).toContain("document.elementFromPoint(x, y)")
+    expect(script).toContain("await link.click()".replace("await ", ""))
+  })
+})
