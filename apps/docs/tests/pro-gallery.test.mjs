@@ -189,7 +189,7 @@ describe("Sidebar by section", () => {
     expect(sidebar).toContain('{ path: TEMPLATES_INDEX_PATH, title: t("allTemplates") },')
     expect(sidebar).toContain("[...GALLERY_TEMPLATES.filter((template) => template.free), ...GALLERY_TEMPLATES.filter((template) => !template.free)]")
     expect(sidebar).toContain('{ path: "/coming-soon/", title: locale === "ar" ? template.ar : template.name, badge: "soon", external: true }')
-    for (const [file, free, soon] of [["messages/en.json", "Free", "Coming soon"], ["messages/ar.json", "مجاني", "قريبًا"]]) {
+    for (const [file, free, soon] of [["messages/en.json", "Free", "Soon"], ["messages/ar.json", "مجاني", "قريبًا"]]) {
       const sidebarMessages = JSON.parse(read(file)).docs.sidebar
       expect(sidebarMessages.free).toBe(free)
       expect(sidebarMessages.soon).toBe(soon)
