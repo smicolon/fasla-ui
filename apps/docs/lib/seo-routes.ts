@@ -3,7 +3,7 @@ import { locales, defaultLocale, type Locale } from "@/i18n/routing"
 import { registryCounts } from "@/lib/registry"
 import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 import { FREE_BLOCKS_PATH, freeCount } from "@/lib/free-blocks"
-import { FIGMA_FAMILIES, GALLERY_FAMILIES, GALLERY_TEMPLATES, familyKey } from "@/lib/pro-gallery"
+import { FIGMA_FAMILIES, FREE_GALLERY_FAMILIES, GALLERY_FAMILIES, GALLERY_TEMPLATES, familyKey } from "@/lib/pro-gallery"
 
 export const SITE_URL = "https://fasla.smicolon.com"
 
@@ -59,7 +59,7 @@ type BlocksRoute = {
 /** A Fasla Pro template's page. Its body is Arabic on /ar. */
 type TemplatesRoute = {
   kind: "templates"
-  path: `/docs/templates/${string}/`
+  path: "/docs/templates/" | `/docs/templates/${string}/`
   title: string
   description: string
   h1: string
@@ -76,7 +76,20 @@ type FreeRoute = {
   ar: { title: string; description: string; h1: string }
 }
 
-export type SeoRoute = CoreRoute | ComponentRoute | BlocksRoute | TemplatesRoute | FreeRoute
+/**
+ * A block family's page while only the Free blocks switch is on: its free
+ * Types only. Not in the sidebar; the home page's family cards link to it.
+ */
+type FreeFamilyRoute = {
+  kind: "freeFamily"
+  path: `/docs/blocks/${string}/`
+  title: string
+  description: string
+  h1: string
+  ar: { title: string; description: string; h1: string }
+}
+
+export type SeoRoute = CoreRoute | ComponentRoute | BlocksRoute | TemplatesRoute | FreeRoute | FreeFamilyRoute
 
 /** Every route the site can have; `routes` below is the ones this build publishes. */
 const catalogue = [
@@ -823,6 +836,37 @@ const freeRoute = {
   },
 } as const satisfies FreeRoute
 
+/** The family pages with the Free blocks switch alone: each family's free Types (FREE_GALLERY_FAMILIES). */
+const freeFamilyRoutes = FREE_GALLERY_FAMILIES.map(
+  (family) =>
+    ({
+      kind: "freeFamily",
+      path: family.path,
+      title: `Free ${family.name} blocks for React and Tailwind CSS | Fasla`,
+      description: `Free ${family.name} sections for React and Tailwind CSS, live in English and Arabic, light and dark, with their code and a one-line install.`,
+      h1: family.name,
+      ar: {
+        title: `كتل ${family.ar} مجانية لمشاريع React وTailwind CSS | فاصلة`,
+        description: `كتل ${family.ar} مجانية لمشاريع React وTailwind CSS، تعمل مباشرةً بالعربية والإنجليزية، في الوضع الفاتح والداكن، مع شيفرتها وأمر تثبيت من سطر واحد.`,
+        h1: family.ar,
+      },
+    }) satisfies FreeFamilyRoute
+)
+
+/** The templates page (every template, Mahaam first), behind the Free blocks switch. Not in the sidebar. */
+const templatesIndexRoute = {
+  kind: "templates",
+  path: "/docs/templates/",
+  title: "Templates for React and Tailwind CSS, in English and Arabic | Fasla",
+  description: "Complete English and Arabic site templates built from Fasla blocks, for React and Tailwind CSS. Mahaam is free; the others are on their way.",
+  h1: "Templates",
+  ar: {
+    title: "قوالب لمشاريع React وTailwind CSS بالعربية والإنجليزية | فاصلة",
+    description: "قوالب مواقع كاملة بالعربية والإنجليزية مبنية من كتل فاصلة، لمشاريع React وTailwind CSS. قالب مهام مجاني، والباقي في الطريق.",
+    h1: "القوالب",
+  },
+} as const satisfies TemplatesRoute
+
 /** The free template's page (Mahaam), behind the Free blocks switch. */
 const freeTemplateRoutes = GALLERY_TEMPLATES.filter((template) => template.free).map(
   (template) =>
@@ -843,6 +887,8 @@ const freeTemplateRoutes = GALLERY_TEMPLATES.filter((template) => template.free)
 type CatalogueRoute =
   | (typeof catalogue)[number]
   | typeof freeRoute
+  | (typeof freeFamilyRoutes)[number]
+  | typeof templatesIndexRoute
   | (typeof freeTemplateRoutes)[number]
   | typeof proInstallRoute
   | (typeof galleryRoutes)[number]
@@ -860,8 +906,12 @@ type CatalogueRoute =
 export const routes: readonly CatalogueRoute[] = [
   ...catalogue,
   ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? [freeRoute] : []),
-  ...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [proInstallRoute, ...galleryRoutes, ...figmaRoutes, ...templateRoutes] : []),
-  ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? freeTemplateRoutes : []),
+  ...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
+    ? [proInstallRoute, ...galleryRoutes, ...figmaRoutes, ...templateRoutes]
+    : process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"
+      ? freeFamilyRoutes
+      : []),
+  ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? [templatesIndexRoute, ...freeTemplateRoutes] : []),
 ]
 
 export type RoutePath = CatalogueRoute["path"]

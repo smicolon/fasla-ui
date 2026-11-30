@@ -31,8 +31,8 @@ export function LandingNav() {
   const { flip } = useLocaleFlip()
   const { resolvedTheme, setTheme } = useTheme()
   const themeLabel = useThemeActionLabel()
-  // Coming soon until the Install blocks page's launch switch is on.
-  const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1")
+  // The Free blocks page once its switch is on; Coming soon until then.
+  const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background">

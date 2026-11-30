@@ -17,8 +17,8 @@ export async function LandingFooter() {
   const locale = await getLocale()
   const t = await getTranslations("landing.footer")
   const tn = await getTranslations("landing.nav")
-  // Coming soon until the Install blocks page's launch switch is on.
-  const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1")
+  // The Free blocks page once its switch is on; Coming soon until then.
+  const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")
 
   // The rule sits on <footer>, outside .l-wrap, so it runs edge to edge.
   return (

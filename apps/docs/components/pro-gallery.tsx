@@ -550,6 +550,41 @@ export function FreeGallery({
   )
 }
 
+/**
+ * One family's free Types on its family page, while only the Free blocks
+ * switch is on: the same cards as the Free blocks page, without its tabs.
+ */
+export function FreeFamilyGallery({
+  base,
+  family,
+  locale,
+  labels,
+}: {
+  base: string | null
+  family: FreeFamily
+  locale: FrameLocale
+  labels: GalleryLabels
+}) {
+  const familyName = locale === "ar" ? family.ar : family.name
+  return (
+    <div className="space-y-6">
+      {family.types.map((type) => (
+        <TypeCard
+          key={type.n}
+          base={base}
+          address={`${family.key}/${type.n}`}
+          desktop={family.desktop}
+          name={type.name[locale]}
+          caption={`${familyName} ${type.n}`}
+          locale={locale}
+          labels={labels}
+          free={type.slug}
+        />
+      ))}
+    </div>
+  )
+}
+
 /** The free template in one frame, with its code and install command. */
 export function FreeTemplate({
   base,

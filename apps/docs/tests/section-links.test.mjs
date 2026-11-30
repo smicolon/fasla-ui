@@ -7,16 +7,14 @@ const read = (file) => readFileSync(path.join(docsRoot, file), "utf8")
 const count = (source, pattern) => (source.match(pattern) ?? []).length
 
 // The site's top-level sections: Docs, Components, Blocks, Templates and
-// GitHub. Blocks and templates are part of Fasla Pro, so every link to them
-// opens the Coming soon page; the site has no /docs/blocks or /docs/templates
-// section.
+// GitHub. Blocks and Templates open the Free blocks page and the templates page
+// once the Free blocks switch is on, else the Coming soon page (blocksLink,
+// templatesLink; pro-install-page.test.mjs covers both states).
 describe("Top-level section links", () => {
-  test("the docs header and its mobile menu list Blocks then Templates after Components, leading to Coming soon", () => {
+  test("the docs header and its mobile menu list Blocks then Templates after Components, through the switched links", () => {
     const source = read("components/site-header.tsx")
     const components = count(source, /p\("\/docs\/components\/button"\)/g)
-    // Templates always opens Coming soon; Blocks does too until the Install
-    // blocks page's switch is on, through blocksLink (pro-install-page.test.mjs).
-    expect(count(source, /p\("\/coming-soon\/"\)/g)).toBe(components)
+    expect(count(source, /templatesHref/g)).toBe(components + 1)
     expect(count(source, /blocksHref/g)).toBe(components + 1)
     // The bar writes {t("blocks")}; the shared phone menu takes label: t("blocks").
     expect(count(source, /t\("blocks"\)/g)).toBe(components)
@@ -33,7 +31,7 @@ describe("Top-level section links", () => {
     for (const file of ["app/[locale]/(home)/_components/landing-nav.tsx", "app/[locale]/(home)/_components/landing-footer.tsx"]) {
       const source = read(file)
       const components = count(source, /landingLinks\.components\(locale\)/g)
-      // Blocks goes through blocksHref (the Install blocks page's switch; see
+      // Blocks goes through blocksHref (the Free blocks switch; see
       // pro-install-page.test.mjs): one use in the bar or footer, one more in
       // the phone menu.
       expect(count(source, /\bblocksHref\b/g), file).toBe(components + 1)
@@ -43,13 +41,13 @@ describe("Top-level section links", () => {
     }
   })
 
-  // Blocks leads there until the Install blocks page's switch is on (the tests
-  // run without it; pro-install-page.test.mjs covers both states).
-  test("Blocks and templates lead to the Coming soon page, in both languages", async () => {
+  // The tests run without the switch; pro-install-page.test.mjs covers both states.
+  test("Blocks and Templates follow the Free blocks switch, in both languages", async () => {
     const { landingLinks } = await import("../app/[locale]/(home)/_components/links")
+    const on = process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"
     for (const locale of ["en", "ar"]) {
-      expect(landingLinks.blocks(locale)).toBe(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? `/${locale}/docs/blocks/install/` : `/${locale}/coming-soon/`)
-      expect(landingLinks.templates(locale)).toBe(`/${locale}/coming-soon/`)
+      expect(landingLinks.blocks(locale)).toBe(on ? `/${locale}/docs/free-blocks/` : `/${locale}/coming-soon/`)
+      expect(landingLinks.templates(locale)).toBe(on ? `/${locale}/docs/templates/` : `/${locale}/coming-soon/`)
     }
   })
 
@@ -63,20 +61,21 @@ describe("Top-level section links", () => {
     }
   })
 
-  // The exceptions are the Install blocks guide, the family galleries and the
-  // template pages, built only when the launch-day switch is on (page.pro.tsx;
-  // see pro-install-page.test.mjs).
-  test("adds no blocks or templates route, apart from the switched Install blocks, family and template pages", () => {
+  // The exceptions are switched pages: the Install blocks guide and the Pro
+  // template pages (Pro switch, page.pro.tsx), the family pages (either switch,
+  // page.gallery.tsx), and Mahaam's page and the templates page (Free blocks
+  // switch, page.free.tsx).
+  test("adds no blocks or templates route, apart from the switched pages", () => {
     const blocksDir = path.join(docsRoot, "app/[locale]/docs/blocks")
     const files = readdirSync(blocksDir, { recursive: true }).map(String).sort()
-    expect(files).toEqual(["[family]", path.join("[family]", "page.pro.tsx"), "install", path.join("install", "page.pro.tsx")])
+    expect(files).toEqual(["[family]", path.join("[family]", "page.gallery.tsx"), "install", path.join("install", "page.pro.tsx")])
     const templatesDir = path.join(docsRoot, "app/[locale]/docs/templates")
-    // Mahaam is free: its own page, built with the Free blocks switch (page.free.tsx).
     expect(readdirSync(templatesDir, { recursive: true }).map(String).sort()).toEqual([
       "[template]",
       path.join("[template]", "page.pro.tsx"),
       "mahaam",
       path.join("mahaam", "page.free.tsx"),
+      "page.free.tsx",
     ])
   })
 

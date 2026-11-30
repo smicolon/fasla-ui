@@ -1,4 +1,6 @@
-import { blocksLink, proSectionLink } from "@/lib/pro-install-page"
+import { freeCount } from "@/lib/free-blocks"
+import { GALLERY_TEMPLATES, familyKey } from "@/lib/pro-gallery"
+import { blocksLink, templatesLink } from "@/lib/pro-install-page"
 
 /** The Coming soon page, for what is announced but not out yet. */
 const comingSoon = (locale: string) => `/${locale}/coming-soon/`
@@ -17,25 +19,70 @@ export const CARD_SOON_PAGES = {
 } as const
 
 /**
- * The Pro section cards with a block family behind them, in code or only in
- * Figma: card key (landing.blocks.families) → that family's page in the docs'
- * Blocks section (lib/pro-gallery.ts). The page shows the family's live
- * previews, or Coming soon while it is "soon" or exists only in Figma. Every
- * card is either here or in CARD_SOON_PAGES.
+ * The Pro section cards with a block family in code: card key → that family's
+ * page in the docs' Blocks section (lib/pro-gallery.ts). Every one of them has
+ * free Types, so with the Free blocks switch alone its page shows those; with
+ * the Pro switch, every Type. With both switches off: the Coming soon page.
  */
 export const CARD_FAMILY_PAGES = {
   hero: "/docs/blocks/hero/",
   feat: "/docs/blocks/features/",
   gallery: "/docs/blocks/gallery/",
-  ban: "/docs/blocks/banners/",
   auth: "/docs/blocks/authentications/",
-  price: "/docs/blocks/billing-payments/",
-  checkout: "/docs/blocks/checkout/",
-  order: "/docs/blocks/order-summary/",
-  prod: "/docs/blocks/product-list/",
   faq: "/docs/blocks/faq/",
   err: "/docs/blocks/error-state/",
 } as const
+
+/**
+ * The Pro section cards with a family only in Figma, no code: card key → its
+ * address. With the Pro switch that is its family page (/docs/blocks/<item>/,
+ * Coming soon); without it, its own Coming soon page (/coming-soon/<item>/).
+ */
+export const CARD_FIGMA_PAGES = {
+  ban: "banners",
+  price: "billing-payments",
+  checkout: "checkout",
+  order: "order-summary",
+  prod: "product-list",
+} as const
+
+/** Every own Coming soon page under /coming-soon/<item>/: card key → item. */
+export const CARD_SOON_ITEMS = { ...CARD_SOON_PAGES, ...CARD_FIGMA_PAGES } as const
+
+/** The two launch switches, as the callers read them (written out, so the bundler folds them). */
+export type Switches = { free: boolean; pro: boolean }
+
+/**
+ * Where a Pro section card goes (every card is in exactly one of the three
+ * lists above):
+ * - a family in code: its family page with either switch on, else Coming soon;
+ * - a family only in Figma: its family page with the Pro switch, else its own
+ *   Coming soon page;
+ * - no family: its own Coming soon page.
+ */
+export function cardLink(locale: string, key: string, { free, pro }: Switches): string {
+  if (key in CARD_FAMILY_PAGES) {
+    const path = CARD_FAMILY_PAGES[key as keyof typeof CARD_FAMILY_PAGES]
+    return pro || (free && freeCount(familyKey(path)) > 0) ? `/${locale}${path}` : comingSoon(locale)
+  }
+  if (key in CARD_FIGMA_PAGES) {
+    const item = CARD_FIGMA_PAGES[key as keyof typeof CARD_FIGMA_PAGES]
+    return pro ? `/${locale}/docs/blocks/${item}/` : `/${locale}/coming-soon/${item}/`
+  }
+  if (key in CARD_SOON_PAGES) return `/${locale}/coming-soon/${CARD_SOON_PAGES[key as keyof typeof CARD_SOON_PAGES]}/`
+  return comingSoon(locale)
+}
+
+/**
+ * Where a template card goes: the free template (Mahaam) to its page with the
+ * Free blocks switch, a Pro template to its page with the Pro switch, else the
+ * Coming soon page.
+ */
+export function templateCardLink(locale: string, key: string, { free, pro }: Switches): string {
+  const template = GALLERY_TEMPLATES.find((entry) => familyKey(entry.path) === key)
+  if (!template) return comingSoon(locale)
+  return (template.free ? free : pro) ? `/${locale}${template.path}` : comingSoon(locale)
+}
 
 /** A template rail card's page (lib/pro-gallery.ts GALLERY_TEMPLATES): its key is the page's. */
 export const templatePagePath = (key: string) => `/docs/templates/${key}/`
@@ -43,26 +90,29 @@ export const templatePagePath = (key: string) => `/docs/templates/${key}/`
 /**
  * Every destination the landing page links to, in one place.
  *
- * `templates`, `pro` and `team` go to the Coming soon page: the templates are
- * part of Fasla Pro, and there is no checkout yet. `blocks` goes there too
- * until the Install blocks page's launch switch is on, then to that page.
- * `proPage` (a family card, a template card) does the same with its own page.
- * `components` points at the first component page: there is no components
- * index yet.
- * Change them here and every link on the page follows.
+ * - `blocks` (the header's Blocks link and "Browse all blocks"): the Free
+ *   blocks page with its switch on, else the Coming soon page.
+ * - `templates` (the header's Templates link and "See all templates"): the
+ *   templates page with the Free blocks switch on, else Coming soon.
+ * - `card` and `templateCard`: one card's page (cardLink, templateCardLink).
+ * - `pro` and `team` (the plan cards' buttons): Coming soon, until checkout.
+ * - `components` points at the first component page: there is no components
+ *   index yet.
+ * The switches are tested here, inline, so the bundler folds them (see
+ * lib/pro-install-page.ts). Change them here and every link on the page follows.
  */
 export const landingLinks = {
   docs: (locale: string) => `/${locale}/docs/`,
   components: (locale: string) => `/${locale}/docs/components/button/`,
   comingSoon,
-  /** One card's own Coming soon page (CARD_SOON_PAGES). */
+  /** One card's own Coming soon page (CARD_SOON_ITEMS). */
   comingSoonItem: (locale: string, item: string) => `/${locale}/coming-soon/${item}/`,
-  // The switch is tested here, inline, so the bundler folds it (see
-  // lib/pro-install-page.ts).
-  blocks: (locale: string) => blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"),
-  /** One page of the Blocks or Templates section: CARD_FAMILY_PAGES, templatePagePath. */
-  proPage: (locale: string, path: string) => proSectionLink(locale, path, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"),
-  templates: comingSoon,
+  blocks: (locale: string) => blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"),
+  card: (locale: string, key: string) =>
+    cardLink(locale, key, { free: process.env.NEXT_PUBLIC_FREE_BLOCKS === "1", pro: process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" }),
+  templateCard: (locale: string, key: string) =>
+    templateCardLink(locale, key, { free: process.env.NEXT_PUBLIC_FREE_BLOCKS === "1", pro: process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" }),
+  templates: (locale: string) => templatesLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"),
   pro: comingSoon,
   team: comingSoon,
   // Relative, so it opens the Storybook built and deployed with this site

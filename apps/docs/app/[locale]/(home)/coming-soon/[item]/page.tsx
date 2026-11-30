@@ -4,22 +4,24 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { locales, type Locale } from "@/i18n/routing"
 import { SITE_URL } from "@/lib/seo-routes"
 import { ComingSoonView } from "../../_components/coming-soon-view"
-import { CARD_SOON_PAGES, landingLinks } from "../../_components/links"
+import { CARD_SOON_ITEMS, landingLinks } from "../../_components/links"
 
 /*
- * One Coming soon page for each Pro section card that has no block family
- * behind it, neither in code nor in Figma: Dashboard, Messages, AI assistant,
- * Date pickers and Notifications. The card's own label is the page's name.
+ * One Coming soon page for each Pro section card with no block code: the five
+ * with no block family at all (Dashboard, Messages, AI assistant, Date pickers,
+ * Notifications) and, while the Pro switch is off, the five whose family is
+ * only in Figma (Banners, Billing & payments, Checkout, Order summary, Product
+ * lists). The card's own label is the page's name.
  */
 
 export function generateStaticParams() {
-  return Object.values(CARD_SOON_PAGES).map((item) => ({ item }))
+  return Object.values(CARD_SOON_ITEMS).map((item) => ({ item }))
 }
 
 export const dynamicParams = false
 
 /** The card key (landing.blocks.families.<key>) behind an item address. */
-const cardKey = (item: string) => Object.entries(CARD_SOON_PAGES).find(([, slug]) => slug === item)?.[0]
+const cardKey = (item: string) => Object.entries(CARD_SOON_ITEMS).find(([, slug]) => slug === item)?.[0]
 
 /** Kept out of search and the sitemap, like the general Coming soon page. */
 export async function generateMetadata(

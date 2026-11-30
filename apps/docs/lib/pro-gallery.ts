@@ -1,3 +1,5 @@
+import { freeCount } from "@/lib/free-blocks"
+
 /**
  * The Fasla Pro block gallery in the docs' Blocks section: one page per family
  * at /docs/blocks/<family>/, each Type shown live in a frame from the separate
@@ -86,6 +88,14 @@ export type GalleryFamily = (typeof GALLERY_FAMILIES)[number]
 
 /** The family's key in the preview host and its manifest: the address's last part. */
 export const familyKey = (path: string) => path.split("/").filter(Boolean).at(-1) ?? ""
+
+/**
+ * The family pages built with the Free blocks switch alone: the families with
+ * at least one free Type (all but Video Call). Each shows only its free Types.
+ * Navbar, free in full, has no family page: its address sends the reader to
+ * the Free blocks page (docs/blocks/navbar/page.tsx).
+ */
+export const FREE_GALLERY_FAMILIES = GALLERY_FAMILIES.filter((family) => freeCount(familyKey(family.path)) > 0)
 
 /** A family page's route, locale-agnostic like every catalogue path. */
 export const galleryPath = (family: string) => `/docs/blocks/${family}/` as const

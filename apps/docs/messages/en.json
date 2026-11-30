@@ -2969,6 +2969,14 @@
         "className": "Extra classes for the component."
       }
     },
+    "templates": {
+      "title": "Templates",
+      "lead": "Complete sites built from Fasla blocks, in English and Arabic. Mahaam is free; the others are on their way.",
+      "open": "View template",
+      "tags": "Template details",
+      "free": "Free",
+      "soon": "Coming soon"
+    },
     "freeBlocks": {
       "lead": "Blocks you can use for free, under the MIT license. Each one is live in English and Arabic, light and dark, at desktop, tablet and phone width, with its code and a one-line install.",
       "filterLabel": "Show the blocks of",

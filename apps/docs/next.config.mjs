@@ -41,6 +41,15 @@ export function freeBlocksEnabled(phase, env = process.env) {
   return env.NEXT_PUBLIC_FREE_BLOCKS === "1" || phase === PHASE_DEVELOPMENT_SERVER
 }
 
+/**
+ * The block family pages (`/docs/blocks/<family>/`, `page.gallery.tsx`): built
+ * when either switch is on. With the Free blocks switch alone a family page
+ * shows only its free Types; with the Pro switch it shows every Type.
+ */
+export function familyPagesEnabled(phase, env = process.env) {
+  return freeBlocksEnabled(phase, env) || proInstallPageEnabled(phase, env)
+}
+
 const pageExtensions = ["js", "jsx", "mdx", "ts", "tsx"]
 
 /** @type {import('next').NextConfig} */
@@ -63,6 +72,7 @@ export default function config(phase) {
         ...pageExtensions,
         ...(proInstallPageEnabled(phase) ? ["pro.tsx"] : []),
         ...(freeBlocksEnabled(phase) ? ["free.tsx"] : []),
+        ...(familyPagesEnabled(phase) ? ["gallery.tsx"] : []),
       ],
       // Inlined into every bundle as constants, so with a switch off its
       // pages' routes are dropped from the client code, not just hidden.

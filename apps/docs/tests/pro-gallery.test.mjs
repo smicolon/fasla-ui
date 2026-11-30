@@ -20,7 +20,7 @@ import {
 
 const docsRoot = path.resolve(import.meta.dir, "..")
 const read = (file) => readFileSync(path.join(docsRoot, file), "utf8")
-const PAGE = "app/[locale]/docs/blocks/[family]/page.pro.tsx"
+const PAGE = "app/[locale]/docs/blocks/[family]/page.gallery.tsx"
 const COMPONENT = "components/pro-gallery.tsx"
 const TEMPLATE_PAGE = "app/[locale]/docs/templates/[template]/page.pro.tsx"
 
@@ -222,13 +222,22 @@ describe("Pro gallery: the manifest", () => {
 })
 
 describe("Pro gallery: preview only", () => {
-  test("the page is built only with the launch-day switch (page.pro.tsx)", () => {
+  test("the template page is built only with the Pro switch (page.pro.tsx); the family page with either switch (page.gallery.tsx)", () => {
     expect(read(PAGE)).toContain("generateStaticParams")
     expect(read(TEMPLATE_PAGE)).toContain("generateStaticParams")
     expect(read("next.config.mjs")).toContain('"pro.tsx"')
+    expect(read("next.config.mjs")).toContain('...(familyPagesEnabled(phase) ? ["gallery.tsx"] : []),')
+  })
+
+  test("with the Free blocks switch alone a family page lists only the families with free Types, and shows only those", () => {
+    const page = read(PAGE)
+    expect(page).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [...GALLERY_FAMILIES, ...FIGMA_FAMILIES] : FREE_GALLERY_FAMILIES')
+    expect(page).toContain('if (process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE !== "1") {')
+    expect(page).toContain("<FreeFamilyGallery base={base} family={free}")
   })
 
   test("no code, no copy button, no registry, no install command", () => {
+    // The family page's free branch shows code and install through FreeFamilyGallery (pro-gallery.tsx), as the Free blocks page does.
     for (const file of [PAGE, TEMPLATE_PAGE, "components/pro-gallery-page.tsx", "lib/pro-gallery.ts"]) {
       const source = read(file)
       expect(source, file).not.toContain("CodeBlock")

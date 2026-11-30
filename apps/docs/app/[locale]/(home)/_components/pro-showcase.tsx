@@ -5,18 +5,18 @@ import { Button } from "@fasla-ui/ui/button/button"
 import { freeCount } from "@/lib/free-blocks"
 import { cn } from "@/lib/utils"
 import { ArrowEndIcon } from "./icons"
-import { CARD_FAMILY_PAGES, CARD_SOON_PAGES, landingLinks } from "./links"
+import { landingLinks } from "./links"
 import { ProTemplateRail } from "./pro-template-rail"
 import { SectionHead, Stroked } from "./section-head"
 
 /**
  * The Fasla Pro showcase on the home page: the block families and the
  * templates, shown as pictures. The blocks and templates themselves are part
- * of Fasla Pro and are not in this repository. Once the docs' launch switch is
- * on, each block card opens its family's page (or its own Coming soon page
- * when no family is behind it), each template card its template's page, and
- * "Browse all blocks" the Install blocks page; with the switch off they open
- * Coming soon (links.ts).
+ * of Fasla Pro and are not in this repository. Each block card opens its own
+ * page: a family in code its family page (with the Free blocks switch alone,
+ * its free Types), a card with no code its own Coming soon page; "Browse all
+ * blocks" opens the Free blocks page. With the switches off they open Coming
+ * soon (links.ts).
  *
  * Each picture exists per language and theme in public/landing/pro/, named
  * `<section>-<item>-<en|ar>-<light|dark>.webp`. The language is chosen on the
@@ -74,19 +74,6 @@ const FAMILIES: [string, string, number, number][] = [
   ["toast", "toast", 0, 1],
 ]
 
-/**
- * Where a card goes: its family's page in the Blocks section (CARD_FAMILY_PAGES:
- * the live previews, or Coming soon; with the launch switch off, the Coming
- * soon page), or its own Coming soon page when no block family is behind it
- * (CARD_SOON_PAGES).
- */
-const cardHref = (key: string, locale: string) =>
-  key in CARD_FAMILY_PAGES
-    ? landingLinks.proPage(locale, CARD_FAMILY_PAGES[key as keyof typeof CARD_FAMILY_PAGES])
-    : key in CARD_SOON_PAGES
-      ? landingLinks.comingSoonItem(locale, CARD_SOON_PAGES[key as keyof typeof CARD_SOON_PAGES])
-      : landingLinks.blocks(locale)
-
 /** The block family behind a card's file name, for its count of free Types. */
 const FREE_FAMILY: Record<string, string> = { hero: "hero", features: "features", gallery: "gallery", auth: "authentications", faq: "faq", error: "error-state" }
 
@@ -117,7 +104,7 @@ export async function ProBlocksShowcase() {
             {FAMILIES.map(([key, file, count, fresh], i) => (
               <li key={key} className={hideFrom(i)}>
                 <Link
-                  href={cardHref(key, locale)}
+                  href={landingLinks.card(locale, key)}
                   className="block overflow-hidden rounded-xl border border-transparent bg-muted transition-colors duration-300 hover:border-border hover:bg-[color-mix(in_oklch,var(--muted)_70%,var(--border))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground dark:bg-card"
                 >
                   <div className="p-3">
@@ -138,7 +125,8 @@ export async function ProBlocksShowcase() {
                     </div>
                     <small className="text-sm font-medium text-muted-foreground">
                       {count > 0
-                        ? freeCount(FREE_FAMILY[file] ?? "") > 0
+                        ? // The free count shows only with the Free blocks switch on (written out, so the bundler folds it).
+                          process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" && freeCount(FREE_FAMILY[file] ?? "") > 0
                           ? t.rich("countFree", {
                               count,
                               num: String(count),

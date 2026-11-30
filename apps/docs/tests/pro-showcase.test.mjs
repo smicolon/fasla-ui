@@ -52,59 +52,93 @@ describe("Fasla Pro showcase", () => {
   })
 })
 
-const { CARD_FAMILY_PAGES, CARD_SOON_PAGES, landingLinks, templatePagePath } = await import("../app/[locale]/(home)/_components/links.ts")
-const { FIGMA_FAMILIES, GALLERY_FAMILIES, GALLERY_TEMPLATES } = await import("../lib/pro-gallery.ts")
+const { CARD_FAMILY_PAGES, CARD_FIGMA_PAGES, CARD_SOON_ITEMS, CARD_SOON_PAGES, cardLink, landingLinks, templateCardLink } = await import(
+  "../app/[locale]/(home)/_components/links.ts"
+)
+const { FIGMA_FAMILIES, FREE_GALLERY_FAMILIES, GALLERY_FAMILIES, GALLERY_TEMPLATES } = await import("../lib/pro-gallery.ts")
+
+// Her decisions of 2026-11-30: a family card opens its own family page, which
+// the Free blocks switch alone already builds (free Types only); a card with no
+// code opens its own Coming soon page; with both switches off, Coming soon.
+const OFF = { free: false, pro: false }
+const FREE = { free: true, pro: false }
+const BOTH = { free: true, pro: true }
 
 describe("Pro showcase: each block card opens its own page", () => {
   const cards = [...showcase.matchAll(/\["([a-z]+)", "[a-z]+", \d+, \d+\]/g)].map((m) => m[1])
 
-  test("every card is either a family card or one of the five with its own Coming soon page", () => {
+  test("every card is in exactly one list: family in code, family in Figma only, or no family", () => {
     expect(cards).toHaveLength(16)
-    const family = Object.keys(CARD_FAMILY_PAGES)
-    const soon = Object.keys(CARD_SOON_PAGES)
-    expect(family).toHaveLength(11)
-    expect([...family, ...soon].sort()).toEqual([...cards].sort())
-    expect(family.filter((key) => soon.includes(key))).toEqual([])
+    const lists = [CARD_FAMILY_PAGES, CARD_FIGMA_PAGES, CARD_SOON_PAGES].map(Object.keys)
+    expect(lists.map((list) => list.length)).toEqual([6, 5, 5])
+    expect(lists.flat().sort()).toEqual([...cards].sort())
+    expect(Object.keys(CARD_SOON_ITEMS).sort()).toEqual([...lists[1], ...lists[2]].sort())
   })
 
-  test("a family card names a real family page: with code (live gallery) or Figma only (Coming soon)", () => {
-    const pages = new Set([...GALLERY_FAMILIES, ...FIGMA_FAMILIES].map((family) => family.path))
-    for (const [key, page] of Object.entries(CARD_FAMILY_PAGES)) expect(pages.has(page), key).toBe(true)
-    expect(CARD_FAMILY_PAGES.price).toBe("/docs/blocks/billing-payments/")
+  test("a family card names a family page that the Free blocks switch builds; a Figma card a Figma-only family", () => {
+    const freePages = new Set(FREE_GALLERY_FAMILIES.map((family) => family.path))
+    for (const [key, page] of Object.entries(CARD_FAMILY_PAGES)) expect(freePages.has(page), key).toBe(true)
+    const figma = new Set(FIGMA_FAMILIES.map((family) => family.path))
+    for (const [key, item] of Object.entries(CARD_FIGMA_PAGES)) expect(figma.has(`/docs/blocks/${item}/`), key).toBe(true)
+    expect(CARD_FIGMA_PAGES.price).toBe("billing-payments")
   })
 
-  test("a template card names its template's page", () => {
+  test("a family card: its page with either switch, Coming soon with both off", () => {
+    expect(cardLink("en", "hero", FREE)).toBe("/en/docs/blocks/hero/")
+    expect(cardLink("ar", "faq", BOTH)).toBe("/ar/docs/blocks/faq/")
+    expect(cardLink("en", "hero", OFF)).toBe("/en/coming-soon/")
+  })
+
+  test("a Figma-only card: its family page with the Pro switch, else its own Coming soon page", () => {
+    expect(cardLink("en", "ban", OFF)).toBe("/en/coming-soon/banners/")
+    expect(cardLink("ar", "price", FREE)).toBe("/ar/coming-soon/billing-payments/")
+    expect(cardLink("en", "price", BOTH)).toBe("/en/docs/blocks/billing-payments/")
+  })
+
+  test("a card with no family: its own Coming soon page in every state", () => {
+    for (const state of [OFF, FREE, BOTH]) expect(cardLink("ar", "chat", state)).toBe("/ar/coming-soon/messages/")
+  })
+
+  test("Video Call, the one family with no free Type, has no card and no page with the Free blocks switch alone", () => {
+    expect(GALLERY_FAMILIES.some((family) => family.path === "/docs/blocks/video-call/")).toBe(true)
+    expect(FREE_GALLERY_FAMILIES.some((family) => family.path === "/docs/blocks/video-call/")).toBe(false)
+    expect(FREE_GALLERY_FAMILIES).toHaveLength(GALLERY_FAMILIES.length - 1)
+  })
+
+  test("the cards read the switches inline, and show the free count only with the Free blocks switch", () => {
+    expect(showcase).toContain("href={landingLinks.card(locale, key)}")
+    expect(showcase).toContain('process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" && freeCount(FREE_FAMILY[file] ?? "") > 0')
+    expect(read("app/[locale]/(home)/_components/links.ts")).toContain(
+      'cardLink(locale, key, { free: process.env.NEXT_PUBLIC_FREE_BLOCKS === "1", pro: process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" })',
+    )
+  })
+
+  test("a template card: Mahaam's page with the Free blocks switch, a Pro template's with the Pro switch", () => {
     const keys = [...rail.matchAll(/\["([a-z]+)", \d+\]/g)].map((m) => m[1])
-    const pages = new Set(GALLERY_TEMPLATES.map((template) => template.path))
-    expect(keys.map(templatePagePath).every((page) => pages.has(page))).toBe(true)
-    expect(rail).toContain("href={landingLinks.proPage(locale, templatePagePath(key))}")
-    expect(rail).toContain("<Link href={landingLinks.templates(locale)}>{t(\"all\")}</Link>")
-  })
-
-  test("a card's page link follows the launch switch: the page when on, Coming soon when off", () => {
-    expect(showcase).toContain("landingLinks.proPage(locale, CARD_FAMILY_PAGES[")
-    const on = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
-    expect(landingLinks.proPage("ar", "/docs/blocks/faq/")).toBe(on ? "/ar/docs/blocks/faq/" : "/ar/coming-soon/")
+    expect(keys.sort()).toEqual(GALLERY_TEMPLATES.map((template) => template.path.split("/").at(-2)).sort())
+    expect(rail).toContain("href={landingLinks.templateCard(locale, key)}")
+    expect(rail).toContain('<Link href={landingLinks.templates(locale)}>{t("all")}</Link>')
+    expect(templateCardLink("en", "mahaam", FREE)).toBe("/en/docs/templates/mahaam/")
+    expect(templateCardLink("en", "mahaam", OFF)).toBe("/en/coming-soon/")
+    expect(templateCardLink("ar", "rihla", FREE)).toBe("/ar/coming-soon/")
+    expect(templateCardLink("ar", "rihla", BOTH)).toBe("/ar/docs/templates/rihla/")
   })
 })
 
-describe("Pro showcase: the five cards with no block family", () => {
-  test("each links to its own Coming soon page", async () => {
-    const { CARD_SOON_PAGES, landingLinks } = await import("../app/[locale]/(home)/_components/links.ts")
+describe("Pro showcase: the cards with their own Coming soon page", () => {
+  test("ten pages: the five with no family and the five Figma-only families", () => {
     expect(CARD_SOON_PAGES).toEqual({ dash: "dashboard", chat: "messages", ai: "ai-assistant", cal: "date-pickers", toast: "notifications" })
+    expect(CARD_FIGMA_PAGES).toEqual({ ban: "banners", price: "billing-payments", checkout: "checkout", order: "order-summary", prod: "product-list" })
     expect(landingLinks.comingSoonItem("ar", "messages")).toBe("/ar/coming-soon/messages/")
-    const showcase = readFileSync(path.join(import.meta.dir, "../app/[locale]/(home)/_components/pro-showcase.tsx"), "utf8")
-    expect(showcase).toContain("href={cardHref(key, locale)}")
-    expect(showcase).toContain(": landingLinks.blocks(locale)")
-    const page = readFileSync(path.join(import.meta.dir, "../app/[locale]/(home)/coming-soon/[item]/page.tsx"), "utf8")
-    expect(page).toContain("Object.values(CARD_SOON_PAGES).map((item) => ({ item }))")
+    const page = read("app/[locale]/(home)/coming-soon/[item]/page.tsx")
+    expect(page).toContain("Object.values(CARD_SOON_ITEMS).map((item) => ({ item }))")
     expect(page).toContain("robots: { index: false, follow: true }")
   })
 
   test("their names and the page's line exist in both languages", () => {
     for (const locale of ["en", "ar"]) {
       const landing = JSON.parse(readFileSync(path.join(import.meta.dir, `../messages/${locale}.json`), "utf8")).landing
-      for (const key of ["dash", "chat", "ai", "cal", "toast"]) expect(typeof landing.blocks.families[key], `${locale} ${key}`).toBe("string")
+      for (const key of ["dash", "chat", "ai", "cal", "toast", "ban", "price", "checkout", "order", "prod"]) expect(typeof landing.blocks.families[key], `${locale} ${key}`).toBe("string")
       expect(landing.soon.itemMeta).toContain("{name}")
       expect(typeof landing.soon.itemLede).toBe("string")
     }

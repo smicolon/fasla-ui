@@ -7,7 +7,7 @@ import { ThemeToggle } from "./theme-toggle"
 import { LocaleSwitcher } from "./locale-switcher"
 import { MobileMenuButton, MobileMenuPanel, useMobileMenu } from "./mobile-menu"
 import { localeDirection, type Locale } from "@/i18n/routing"
-import { blocksLink } from "@/lib/pro-install-page"
+import { blocksLink, templatesLink } from "@/lib/pro-install-page"
 
 export function SiteHeader() {
   const menu = useMobileMenu("mobile-menu")
@@ -17,9 +17,10 @@ export function SiteHeader() {
   // The lockup leads the reading direction: left in LTR, right in RTL (§09).
   const lockup = dir === "rtl" ? "rtl" : "ltr"
   const p = (path: string) => `/${locale}${path}`
-  // Blocks opens the Install blocks page once its launch-day switch is on
-  // (lib/pro-install-page.ts); until then it opens Coming soon, as before.
-  const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1")
+  // Blocks opens the Free blocks page, Templates the templates page, once the
+  // Free blocks switch is on (lib/pro-install-page.ts); until then Coming soon.
+  const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")
+  const templatesHref = templatesLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
@@ -71,7 +72,7 @@ export function SiteHeader() {
             {t("blocks")}
           </Link>
           <Link
-            href={p("/coming-soon/")}
+            href={templatesHref}
             className="px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground rounded-full hover:bg-accent"
           >
             {t("templates")}
@@ -113,7 +114,7 @@ export function SiteHeader() {
           { href: p("/docs"), label: t("docs") },
           { href: p("/docs/components/button"), label: t("components") },
           { href: blocksHref, label: t("blocks") },
-          { href: p("/coming-soon/"), label: t("templates") },
+          { href: templatesHref, label: t("templates") },
           { href: "https://github.com/smicolon/fasla-ui", label: t("github"), newTab: true },
         ]}
         cta={{ href: p("/docs"), label: t("getStarted") }}

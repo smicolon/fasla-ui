@@ -123,18 +123,21 @@ describe("Install blocks page: the launch-day switch", () => {
     // The gallery pages hand their client part only the labels it shows.
     expect(client.docs).not.toHaveProperty("blocksGallery")
     expect(client.docs).not.toHaveProperty("freeBlocks")
+    expect(client.docs).not.toHaveProperty("templates")
     expect(client.docs.sidebar).toEqual(en.docs.sidebar)
-    expect(Object.keys(client.docs)).toHaveLength(Object.keys(en.docs).length - 3)
+    expect(Object.keys(client.docs)).toHaveLength(Object.keys(en.docs).length - 4)
     expect(en.docs).toHaveProperty("blocksInstall")
     expect(en.docs).toHaveProperty("blocksGallery")
     expect(read("app/[locale]/layout.tsx")).toContain("clientMessages(await getMessages())")
   })
 
   test("the route and the header read the documented variable where they use it", () => {
-    expect(read("lib/seo-routes.ts")).toContain(
-      '...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [proInstallRoute, ...galleryRoutes, ...figmaRoutes, ...templateRoutes] : []),'
-    )
-    expect(read("components/site-header.tsx")).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"')
+    expect(read("lib/seo-routes.ts")).toContain(`...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
+    ? [proInstallRoute, ...galleryRoutes, ...figmaRoutes, ...templateRoutes]
+    : process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"
+      ? freeFamilyRoutes
+      : []),`)
+    expect(read("components/site-header.tsx")).toContain('process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"')
     expect(read("lib/pro-install-page.ts")).toContain(`"${PATH}"`)
   })
 })
@@ -199,122 +202,81 @@ describe("Install blocks page: content", () => {
   })
 })
 
-// "Blocks" in the docs header opens the Install blocks page once its switch is
-// on; with the switch off the header is as it was, on Coming soon. "Templates"
-// is never changed.
-describe("Install blocks page: the docs header's Blocks link", () => {
-  const LINK_SNIPPET = `
-    const { blocksLink } = await import("./lib/pro-install-page.ts")
-    const on = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
-    console.log(JSON.stringify({ en: blocksLink("en", on), ar: blocksLink("ar", on) }))
-  `
+// Her decision of 2026-11-30: "Blocks" (the docs header, the home page's header
+// and footer, "Browse all blocks") opens the Free blocks page, and "Templates"
+// (the same places, "See all templates") the templates page, once the Free
+// blocks switch is on; with it off, Coming soon. The Pro switch plays no part.
+function withSwitches(free, pro, code) {
+  const env = { ...process.env, NODE_ENV: "production" }
+  delete env.NEXT_PUBLIC_FREE_BLOCKS
+  delete env.NEXT_PUBLIC_PRO_INSTALL_PAGE
+  if (free !== undefined) env.NEXT_PUBLIC_FREE_BLOCKS = free
+  if (pro !== undefined) env.NEXT_PUBLIC_PRO_INSTALL_PAGE = pro
+  const result = spawnSync("bun", ["-e", code], { cwd: docsRoot, env, encoding: "utf8" })
+  if (result.status !== 0) throw new Error(result.stderr)
+  return JSON.parse(result.stdout.trim().split("\n").at(-1))
+}
 
-  test("switch off: both languages still open Coming soon", () => {
-    for (const value of [undefined, "", "0", "true"]) {
-      expect(withSwitch(value, LINK_SNIPPET)).toEqual({ en: "/en/coming-soon/", ar: "/ar/coming-soon/" })
-    }
-  })
+const LINKS_SNIPPET = `
+  const { landingLinks } = await import("./app/[locale]/(home)/_components/links.ts")
+  console.log(JSON.stringify(["en", "ar"].map((l) => ({ blocks: landingLinks.blocks(l), templates: landingLinks.templates(l), pro: landingLinks.pro(l), team: landingLinks.team(l) }))))
+`
 
-  test("switch on: both languages open the Install blocks page", () => {
-    expect(withSwitch("1", LINK_SNIPPET)).toEqual({ en: "/en/docs/blocks/install/", ar: "/ar/docs/blocks/install/" })
-  })
-
-  test("blocksLink takes the state as an argument, too", async () => {
-    const { blocksLink } = await import("../lib/pro-install-page.ts")
-    expect(blocksLink("en", true)).toBe("/en/docs/blocks/install/")
+describe("Blocks and Templates links: the Free blocks switch", () => {
+  test("blocksLink and templatesLink take the state as an argument", async () => {
+    const { blocksLink, templatesLink } = await import("../lib/pro-install-page.ts")
+    expect(blocksLink("en", true)).toBe("/en/docs/free-blocks/")
     expect(blocksLink("ar", false)).toBe("/ar/coming-soon/")
-    const { proSectionLink } = await import("../lib/pro-install-page.ts")
-    expect(proSectionLink("ar", "/docs/templates/mahaam/", true)).toBe("/ar/docs/templates/mahaam/")
-    expect(proSectionLink("en", "/docs/blocks/hero/", false)).toBe("/en/coming-soon/")
+    expect(templatesLink("ar", true)).toBe("/ar/docs/templates/")
+    expect(templatesLink("en", false)).toBe("/en/coming-soon/")
   })
 
-  test("the header uses it for the bar and the phone menu, and leaves Templates on Coming soon", () => {
-    const header = read("components/site-header.tsx")
-    expect(header).toContain('const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1")')
-    expect(header.match(/href=\{blocksHref\}/g)).toHaveLength(1)
-    expect(header).toContain("{ href: blocksHref, label: t(\"blocks\") }")
-    expect(header).toContain('{ href: p("/coming-soon/"), label: t("templates") }')
-    expect(header).toMatch(/href=\{p\("\/coming-soon\/"\)\}\s+className="[^"]*"\s*>\s*\{t\("templates"\)\}/)
-  })
-})
-
-// The home page's header and the footer (shared by the home and Coming soon
-// pages) follow the same switch as the docs header: Coming soon while it is
-// off, the Install blocks page once it is on. "Templates" never changes.
-describe("Install blocks page: the landing header and footer Blocks link", () => {
-  const FILES = ["app/[locale]/(home)/_components/landing-nav.tsx", "app/[locale]/(home)/_components/landing-footer.tsx"]
-
-  test("both are tied to the switch through blocksLink, written inline", () => {
-    for (const file of FILES) {
-      const source = read(file)
-      expect(source, file).toContain('const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1")')
-      expect(source, file).not.toMatch(/landingLinks\.blocks\(/)
-      expect(source, file).toMatch(/href=\{blocksHref\}/)
-    }
-    expect(read(FILES[0])).toContain('{ href: blocksHref, label: t("blocks") }')
-  })
-
-  test("Templates stays on Coming soon in both", () => {
-    for (const file of FILES) expect(read(file), file).toMatch(/landingLinks\.templates\(locale\)/)
-    expect(read(FILES[0])).toContain('{ href: landingLinks.templates(locale), label: t("templates") }')
-  })
-
-  const LANDING_SNIPPET = `
-    const { blocksLink } = await import("./lib/pro-install-page.ts")
-    const { landingLinks } = await import("./app/[locale]/(home)/_components/links.ts")
-    const on = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
-    console.log(JSON.stringify(["en", "ar"].map((l) => ({ blocks: blocksLink(l, on), templates: landingLinks.templates(l) }))))
-  `
-
-  test("switch off: Blocks and Templates both open Coming soon, as today", () => {
-    for (const value of [undefined, "", "0", "true"]) {
-      expect(withSwitch(value, LANDING_SNIPPET)).toEqual([
-        { blocks: "/en/coming-soon/", templates: "/en/coming-soon/" },
-        { blocks: "/ar/coming-soon/", templates: "/ar/coming-soon/" },
-      ])
-    }
-  })
-
-  test("switch on: Blocks opens the Install blocks page, Templates stays on Coming soon", () => {
-    expect(withSwitch("1", LANDING_SNIPPET)).toEqual([
-      { blocks: "/en/docs/blocks/install/", templates: "/en/coming-soon/" },
-      { blocks: "/ar/docs/blocks/install/", templates: "/ar/coming-soon/" },
-    ])
-  })
-
-  // The Pro section of the home page: the 14 block cards and "Browse all
-  // blocks" all go through landingLinks.blocks, so they follow the switch too.
-  // The template rail keeps landingLinks.templates.
-  test("the Pro section's block links go through landingLinks.blocks, which follows the switch", () => {
-    const links = read("app/[locale]/(home)/_components/links.ts")
-    expect(links).toContain('blocks: (locale: string) => blocksLink(locale, process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1")')
-    const showcase = read("app/[locale]/(home)/_components/pro-showcase.tsx")
-    // The cards go through cardHref (the 11 with a family take landingLinks.blocks,
-    // the 5 without one their own Coming soon page); "Browse all blocks" takes it directly.
-    expect(showcase.match(/href=\{landingLinks\.blocks\(locale\)\}/g)).toHaveLength(1)
-    expect(showcase).toContain("href={cardHref(key, locale)}")
-    expect(showcase).toContain(": landingLinks.blocks(locale)")
-    expect(showcase).toMatch(/<Link href=\{landingLinks\.blocks\(locale\)\}>\s*\{t\("all"\)\}/)
-    expect(read("app/[locale]/(home)/_components/pro-template-rail.tsx")).not.toContain("landingLinks.blocks")
-  })
-
-  const SHOWCASE_SNIPPET = `
-    const { landingLinks } = await import("./app/[locale]/(home)/_components/links.ts")
-    console.log(JSON.stringify(["en", "ar"].map((l) => ({ blocks: landingLinks.blocks(l), templates: landingLinks.templates(l), pro: landingLinks.pro(l), team: landingLinks.team(l) }))))
-  `
-
-  test("switch off: landingLinks.blocks is Coming soon, as today", () => {
-    for (const value of [undefined, "", "0", "true"]) {
-      expect(withSwitch(value, SHOWCASE_SNIPPET)).toEqual(
+  test("switch off (whatever the Pro switch): Blocks and Templates open Coming soon; Pro and Team always do", () => {
+    for (const [free, pro] of [[undefined, undefined], ["0", "1"], ["true", undefined]]) {
+      expect(withSwitches(free, pro, LINKS_SNIPPET), `${free} ${pro}`).toEqual(
         ["en", "ar"].map((l) => ({ blocks: `/${l}/coming-soon/`, templates: `/${l}/coming-soon/`, pro: `/${l}/coming-soon/`, team: `/${l}/coming-soon/` })),
       )
     }
   })
 
-  test("switch on: landingLinks.blocks is the Install blocks page; templates, pro and team stay on Coming soon", () => {
-    expect(withSwitch("1", SHOWCASE_SNIPPET)).toEqual(
-      ["en", "ar"].map((l) => ({ blocks: `/${l}/docs/blocks/install/`, templates: `/${l}/coming-soon/`, pro: `/${l}/coming-soon/`, team: `/${l}/coming-soon/` })),
-    )
+  test("switch on (with or without the Pro switch): the Free blocks page and the templates page; Pro and Team stay on Coming soon", () => {
+    for (const pro of [undefined, "1"]) {
+      expect(withSwitches("1", pro, LINKS_SNIPPET), String(pro)).toEqual(
+        ["en", "ar"].map((l) => ({ blocks: `/${l}/docs/free-blocks/`, templates: `/${l}/docs/templates/`, pro: `/${l}/coming-soon/`, team: `/${l}/coming-soon/` })),
+      )
+    }
+  })
+
+  test("the docs header uses both, in the bar and the phone menu, written inline", () => {
+    const header = read("components/site-header.tsx")
+    expect(header).toContain('const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")')
+    expect(header).toContain('const templatesHref = templatesLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")')
+    expect(header.match(/href=\{blocksHref\}/g)).toHaveLength(1)
+    expect(header.match(/href=\{templatesHref\}/g)).toHaveLength(1)
+    expect(header).toContain('{ href: blocksHref, label: t("blocks") }')
+    expect(header).toContain('{ href: templatesHref, label: t("templates") }')
+    expect(header).not.toContain('p("/coming-soon/")')
+  })
+
+  test("the home page's header and footer use blocksLink inline, and landingLinks.templates", () => {
+    for (const file of ["app/[locale]/(home)/_components/landing-nav.tsx", "app/[locale]/(home)/_components/landing-footer.tsx"]) {
+      const source = read(file)
+      expect(source, file).toContain('const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")')
+      expect(source, file).toMatch(/href=\{blocksHref\}/)
+      expect(source, file).toMatch(/landingLinks\.templates\(locale\)/)
+    }
+    const links = read("app/[locale]/(home)/_components/links.ts")
+    expect(links).toContain('blocks: (locale: string) => blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")')
+    expect(links).toContain('templates: (locale: string) => templatesLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")')
+  })
+
+  test('"Browse all blocks" goes through landingLinks.blocks; the rail\'s "See all templates" through landingLinks.templates', () => {
+    const showcase = read("app/[locale]/(home)/_components/pro-showcase.tsx")
+    expect(showcase).toMatch(/<Link href=\{landingLinks\.blocks\(locale\)\}>\s*\{t\("all"\)\}/)
+    expect(showcase.match(/landingLinks\.blocks\(/g)).toHaveLength(1)
+    const rail = read("app/[locale]/(home)/_components/pro-template-rail.tsx")
+    expect(rail).toContain('<Link href={landingLinks.templates(locale)}>{t("all")}</Link>')
+    expect(rail).not.toContain("landingLinks.blocks")
   })
 })
 

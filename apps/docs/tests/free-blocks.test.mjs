@@ -81,10 +81,17 @@ describe("Free blocks: the switch", () => {
   test("on: the Free blocks page and Mahaam's, in both languages, with the Pro switch off", () => {
     const out = withSwitches("1", undefined, ROUTES)
     expect(out.free).toEqual([{ path: "/docs/free-blocks/", h1: "Free blocks", ar: "الكتل المجانية" }])
-    expect(out.templates).toEqual(["/docs/templates/mahaam/"])
+    // The templates page (every template) and Mahaam's.
+    expect(out.templates).toEqual(["/docs/templates/", "/docs/templates/mahaam/"])
     expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/free-blocks/")
     expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/templates/mahaam/")
-    expect(out.routes.some((route) => route.startsWith("/docs/blocks/"))).toBe(false)
+    expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/templates/")
+    // The family pages of the families with free Types (all but Video Call), free Types only; no Install blocks page.
+    const families = out.routes.filter((route) => route.startsWith("/docs/blocks/"))
+    expect(families).toHaveLength(16)
+    expect(families).not.toContain("/docs/blocks/install/")
+    expect(families).not.toContain("/docs/blocks/video-call/")
+    expect(families).toContain("/docs/blocks/hero/")
   })
 
   test("with both on, the Pro template pages leave Mahaam to its own page", () => {
@@ -207,5 +214,33 @@ describe("Free blocks: the Pro family pages' search description", () => {
     expect(out.hero[1]).toEndWith("على سطح المكتب والجهاز اللوحي والهاتف. بعضها مجاني، والباقي جزء من فاصلة Pro.")
     expect(out.videoCall[0]).toEndWith("at desktop, tablet and phone width. Part of Fasla Pro.")
     expect(out.videoCall[1]).toEndWith("على سطح المكتب والجهاز اللوحي والهاتف. جزء من فاصلة Pro.")
+  })
+})
+
+// Her decision of 2026-11-30: "See all templates" opens the page that already
+// collected the templates (branch feat/template-mahaam, 2026-11-09), brought
+// back with the five on their way.
+describe("Templates page", () => {
+  const page = read("app/[locale]/docs/templates/page.free.tsx")
+
+  test("is built with the Free blocks switch and lists every template, the free one first", async () => {
+    const { GALLERY_TEMPLATES } = await import("../lib/pro-gallery.ts")
+    expect(page).toContain("const ORDER = [...GALLERY_TEMPLATES.filter((template) => template.free), ...GALLERY_TEMPLATES.filter((template) => !template.free)]")
+    expect(GALLERY_TEMPLATES).toHaveLength(6)
+    expect(GALLERY_TEMPLATES.filter((template) => template.free).map((template) => template.path)).toEqual(["/docs/templates/mahaam/"])
+  })
+
+  test("links Mahaam always, a Pro template only with the Pro switch, and has a picture for each", () => {
+    expect(page).toContain('const href = template.free || pro ? `/${locale}${template.path}` : null')
+    expect(page).toContain('const pro = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"')
+    for (const key of ["rihla", "qahwahouse", "sanad", "dar", "mahaam", "majalla"]) expect(page).toMatch(new RegExp(`${key}: "0\\d"`))
+  })
+
+  test("has its text in both languages", () => {
+    const en = JSON.parse(read("messages/en.json")).docs.templates
+    const ar = JSON.parse(read("messages/ar.json")).docs.templates
+    expect(Object.keys(ar).sort()).toEqual(Object.keys(en).sort())
+    expect(en.title).toBe("Templates")
+    expect(ar.title).toBe("القوالب")
   })
 })

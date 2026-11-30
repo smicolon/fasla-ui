@@ -9,14 +9,15 @@ const check = readFileSync(path.join(root, "scripts/check-free-only.mjs"), "utf8
 // The free-only check refuses every path the Pro blocks and templates used,
 // apart from the Blocks and Templates sections' three switched page files.
 describe("free-only check: the Blocks and Templates sections' own pages", () => {
-  test("allows exactly the Install blocks page, the gallery page and the template page", () => {
+  test("allows exactly the Install blocks page, the family page, the Pro template page, Mahaam's page and the templates page", () => {
     const set = /const PRO_SECTION_PAGES = new Set\(\[([\s\S]*?)\]\)/.exec(check)?.[1] ?? ""
     const entries = [...set.matchAll(/"([^"]+)"/g)].map((match) => match[1])
     expect(entries).toEqual([
       "apps/docs/app/[locale]/docs/blocks/install/page.pro.tsx",
-      "apps/docs/app/[locale]/docs/blocks/[family]/page.pro.tsx",
+      "apps/docs/app/[locale]/docs/blocks/[family]/page.gallery.tsx",
       "apps/docs/app/[locale]/docs/templates/[template]/page.pro.tsx",
       "apps/docs/app/[locale]/docs/templates/mahaam/page.free.tsx",
+      "apps/docs/app/[locale]/docs/templates/page.free.tsx",
     ])
   })
 
