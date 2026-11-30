@@ -225,3 +225,16 @@ describe("Home page: plan cards and FAQ", () => {
     expect(en.items.map((item) => item.q)).toContain("Is there a Figma file?")
   })
 })
+
+// Round 3: with the Free blocks switch the template rail stops saying Mahaam is
+// coming soon. A proposal, pending her approval.
+describe("Template rail: its words with the Free blocks switch", () => {
+  test("say Mahaam is free today and the other five are on their way, in both languages", () => {
+    const en = JSON.parse(readFileSync(path.join(docsRoot, "messages/en.json"), "utf8")).landing.templates
+    const ar = JSON.parse(readFileSync(path.join(docsRoot, "messages/ar.json"), "utf8")).landing.templates
+    expect(en.ledeFree).toContain("Mahaam is free today")
+    expect(ar.ledeFree).toContain("قالب مهام مجاني اليوم")
+    for (const text of [en.titleFree, en.ledeFree, ar.titleFree, ar.ledeFree]) expect(text).not.toMatch(/coming soon|قريبًا/i)
+    expect(showcase).toContain('process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? (')
+  })
+})

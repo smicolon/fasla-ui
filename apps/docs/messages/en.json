@@ -3278,6 +3278,8 @@
     "templates": {
       "title": "Templates, on their way.",
       "lede": "Complete bilingual sites built from Fasla blocks. The first one, Mahaam, is coming soon.",
+      "titleFree": "Templates, starting with Mahaam.",
+      "ledeFree": "Complete bilingual sites built from Fasla blocks. Mahaam is free today; the other five are on their way.",
       "all": "See all templates",
       "prev": "Previous templates",
       "next": "Next templates",
