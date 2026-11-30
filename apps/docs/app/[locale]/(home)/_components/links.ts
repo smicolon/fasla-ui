@@ -35,8 +35,8 @@ export const CARD_FAMILY_PAGES = {
 
 /**
  * The Pro section cards with a family only in Figma, no code: card key → its
- * address. With the Pro switch that is its family page (/docs/blocks/<item>/,
- * Coming soon); without it, its own Coming soon page (/coming-soon/<item>/).
+ * own Coming soon page (/coming-soon/<item>/, with the waitlist form), in every
+ * switch state. Their Figma-only family pages stay in the code, unlinked.
  */
 export const CARD_FIGMA_PAGES = {
   ban: "banners",
@@ -56,32 +56,25 @@ export type Switches = { free: boolean; pro: boolean }
  * Where a Pro section card goes (every card is in exactly one of the three
  * lists above):
  * - a family in code: its family page with either switch on, else Coming soon;
- * - a family only in Figma: its family page with the Pro switch, else its own
- *   Coming soon page;
- * - no family: its own Coming soon page.
+ * - a family only in Figma, or no family: its own Coming soon page, always.
  */
 export function cardLink(locale: string, key: string, { free, pro }: Switches): string {
   if (key in CARD_FAMILY_PAGES) {
     const path = CARD_FAMILY_PAGES[key as keyof typeof CARD_FAMILY_PAGES]
     return pro || (free && freeCount(familyKey(path)) > 0) ? `/${locale}${path}` : comingSoon(locale)
   }
-  if (key in CARD_FIGMA_PAGES) {
-    const item = CARD_FIGMA_PAGES[key as keyof typeof CARD_FIGMA_PAGES]
-    return pro ? `/${locale}/docs/blocks/${item}/` : `/${locale}/coming-soon/${item}/`
-  }
-  if (key in CARD_SOON_PAGES) return `/${locale}/coming-soon/${CARD_SOON_PAGES[key as keyof typeof CARD_SOON_PAGES]}/`
+  if (key in CARD_SOON_ITEMS) return `/${locale}/coming-soon/${CARD_SOON_ITEMS[key as keyof typeof CARD_SOON_ITEMS]}/`
   return comingSoon(locale)
 }
 
 /**
  * Where a template card goes: the free template (Mahaam) to its page with the
- * Free blocks switch, a Pro template to its page with the Pro switch, else the
- * Coming soon page.
+ * Free blocks switch; every other one, and Mahaam with the switch off, to the
+ * Coming soon page. The Pro templates' own pages stay in the code, unlinked.
  */
-export function templateCardLink(locale: string, key: string, { free, pro }: Switches): string {
+export function templateCardLink(locale: string, key: string, { free }: Switches): string {
   const template = GALLERY_TEMPLATES.find((entry) => familyKey(entry.path) === key)
-  if (!template) return comingSoon(locale)
-  return (template.free ? free : pro) ? `/${locale}${template.path}` : comingSoon(locale)
+  return template?.free && free ? `/${locale}${template.path}` : comingSoon(locale)
 }
 
 /** A template rail card's page (lib/pro-gallery.ts GALLERY_TEMPLATES): its key is the page's. */

@@ -10,7 +10,8 @@ import type { Locale } from "@/i18n/routing"
  * The templates page: every template, the free one (Mahaam) first with a link
  * to its page, then the five on their way. Its layout comes from the first
  * templates index (branch feat/template-mahaam, 2026-11-09); the pictures are
- * the home page's template rail's. The file is `page.free.tsx`, so it is built
+ * the home page's template rail's. Only Mahaam has a button; the five on their
+ * way have none, in every state. The file is `page.free.tsx`, so it is built
  * only with the Free blocks switch (next.config.mjs); the home page's "See all
  * templates" and the header's Templates link open it.
  */
@@ -42,7 +43,6 @@ export default async function TemplatesPage({ params }: { params: Promise<{ loca
   setRequestLocale(locale)
   const t = await getTranslations("docs.templates")
   const items = await getTranslations("landing.templates.items")
-  const pro = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
 
   return (
     <div className="space-y-8">
@@ -55,8 +55,8 @@ export default async function TemplatesPage({ params }: { params: Promise<{ loca
         {ORDER.map((template) => {
           const key = familyKey(template.path)
           const name = items(`${key}.name`)
-          // The free template's page is built with this one; a Pro template's only with the Pro switch.
-          const href = template.free || pro ? `/${locale}${template.path}` : null
+          // Only the free template has a page to open; the others are on their way (their pages stay unlinked).
+          const href = template.free ? `/${locale}${template.path}` : null
           const picture = `/landing/pro/templates-${PICTURES[key]}-${locale === "ar" ? "ar" : "en"}`
           return (
             <li key={key} className="[container-type:inline-size]">

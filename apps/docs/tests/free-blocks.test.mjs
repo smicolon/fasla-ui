@@ -231,9 +231,9 @@ describe("Templates page", () => {
     expect(GALLERY_TEMPLATES.filter((template) => template.free).map((template) => template.path)).toEqual(["/docs/templates/mahaam/"])
   })
 
-  test("links Mahaam always, a Pro template only with the Pro switch, and has a picture for each", () => {
-    expect(page).toContain('const href = template.free || pro ? `/${locale}${template.path}` : null')
-    expect(page).toContain('const pro = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"')
+  test("links Mahaam only (the five have no button in any state), and has a picture for each", () => {
+    expect(page).toContain("const href = template.free ? `/${locale}${template.path}` : null")
+    expect(page).not.toContain("NEXT_PUBLIC_PRO_INSTALL_PAGE")
     for (const key of ["rihla", "qahwahouse", "sanad", "dar", "mahaam", "majalla"]) expect(page).toMatch(new RegExp(`${key}: "0\\d"`))
   })
 

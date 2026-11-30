@@ -89,10 +89,11 @@ describe("Pro showcase: each block card opens its own page", () => {
     expect(cardLink("en", "hero", OFF)).toBe("/en/coming-soon/")
   })
 
-  test("a Figma-only card: its family page with the Pro switch, else its own Coming soon page", () => {
-    expect(cardLink("en", "ban", OFF)).toBe("/en/coming-soon/banners/")
-    expect(cardLink("ar", "price", FREE)).toBe("/ar/coming-soon/billing-payments/")
-    expect(cardLink("en", "price", BOTH)).toBe("/en/docs/blocks/billing-payments/")
+  test("a card without code: its own Coming soon page in every state (round 3)", () => {
+    for (const state of [OFF, FREE, BOTH]) {
+      for (const [key, item] of Object.entries(CARD_SOON_ITEMS)) expect(cardLink("en", key, state), key).toBe(`/en/coming-soon/${item}/`)
+    }
+    expect(cardLink("ar", "price", BOTH)).toBe("/ar/coming-soon/billing-payments/")
   })
 
   test("a card with no family: its own Coming soon page in every state", () => {
@@ -113,7 +114,7 @@ describe("Pro showcase: each block card opens its own page", () => {
     )
   })
 
-  test("a template card: Mahaam's page with the Free blocks switch, a Pro template's with the Pro switch", () => {
+  test("a template card: Mahaam's page with the Free blocks switch; the five others Coming soon in every state", () => {
     const keys = [...rail.matchAll(/\["([a-z]+)", \d+\]/g)].map((m) => m[1])
     expect(keys.sort()).toEqual(GALLERY_TEMPLATES.map((template) => template.path.split("/").at(-2)).sort())
     expect(rail).toContain("href={landingLinks.templateCard(locale, key)}")
@@ -121,7 +122,7 @@ describe("Pro showcase: each block card opens its own page", () => {
     expect(templateCardLink("en", "mahaam", FREE)).toBe("/en/docs/templates/mahaam/")
     expect(templateCardLink("en", "mahaam", OFF)).toBe("/en/coming-soon/")
     expect(templateCardLink("ar", "rihla", FREE)).toBe("/ar/coming-soon/")
-    expect(templateCardLink("ar", "rihla", BOTH)).toBe("/ar/docs/templates/rihla/")
+    for (const key of ["rihla", "qahwahouse", "sanad", "dar", "majalla"]) expect(templateCardLink("ar", key, BOTH), key).toBe("/ar/coming-soon/")
   })
 })
 
