@@ -1,4 +1,4 @@
-import { existsSync, renameSync, rmSync } from "node:fs"
+import { copyFileSync, existsSync, renameSync, rmSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -23,3 +23,10 @@ for (const locale of locales) {
   rmSync(path.join(outputDirectory, locale, "404"), { recursive: true, force: true })
   console.log(`Exported ${path.relative(outputDirectory, target)}`)
 }
+
+// The root 404.html (a missing path outside /en/ and /ar/) is the English
+// page, which carries the Arabic message too. It replaces the bare one Next
+// writes from app/not-found.tsx, with its folder copy.
+copyFileSync(path.join(outputDirectory, "en", "404.html"), path.join(outputDirectory, "404.html"))
+rmSync(path.join(outputDirectory, "404"), { recursive: true, force: true })
+console.log("Exported 404.html (the English page)")

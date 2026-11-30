@@ -107,3 +107,33 @@ describe("No link to GitHub Discussions", () => {
     }
   })
 })
+
+// Her decision of 2026-11-30 (round 3): a branded 404 page, the home page's
+// header and footer with a short message in both languages, served as
+// {locale}/404.html and as the root 404.html.
+describe("404 page", () => {
+  const page = read("app/[locale]/(home)/404/page.tsx")
+
+  test("has the home page's header and footer, the message, and links to home and the docs", () => {
+    expect(page).toContain("<LandingNav />")
+    expect(page).toContain("<LandingFooter />")
+    expect(page).toContain("href={`/${locale}/`}")
+    expect(page).toContain("href={`/${locale}/docs/`}")
+    // The same message in the other language.
+    expect(page).toContain('const other = locale === "ar" ? "en" : "ar"')
+    expect(page).toContain("robots: { index: false, follow: true }")
+  })
+
+  test("the export writes {locale}/404.html and copies the English page to the root 404.html", () => {
+    const script = read("scripts/export-404.mjs")
+    expect(script).toContain('copyFileSync(path.join(outputDirectory, "en", "404.html"), path.join(outputDirectory, "404.html"))')
+    expect(read("package.json")).toContain("next build && node scripts/export-404.mjs")
+  })
+
+  test("its words exist in both languages", () => {
+    for (const file of ["messages/en.json", "messages/ar.json"]) {
+      const notFound = JSON.parse(read(file)).notFound
+      for (const key of ["title", "description", "home", "docs"]) expect(typeof notFound[key], `${file} ${key}`).toBe("string")
+    }
+  })
+})
