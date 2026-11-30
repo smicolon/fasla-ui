@@ -41,8 +41,12 @@ describe("CLI help", () => {
     const items: { categories: string[] }[] = JSON.parse(readFileSync(REGISTRY, "utf8")).items
     const effects = items.filter((item) => item.categories.includes("effects")).length
     const blocks = items.filter((item) => (item as { type?: string }).type === "registry:block").length
+    // The Fasla logo and the social icons are brand assets, not components: 40 components, as the docs say.
+    const brandAssets = items.filter((item) => ["fasla-logo", "social-icons"].includes((item as { name?: string }).name ?? "")).length
+    const primitives = items.length - effects - blocks - brandAssets
+    expect(brandAssets).toBe(2)
     expect(createProgram().description()).toBe(
-      `CLI for installing the ${items.length} free Fasla UI items: ${items.length - effects - blocks} UI primitives, ${effects} effects and ${blocks} blocks`
+      `CLI for installing the ${items.length} free Fasla UI items: ${primitives + effects} components (${primitives} UI primitives and ${effects} effects), the Fasla logo, the social icons and ${blocks} blocks`
     )
   })
 })
