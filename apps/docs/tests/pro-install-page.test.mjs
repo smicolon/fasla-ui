@@ -110,7 +110,7 @@ describe("Install blocks page: the launch-day switch", () => {
     const sidebar = read("components/docs-sidebar.tsx")
     expect(sidebar).toContain('title: t("blocks"),')
     // Install blocks comes only with the Pro routes; with the Free blocks switch alone, the family pages.
-    expect(sidebar).toContain("items: (blocksRoutes.length === 0 ? freeFamilyPageRoutes : withFreeBlocks(proBlocks)).map((route) => ({")
+    expect(sidebar).toContain("items: (blocksRoutes.length === 0 ? freeFamilyPageRoutes : withNavbar(proBlocks)).map((route) => ({")
   })
 
   test("the page's text never ships to the browser: the layout drops it from the client messages", async () => {
@@ -222,7 +222,8 @@ const LINKS_SNIPPET = `
 describe("Blocks and Templates links: the Free blocks switch", () => {
   test("blocksLink and templatesLink take the state as an argument", async () => {
     const { blocksLink, templatesLink } = await import("../lib/pro-install-page.ts")
-    expect(blocksLink("en", true)).toBe("/en/docs/free-blocks/")
+    // Round 7: the first block page, Navbar's family page, as Components opens the first component page.
+    expect(blocksLink("en", true)).toBe("/en/docs/blocks/navbar/")
     expect(blocksLink("ar", false)).toBe("/ar/coming-soon/")
     expect(templatesLink("ar", true)).toBe("/ar/docs/templates/")
     expect(templatesLink("en", false)).toBe("/en/coming-soon/")
@@ -236,10 +237,10 @@ describe("Blocks and Templates links: the Free blocks switch", () => {
     }
   })
 
-  test("switch on (with or without the Pro switch): the Free blocks page and the templates page; Pro and Team stay on Coming soon", () => {
+  test("switch on (with or without the Pro switch): Navbar's family page and the templates page; Pro and Team stay on Coming soon", () => {
     for (const pro of [undefined, "1"]) {
       expect(withSwitches("1", pro, LINKS_SNIPPET), String(pro)).toEqual(
-        ["en", "ar"].map((l) => ({ blocks: `/${l}/docs/free-blocks/`, templates: `/${l}/docs/templates/`, pro: `/${l}/coming-soon/`, team: `/${l}/coming-soon/` })),
+        ["en", "ar"].map((l) => ({ blocks: `/${l}/docs/blocks/navbar/`, templates: `/${l}/docs/templates/`, pro: `/${l}/coming-soon/`, team: `/${l}/coming-soon/` })),
       )
     }
   })

@@ -1,8 +1,6 @@
 import Link from "next/link"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { Badge } from "@fasla-ui/ui/badge/badge"
 import { Button } from "@fasla-ui/ui/button/button"
-import { GALLERY_TEMPLATES, familyKey } from "@/lib/pro-gallery"
 import { metadataForRoute } from "@/lib/seo-routes"
 import type { Locale } from "@/i18n/routing"
 
@@ -12,10 +10,10 @@ import type { Locale } from "@/i18n/routing"
  * its three tags, title, description and "View template", and two large
  * pictures of the real template under them (Hero, Features). Its code is
  * reused here as it was; the data that lived in lib/templates.ts sits in this
- * file (that path is reserved for Pro code). Under it, the five templates on
- * their way, in the same card, each with its picture from the home page's rail,
- * a "Soon" badge and a link to Coming soon. `data-docs-wide` gives the page the
- * whole width, without the "On this page" column (globals.css).
+ * file (that path is reserved for Pro code). Only Mahaam is listed: the five
+ * on their way have no card here and their own pages stay unlinked.
+ * `data-docs-wide` gives the page the whole width, without the "On this page"
+ * column (globals.css).
  * The file is `page.free.tsx`, built with the Free blocks switch.
  */
 
@@ -28,18 +26,6 @@ const MAHAAM_THUMBS = [
   { key: "features", src: "/landing/templates/mahaam-features.webp" },
 ] as const
 
-/** Each template's picture on the home page's rail (public/landing/pro/templates-NN-<locale>-<theme>.webp). */
-const RAIL_PICTURES: Record<string, string> = {
-  rihla: "01",
-  qahwahouse: "02",
-  sanad: "03",
-  dar: "04",
-  majalla: "06",
-}
-
-/** The five on their way, in the home page's order. */
-const SOON = GALLERY_TEMPLATES.filter((template) => !template.free)
-
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   return metadataForRoute("/docs/templates/", locale as Locale)
@@ -50,7 +36,6 @@ export default async function TemplatesPage({ params }: { params: Promise<{ loca
   // Static export: pin the locale or next-intl reads headers().
   setRequestLocale(locale)
   const t = await getTranslations("docs.templates")
-  const items = await getTranslations("landing.templates.items")
 
   const tags = (
     <ul aria-label={t("tags")} className="flex flex-wrap gap-2">
@@ -109,46 +94,6 @@ export default async function TemplatesPage({ params }: { params: Promise<{ loca
           </div>
         </li>
 
-        {/* The five on their way: the same card, one picture from the home page's rail, Soon, and Coming soon. */}
-        {SOON.map((template) => {
-          const key = familyKey(template.path)
-          const name = items(`${key}.name`)
-          const picture = `/landing/pro/templates-${RAIL_PICTURES[key]}-${locale === "ar" ? "ar" : "en"}`
-          return (
-            <li key={key} className="[container-type:inline-size]">
-              <div className="flex flex-col gap-6 rounded-2xl border bg-card p-4 [@container(min-width:40rem)]:p-6">
-                <div className="flex flex-col gap-4 [@container(min-width:40rem)]:flex-row [@container(min-width:40rem)]:items-end [@container(min-width:40rem)]:justify-between [@container(min-width:40rem)]:gap-8">
-                  <div className="flex min-w-0 flex-col gap-4">
-                    {tags}
-                    <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <h2 className="text-2xl font-semibold">{name}</h2>
-                        <Badge variant="soft" tone="primary" size="sm">
-                          {t("soon")}
-                        </Badge>
-                      </div>
-                      <p className="text-sm text-muted-foreground">{items(`${key}.kind`)}</p>
-                    </div>
-                  </div>
-                  <Button asChild variant="outline" className="w-fit shrink-0">
-                    <Link href={`/${locale}/coming-soon/`}>
-                      {t("notify")}
-                      <span className="sr-only"> {name}</span>
-                    </Link>
-                  </Button>
-                </div>
-
-                <div className="relative aspect-[3/1] overflow-hidden rounded-lg border bg-muted">
-                  {/* Static export: plain pictures, the top of the template's page, in the page's theme. */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${picture}-light.webp`} alt="" width={582} height={388} loading="lazy" decoding="async" className="absolute inset-x-0 top-0 h-auto w-full dark:hidden" />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${picture}-dark.webp`} alt="" width={582} height={388} loading="lazy" decoding="async" className="absolute inset-x-0 top-0 hidden h-auto w-full dark:block" />
-                </div>
-              </div>
-            </li>
-          )
-        })}
       </ul>
     </div>
   )

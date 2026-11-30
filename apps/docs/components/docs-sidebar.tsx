@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { Badge } from "@fasla-ui/ui/badge/badge"
 import { cn } from "@/lib/utils"
-import { blocksRoutes, componentRouteGroups, freeFamilyPageRoutes, freeRoutes, routeText } from "@/lib/seo-routes"
+import { blocksRoutes, componentRouteGroups, freeFamilyPageRoutes, routeText } from "@/lib/seo-routes"
 import { docsSection } from "@/lib/docs-sections"
 import { GALLERY_TEMPLATES, NAVBAR_PATH, TEMPLATES_INDEX_PATH, previewBase, sidebarShowsBlocksPath } from "@/lib/pro-gallery"
 import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
@@ -62,17 +62,18 @@ function useProBlocksLinks() {
 }
 
 /**
- * The Blocks section's links with the Pro switch: Install blocks, then the Free
- * blocks page, then Navbar's family page (free in full, so not a Pro route),
- * then the live families.
+ * The Blocks section's links with the Pro switch: Install blocks, then
+ * Navbar's family page (free in full, so not a Pro route), then the live
+ * families. The Free blocks page has no item: it is linked from nowhere until
+ * the Pro blocks are out.
  */
-function withFreeBlocks<T extends { path: string }>(links: T[]): (T | (typeof freeRoutes)[number] | (typeof freeFamilyPageRoutes)[number])[] {
+function withNavbar<T extends { path: string }>(links: T[]): (T | (typeof freeFamilyPageRoutes)[number])[] {
   const at = links.findIndex((route) => route.path === PRO_INSTALL_PATH) + 1
   const navbar = freeFamilyPageRoutes.filter((route) => route.path === NAVBAR_PATH)
-  return [...links.slice(0, at), ...freeRoutes, ...navbar, ...links.slice(at)]
+  return [...links.slice(0, at), ...navbar, ...links.slice(at)]
 }
 
-type NavItem = { path: string; title: React.ReactNode; badge?: "free" | "soon"; external?: boolean }
+type NavItem = { path: string; title: React.ReactNode; badge?: "free" }
 type NavGroup = { title: string; items: NavItem[] }
 
 /**
@@ -123,7 +124,7 @@ function DocsNav() {
               title: t("blocks"),
               // With the Free blocks switch alone (no Pro routes): one item per
               // family page, Navbar first. With the Pro switch: as before.
-              items: (blocksRoutes.length === 0 ? freeFamilyPageRoutes : withFreeBlocks(proBlocks)).map((route) => ({
+              items: (blocksRoutes.length === 0 ? freeFamilyPageRoutes : withNavbar(proBlocks)).map((route) => ({
                 path: route.path,
                 title: routeText(route, locale).h1,
               })),
@@ -133,14 +134,11 @@ function DocsNav() {
           ? [
               {
                 title: t("templates"),
-                // The templates page, then Mahaam, then the five on their way: their own pages stay unlinked.
+                // The templates page, then Mahaam: the five on their way are not listed (their pages stay unlinked).
                 items: [
                   { path: TEMPLATES_INDEX_PATH, title: t("allTemplates") },
-                  ...[...GALLERY_TEMPLATES.filter((template) => template.free), ...GALLERY_TEMPLATES.filter((template) => !template.free)].map(
-                    (template): NavItem =>
-                      template.free
-                        ? { path: template.path, title: locale === "ar" ? template.ar : template.name, badge: "free" }
-                        : { path: "/coming-soon/", title: locale === "ar" ? template.ar : template.name, badge: "soon", external: true },
+                  ...GALLERY_TEMPLATES.filter((template) => template.free).map(
+                    (template): NavItem => ({ path: template.path, title: locale === "ar" ? template.ar : template.name, badge: "free" }),
                   ),
                 ],
               },
@@ -163,7 +161,7 @@ function DocsNav() {
             <h4 className="text-sm font-semibold text-foreground">{group.title}</h4>
             <ul className="space-y-1">
               {group.items.map((item, index) => {
-                const active = !item.external && isActive(item.path)
+                const active = isActive(item.path)
                 return (
                   <li key={`${item.path}-${index}`}>
                     <Link
@@ -175,10 +173,6 @@ function DocsNav() {
                       {item.badge === "free" ? (
                         <Badge variant="soft" tone="success" size="sm">
                           {t("free")}
-                        </Badge>
-                      ) : item.badge === "soon" ? (
-                        <Badge variant="soft" tone="primary" size="sm">
-                          {t("soon")}
                         </Badge>
                       ) : null}
                     </Link>

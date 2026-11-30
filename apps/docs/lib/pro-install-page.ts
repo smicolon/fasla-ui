@@ -1,4 +1,4 @@
-import { FREE_BLOCKS_PATH } from "@/lib/free-blocks"
+import { NAVBAR_PATH } from "@/lib/pro-gallery"
 
 /**
  * The launch-day switch for the docs' Blocks section and its one page,
@@ -38,12 +38,15 @@ export function clientMessages<T extends Record<string, unknown>>(messages: T): 
 
 /**
  * Where the "Blocks" links go (the docs header, the home page's header and
- * footer, "Browse all blocks"): the Free blocks page once its switch is on,
- * else the Coming soon page. The caller passes the switch, written out as the
- * variable's own test, so the bundler sees a constant (see seo-routes.ts).
+ * footer, "Browse all blocks"): the first block page, Navbar's family page,
+ * once the Free blocks switch is on, as "Components" opens the first component
+ * page; else the Coming soon page. The Free blocks page (docs/free-blocks)
+ * is built but linked from nowhere until the Pro blocks are out. The caller
+ * passes the switch, written out as the variable's own test, so the bundler
+ * sees a constant (see seo-routes.ts).
  */
 export function blocksLink(locale: string, freeBlocksOn: boolean): string {
-  return `/${locale}${freeBlocksOn ? FREE_BLOCKS_PATH : "/coming-soon/"}`
+  return `/${locale}${freeBlocksOn ? NAVBAR_PATH : "/coming-soon/"}`
 }
 
 /**

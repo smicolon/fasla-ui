@@ -101,7 +101,6 @@
       "blocks": "Blocks",
       "templates": "Templates",
       "allTemplates": "All templates",
-      "soon": "Soon",
       "primitives": "UI primitives",
       "effects": "Effects",
       "introduction": "Introduction",
@@ -2983,9 +2982,7 @@
           "hero": "The Mahaam Hero: a headline beside a painting with a day planner on it.",
           "features": "The Mahaam Features: three cards on languages, hand-offs and recaps."
         }
-      },
-      "soon": "Soon",
-      "notify": "Notify me"
+      }
     },
     "freeBlocks": {
       "lead": "Blocks you can use for free, under the MIT license. Each one is live in English and Arabic, light and dark, at desktop, tablet and phone width, with its code and a one-line install.",

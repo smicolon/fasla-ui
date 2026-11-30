@@ -19,3 +19,43 @@
 /en/impressum/ /en/imprint/ 301
 /ar/impressum /ar/imprint/ 301
 /ar/impressum/ /ar/imprint/ 301
+
+# The families that exist only in Figma: their docs addresses open their own
+# Coming soon page (lib/pro-gallery.ts FIGMA_FAMILIES, coming-soon/[item]).
+# Kept in step by tests/pro-gallery.test.mjs.
+/:locale/docs/blocks/portfolio /:locale/coming-soon/portfolio/ 301
+/:locale/docs/blocks/portfolio/ /:locale/coming-soon/portfolio/ 301
+/:locale/docs/blocks/billing-payments /:locale/coming-soon/billing-payments/ 301
+/:locale/docs/blocks/billing-payments/ /:locale/coming-soon/billing-payments/ 301
+/:locale/docs/blocks/marquee /:locale/coming-soon/marquee/ 301
+/:locale/docs/blocks/marquee/ /:locale/coming-soon/marquee/ 301
+/:locale/docs/blocks/compare /:locale/coming-soon/compare/ 301
+/:locale/docs/blocks/compare/ /:locale/coming-soon/compare/ 301
+/:locale/docs/blocks/event /:locale/coming-soon/event/ 301
+/:locale/docs/blocks/event/ /:locale/coming-soon/event/ 301
+/:locale/docs/blocks/download /:locale/coming-soon/download/ 301
+/:locale/docs/blocks/download/ /:locale/coming-soon/download/ 301
+/:locale/docs/blocks/cookies /:locale/coming-soon/cookies/ 301
+/:locale/docs/blocks/cookies/ /:locale/coming-soon/cookies/ 301
+/:locale/docs/blocks/banners /:locale/coming-soon/banners/ 301
+/:locale/docs/blocks/banners/ /:locale/coming-soon/banners/ 301
+/:locale/docs/blocks/product-category /:locale/coming-soon/product-category/ 301
+/:locale/docs/blocks/product-category/ /:locale/coming-soon/product-category/ 301
+/:locale/docs/blocks/product-list /:locale/coming-soon/product-list/ 301
+/:locale/docs/blocks/product-list/ /:locale/coming-soon/product-list/ 301
+/:locale/docs/blocks/product-overview /:locale/coming-soon/product-overview/ 301
+/:locale/docs/blocks/product-overview/ /:locale/coming-soon/product-overview/ 301
+/:locale/docs/blocks/product-reviews /:locale/coming-soon/product-reviews/ 301
+/:locale/docs/blocks/product-reviews/ /:locale/coming-soon/product-reviews/ 301
+/:locale/docs/blocks/shopping-cart /:locale/coming-soon/shopping-cart/ 301
+/:locale/docs/blocks/shopping-cart/ /:locale/coming-soon/shopping-cart/ 301
+/:locale/docs/blocks/order-summary /:locale/coming-soon/order-summary/ 301
+/:locale/docs/blocks/order-summary/ /:locale/coming-soon/order-summary/ 301
+/:locale/docs/blocks/offers /:locale/coming-soon/offers/ 301
+/:locale/docs/blocks/offers/ /:locale/coming-soon/offers/ 301
+/:locale/docs/blocks/checkout /:locale/coming-soon/checkout/ 301
+/:locale/docs/blocks/checkout/ /:locale/coming-soon/checkout/ 301
+/:locale/docs/blocks/marketing-banners /:locale/coming-soon/marketing-banners/ 301
+/:locale/docs/blocks/marketing-banners/ /:locale/coming-soon/marketing-banners/ 301
+/:locale/docs/blocks/gift-cards /:locale/coming-soon/gift-cards/ 301
+/:locale/docs/blocks/gift-cards/ /:locale/coming-soon/gift-cards/ 301

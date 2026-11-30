@@ -138,7 +138,8 @@ describe("Pro showcase: the cards with their own Coming soon page", () => {
     expect(CARD_FIGMA_PAGES).toEqual({ ban: "banners", price: "billing-payments", checkout: "checkout", order: "order-summary", prod: "product-list" })
     expect(landingLinks.comingSoonItem("ar", "messages")).toBe("/ar/coming-soon/messages/")
     const page = read("app/[locale]/(home)/coming-soon/[item]/page.tsx")
-    expect(page).toContain("Object.values(CARD_SOON_ITEMS).map((item) => ({ item }))")
+    // Round 7: also one for each Figma-only family without a home card, where its docs address sends the reader.
+    expect(page).toContain("return [...Object.values(CARD_SOON_ITEMS), ...FIGMA_ITEMS.map((family) => familyKey(family.path))].map((item) => ({ item }))")
     expect(page).toContain("robots: { index: false, follow: true }")
   })
 

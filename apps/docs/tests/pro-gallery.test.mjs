@@ -153,7 +153,7 @@ describe("Pro gallery: the Blocks sidebar shows live families only", () => {
   test("the sidebar filters its Pro Blocks links with it", () => {
     const sidebar = read("components/docs-sidebar.tsx")
     expect(sidebar).toContain("return blocksRoutes.filter((route) => sidebarShowsBlocksPath(route.path, base, manifest))")
-    expect(sidebar).toContain("withFreeBlocks(proBlocks)")
+    expect(sidebar).toContain("withNavbar(proBlocks)")
   })
 })
 
@@ -185,15 +185,22 @@ describe("Sidebar by section", () => {
     expect(sidebar).toContain('{ title: t("installation"), path: "/docs/installation/" }')
   })
 
-  test("Templates: All templates, Mahaam with its Free badge, then the five on their way, which open Coming soon", () => {
+  // Round 7: the Templates list is the templates page and Mahaam only.
+  test("Templates: All templates, then Mahaam with its Free badge; the five on their way are not listed", () => {
     expect(sidebar).toContain('{ path: TEMPLATES_INDEX_PATH, title: t("allTemplates") },')
-    expect(sidebar).toContain("[...GALLERY_TEMPLATES.filter((template) => template.free), ...GALLERY_TEMPLATES.filter((template) => !template.free)]")
-    expect(sidebar).toContain('{ path: "/coming-soon/", title: locale === "ar" ? template.ar : template.name, badge: "soon", external: true }')
-    for (const [file, free, soon] of [["messages/en.json", "Free", "Soon"], ["messages/ar.json", "مجاني", "قريبًا"]]) {
+    expect(sidebar).toContain("...GALLERY_TEMPLATES.filter((template) => template.free).map(")
+    expect(sidebar).not.toContain("!template.free")
+    expect(sidebar).not.toContain('badge: "soon"')
+    for (const [file, all, free] of [["messages/en.json", "All templates", "Free"], ["messages/ar.json", "كل القوالب", "مجاني"]]) {
       const sidebarMessages = JSON.parse(read(file)).docs.sidebar
+      expect(sidebarMessages.allTemplates).toBe(all)
       expect(sidebarMessages.free).toBe(free)
-      expect(sidebarMessages.soon).toBe(soon)
     }
+  })
+
+  test("Blocks: no Free blocks item in any state (the page is linked from nowhere until the Pro blocks are out)", () => {
+    expect(sidebar).not.toContain("freeRoutes")
+    expect(sidebar).toContain("return [...links.slice(0, at), ...navbar, ...links.slice(at)]")
   })
 
   test("the phone's menu shows the same list (one DocsNav for both)", () => {
@@ -284,7 +291,7 @@ describe("Pro gallery: preview only", () => {
   })
 
   test("with the Free blocks switch alone a family page lists only the families with free Types, and shows only those", () => {
-    expect(read(PAGE)).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [...GALLERY_FAMILIES, ...FIGMA_FAMILIES] : FREE_GALLERY_FAMILIES')
+    expect(read(PAGE)).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [...GALLERY_FAMILIES, ...FIGMA_FAMILIES] : [...FREE_GALLERY_FAMILIES, ...FIGMA_FAMILIES]')
     expect(read(PAGE)).toContain("<BlockFamilyPage locale={locale} family={family} />")
     const body = read(FAMILY_PAGE)
     // Free in full (Navbar), or the Free blocks switch alone: the free Types only.
@@ -350,5 +357,39 @@ describe("Pro gallery: preview only", () => {
     const source = read(COMPONENT)
     expect(source).toContain("event.origin !== base || event.source !== frameRef.current?.contentWindow")
     expect(source).toContain("postMessage({ type: PREVIEW_MESSAGE.theme, theme: value }, base)")
+  })
+})
+
+// Round 7: the families that exist only in Figma have no docs page: each
+// address sends the reader to its own Coming soon page, in every state where
+// family pages are built, and at the edge (public/_redirects). None is in the
+// sitemap.
+describe("Figma-only family addresses", () => {
+  test("the family page is a redirect to /coming-soon/<key>/ for them, never indexed", () => {
+    const page = read(PAGE)
+    expect(page).toContain("const comingSoonPath = (locale: string, family: string) => `/${locale}/coming-soon/${family}/`")
+    expect(page).toContain("<meta httpEquiv=\"refresh\" content={`0;url=${comingSoonPath(locale, family)}`} />")
+    expect(page).toContain("robots: { index: false, follow: true },")
+  })
+
+  test("public/_redirects sends every one of the 18 to its Coming soon page, with and without the slash", () => {
+    const rules = read("public/_redirects").split("\n").filter((line) => line.startsWith("/:locale/docs/blocks/"))
+    const expected = FIGMA_FAMILIES.flatMap((family) => {
+      const key = family.path.split("/").at(-2)
+      return [`/:locale/docs/blocks/${key} /:locale/coming-soon/${key}/ 301`, `/:locale/docs/blocks/${key}/ /:locale/coming-soon/${key}/ 301`]
+    })
+    expect(FIGMA_FAMILIES).toHaveLength(18)
+    expect(rules).toEqual(expected)
+  })
+
+  test("each has its own Coming soon page, and none is in the sitemap", () => {
+    const env = { ...process.env, NODE_ENV: "production", NEXT_PUBLIC_FREE_BLOCKS: "1", NEXT_PUBLIC_PRO_INSTALL_PAGE: "1" }
+    const result = spawnSync("bun", ["-e", `
+      const { default: sitemap } = await import("./app/sitemap.ts")
+      console.log(JSON.stringify(sitemap().map((e) => e.url)))
+    `], { cwd: docsRoot, env, encoding: "utf8" })
+    const urls = JSON.parse(result.stdout.trim().split("\n").at(-1))
+    for (const family of FIGMA_FAMILIES) expect(urls.filter((url) => url.includes(family.path)), family.path).toEqual([])
+    expect(read("app/[locale]/(home)/coming-soon/[item]/page.tsx")).toContain("const FIGMA_ITEMS = FIGMA_FAMILIES.filter(")
   })
 })

@@ -83,7 +83,9 @@ describe("Free blocks: the switch", () => {
     expect(out.free).toEqual([{ path: "/docs/free-blocks/", h1: "Free blocks", ar: "الكتل المجانية" }])
     // The templates page (every template) and Mahaam's.
     expect(out.templates).toEqual(["/docs/templates/", "/docs/templates/mahaam/"])
-    expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/free-blocks/")
+    // Round 7: the Free blocks page is built (its route is in the catalogue) but out of the sitemap and linked from nowhere.
+    expect(out.routes).toContain("/docs/free-blocks/")
+    expect(out.sitemap.filter((url) => url.includes("/docs/free-blocks/"))).toEqual([])
     expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/templates/mahaam/")
     expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/templates/")
     // The family pages of the families with free Types (all but Video Call), Navbar included, free Types only; no Install blocks page.
@@ -103,11 +105,22 @@ describe("Free blocks: the switch", () => {
 })
 
 describe("Free blocks: the page and the sidebar", () => {
-  test("with the Pro switch the sidebar puts Free blocks, then Navbar, right after Install blocks", () => {
+  test("with the Pro switch the sidebar puts Navbar right after Install blocks, and no Free blocks item", () => {
     const sidebar = read("components/docs-sidebar.tsx")
     expect(sidebar).toContain("const at = links.findIndex((route) => route.path === PRO_INSTALL_PATH) + 1")
     expect(sidebar).toContain("const navbar = freeFamilyPageRoutes.filter((route) => route.path === NAVBAR_PATH)")
-    expect(sidebar).toContain("return [...links.slice(0, at), ...freeRoutes, ...navbar, ...links.slice(at)]")
+    expect(sidebar).toContain("return [...links.slice(0, at), ...navbar, ...links.slice(at)]")
+  })
+
+  // Round 7: nothing links to the Free blocks page until the Pro blocks are out.
+  test("no source links to the Free blocks page; it stays out of the sitemap with both switches too", () => {
+    const sources = ["components/site-header.tsx", "components/docs-sidebar.tsx", "app/[locale]/(home)/_components/links.ts", "app/[locale]/(home)/_components/landing-nav.tsx", "app/[locale]/(home)/_components/landing-footer.tsx", "app/[locale]/(home)/_components/pro-showcase.tsx", "components/block-family-page.tsx", "components/pro-gallery.tsx", "lib/pro-install-page.ts"]
+    for (const file of sources) {
+      expect(read(file), file).not.toContain("/docs/free-blocks/")
+      expect(read(file), file).not.toContain("FREE_BLOCKS_PATH")
+    }
+    const both = withSwitches("1", "1", ROUTES)
+    expect(both.sitemap.filter((url) => url.includes("/docs/free-blocks/"))).toEqual([])
   })
 
   test("with both switches the five placeholder template pages stay out of the sitemap", () => {
@@ -248,11 +261,10 @@ describe("Templates page", () => {
     expect(read("app/globals.css")).toContain("[data-docs-grid]:has([data-docs-wide])")
   })
 
-  test("the five on their way: the same card, Soon, one picture from the home rail, and Coming soon", () => {
-    expect(page).toContain("const SOON = GALLERY_TEMPLATES.filter((template) => !template.free)")
-    expect(page).toContain("<Link href={`/${locale}/coming-soon/`}>")
-    expect(page).not.toContain("NEXT_PUBLIC_PRO_INSTALL_PAGE")
-    for (const key of ["rihla", "qahwahouse", "sanad", "dar", "majalla"]) expect(page).toMatch(new RegExp(`${key}: "0\\d"`))
+  test("only Mahaam: no card for the five on their way (their pages stay unlinked)", () => {
+    expect(page).not.toContain("coming-soon")
+    expect(page).not.toContain("!template.free")
+    expect(page.match(/<h2 /g)).toHaveLength(1)
   })
 
   test("has its text in both languages", () => {
@@ -262,8 +274,8 @@ describe("Templates page", () => {
     expect(en.title).toBe("Templates")
     expect(ar.title).toBe("القوالب")
     expect(en.lead).toBe("Whole pages built from Fasla blocks and components, in English and Arabic, at three breakpoints.")
-    expect(en.soon).toBe("Soon")
-    expect(ar.soon).toBe("قريبًا")
+    expect(en).not.toHaveProperty("soon")
+    expect(en.mahaam.thumbs.hero).toBeString()
   })
 })
 

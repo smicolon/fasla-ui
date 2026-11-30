@@ -2,14 +2,21 @@ import type { MetadataRoute } from "next"
 import { routes, SITE_URL, localisedPath } from "@/lib/seo-routes"
 import { locales } from "@/i18n/routing"
 import { LEGAL_DRAFT, legalDocs, legalPath } from "@/lib/legal"
-import { GALLERY_TEMPLATES } from "@/lib/pro-gallery"
+import { FREE_BLOCKS_PATH } from "@/lib/free-blocks"
+import { FIGMA_FAMILIES, GALLERY_TEMPLATES } from "@/lib/pro-gallery"
 
 /**
- * Pages built but kept out of the sitemap while they are placeholders: the five
- * Pro templates with no code (their pages say Coming soon and nothing links to
- * them).
+ * Addresses built but kept out of the sitemap:
+ * - the five Pro templates with no code (placeholders, unlinked);
+ * - the families that exist only in Figma (their addresses send the reader on
+ *   to their Coming soon pages);
+ * - the Free blocks page, linked from nowhere until the Pro blocks are out.
  */
-const placeholders = new Set<string>(GALLERY_TEMPLATES.filter((template) => !template.code).map((template) => template.path))
+const placeholders = new Set<string>([
+  ...GALLERY_TEMPLATES.filter((template) => !template.code).map((template) => template.path),
+  ...FIGMA_FAMILIES.map((family) => family.path),
+  FREE_BLOCKS_PATH,
+])
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Every canonical route exists once per locale, so each gets its own entry.
