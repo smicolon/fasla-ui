@@ -8,7 +8,7 @@ import { landingLinks } from "./links"
 import { SectionHead, Stroked } from "./section-head"
 
 /** Features a plan does not include, by plan: struck through and dimmed. */
-const MISSING: Record<string, number[]> = { os: [], pro: [], team: [] }
+const MISSING: Record<string, number[]> = { os: [6], pro: [], team: [] }
 
 /**
  * "Free to start. Pay once for more." Three plans on the Fasla Card: the MIT

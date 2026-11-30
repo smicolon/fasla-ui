@@ -153,31 +153,27 @@ describe("Pro showcase: no promise of blocks or templates that do not exist", ()
   })
 })
 
-// Fasla delivers no Figma file: the home page promises none. Left on purpose:
-// the footer's sentence about the Figma library, the "Figma" label of the
-// parity panel, and the component pages' "as in Figma" design references.
-describe("Home page: no promise of a Figma file", () => {
-  test("no landing text names Figma, except the footer credits", () => {
-    for (const locale of ["en", "ar"]) {
-      const landing = JSON.parse(readFileSync(path.join(docsRoot, `messages/${locale}.json`), "utf8")).landing
-      const hits = []
-      const walk = (value, at) => {
-        if (typeof value === "string") {
-          if (/figma|فيجما|فيغما/i.test(value)) hits.push(at)
-        } else if (value && typeof value === "object") for (const [key, child] of Object.entries(value)) walk(child, `${at}.${key}`)
-      }
-      walk(landing, "landing")
-      expect(hits, locale).toEqual(["landing.footer.credits"])
-    }
+// Her decision of 2026-11-30: the home page keeps its Figma promises
+// (hero, parity panel, FAQ, plan cards), as before the free blocks.
+describe("Home page: plan cards and FAQ", () => {
+  test("the open-source plan has free blocks and strikes through only the Figma file", () => {
+    const pricing = read("app/[locale]/(home)/_components/pricing-section.tsx")
+    expect(pricing).toContain("const MISSING: Record<string, number[]> = { os: [6], pro: [], team: [] }")
+    const en = JSON.parse(readFileSync(path.join(docsRoot, "messages/en.json"), "utf8")).landing
+    expect(en.pricing.os.features).toHaveLength(7)
+    expect(en.pricing.os.features[5]).toBe("Free blocks to start")
+    expect(en.pricing.os.features[6]).toBe("Fasla's Figma file")
+    expect(en.pricing.pro.features[3]).toBe("Every Pro block")
+    expect(en.pricing.pro.features[4]).toBe("Fasla's Figma file")
+    expect(en.pricing.team.features[3]).toBe("One shared Figma file for all seats")
   })
 
-  test("the open-source plan strikes through nothing: it has free blocks, the Pro plan every Pro block", () => {
-    const pricing = read("app/[locale]/(home)/_components/pricing-section.tsx")
-    expect(pricing).toContain("const MISSING: Record<string, number[]> = { os: [], pro: [], team: [] }")
-    const en = JSON.parse(readFileSync(path.join(docsRoot, "messages/en.json"), "utf8")).landing
-    expect(en.pricing.os.features[5]).toBe("Free blocks to start")
-    expect(en.pricing.pro.features[3]).toBe("Every Pro block")
-    expect(en.pricing.os.features).toHaveLength(6)
-    expect(en.faq.items).toHaveLength(7)
+  test("the FAQ has eight questions, the Figma file one included", () => {
+    for (const locale of ["en", "ar"]) {
+      const faq = JSON.parse(readFileSync(path.join(docsRoot, `messages/${locale}.json`), "utf8")).landing.faq
+      expect(faq.items, locale).toHaveLength(8)
+    }
+    const en = JSON.parse(readFileSync(path.join(docsRoot, "messages/en.json"), "utf8")).landing.faq
+    expect(en.items.map((item) => item.q)).toContain("Is there a Figma file?")
   })
 })

@@ -3004,7 +3004,7 @@
     },
     "hero": {
       "title": "Arabic‑first <nb><mark>blocks</mark><comma>,</comma></nb> <nb3>components & templates</nb3>",
-      "sub": "Direction is a property of every Fasla component. One React codebase, English and Arabic on launch day.",
+      "sub": "Direction is a property of every Fasla component. One React codebase, one Figma file, English and Arabic on launch day.",
       "flipEn": "Flip the page",
       "flipAr": "اقلب الصفحة",
       "swLabel": "Page direction",
@@ -3295,7 +3295,7 @@
     "parity": {
       "eyebrow": "Storybook",
       "title": "Same tokens on both sides.",
-      "lede": "The design and the React component expose the same properties, bound to the same tokens. Change a property in the panel and the button and its JSX follow. Every component works this way in our Storybook.",
+      "lede": "The Figma component and the React component expose the same properties, bound to the same tokens. Change a property in the panel and the button and its JSX follow. Every component works this way in our Storybook.",
       "storybook": "Explore in Storybook",
       "newTab": "opens in a new tab",
       "dir": "Direction",
@@ -3330,8 +3330,8 @@
         "d": "Light and dark, plus compact, comfortable and spacious profiles."
       },
       "p5": {
-        "t": "Design ↔ code parity",
-        "d": "The same tokens in the design and in your codebase."
+        "t": "Figma ↔ code parity",
+        "d": "The same tokens in the Figma file and in your codebase."
       },
       "p6": {
         "t": "Agent-ready docs",
@@ -3436,11 +3436,15 @@
         },
         {
           "q": "Is it free?",
-          "a": "Yes. The core is MIT licensed and free forever, for personal and commercial work. Pro is €149 and Team is €349, both one-time payments with lifetime access to the premium blocks. <link>See the plans</link>."
+          "a": "Yes. The core is MIT licensed and free forever, for personal and commercial work. Pro is €149 and Team is €349, both one-time payments with lifetime access to the premium blocks and the Figma file. <link>See the plans</link>."
         },
         {
           "q": "How do I add it to my project?",
           "a": "Run init once, then add components one by one. The CLI copies each component's source into your repo, so you edit it like any file you wrote."
+        },
+        {
+          "q": "Is there a Figma file?",
+          "a": "Yes. The Figma file is the source of truth and uses the same tokens as the code, so a designer's choice and a developer's build stay one decision."
         },
         {
           "q": "Which fonts and numerals does it use?",
@@ -3454,7 +3458,7 @@
     },
     "pricing": {
       "title": "Free to start. Pay once for more.",
-      "lede": "The core is MIT for any project. Pro and Team add a commercial license for premium blocks.",
+      "lede": "The core is MIT for any project. Pro and Team add a commercial license for premium blocks and the Figma file.",
       "best": "Best value",
       "free": "free forever",
       "once": "one-time",
@@ -3471,7 +3475,8 @@
           "All {count} components, LTR and RTL",
           "CLI that copies the source into your project",
           "Community support on GitHub",
-          "Free blocks to start"
+          "Free blocks to start",
+          "Fasla's Figma file"
         ]
       },
       "pro": {
@@ -3482,6 +3487,7 @@
           "Unlimited commercial projects",
           "Everything in Open source",
           "Every Pro block",
+          "Fasla's Figma file",
           "Lifetime access and free updates",
           "Support within 48 business hours"
         ]
@@ -3493,6 +3499,7 @@
           "Up to 10 seats",
           "Unlimited commercial projects",
           "Everything in Pro",
+          "One shared Figma file for all seats",
           "Lifetime access and free updates",
           "Priority support within 24 business hours"
         ]
