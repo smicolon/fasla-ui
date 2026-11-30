@@ -56,6 +56,10 @@ const baseProse: MDXComponents = {
       {...props}
     />
   ),
+  // A subsection inside a numbered section (Privacy 2, "Waitlist"): no number, no anchor of its own.
+  h3: ({ className, ...props }) => (
+    <h3 className={cn("mt-8 text-lg font-semibold leading-snug text-foreground rtl:tracking-normal", className)} {...props} />
+  ),
   p: (props) => <p className="mt-4 text-pretty" {...props} />,
   ul: (props) => <ul className="mt-4 list-disc space-y-2.5 ps-6 marker:text-muted-foreground" {...props} />,
   ol: (props) => <ol className="mt-4 list-decimal space-y-2.5 ps-6 marker:text-muted-foreground" {...props} />,
@@ -104,7 +108,7 @@ function proseFor(locale: string, doc: LegalDoc): MDXComponents {
   type Tag = (props: { children?: React.ReactNode; id?: string }) => React.ReactNode
   const wrapped: Record<string, Tag> = { ...(baseProse as Record<string, Tag>) }
   if (locale === "ar") {
-    for (const tag of ["p", "li", "td", "th", "strong", "h2"]) {
+    for (const tag of ["p", "li", "td", "th", "strong", "h2", "h3"]) {
       const Base = wrapped[tag]
       wrapped[tag] = ({ children, ...props }) => <Base {...props}>{arabicChildren(children)}</Base>
     }

@@ -179,3 +179,39 @@ describe("legal pages", () => {
     expect(formatLegalDate("2026-11-19", "ar")).toBe("19 نوفمبر 2026")
   })
 })
+
+// Her final legal decisions of 2026-11-30.
+describe("Legal pages: the final text of 2026-11-30", () => {
+  const text = (locale, doc) => readFileSync(path.join(import.meta.dir, `../content/legal/${locale}/${doc}.mdx`), "utf8")
+
+  test("no CONFIRM mark and no draft word is left in any page", () => {
+    for (const locale of ["en", "ar"]) {
+      for (const doc of ["terms", "license", "refund", "privacy", "imprint"]) {
+        expect(text(locale, doc), `${locale} ${doc}`).not.toMatch(/CONFIRM|للتأكيد|مسودة|Draft/)
+        expect(text(locale, doc)).toContain('export const lastUpdated = "2026-11-30"')
+      }
+    }
+  })
+
+  test("Terms 12: no cap at the price paid; the indirect-damage sentence stays", () => {
+    expect(text("en", "terms")).not.toContain("limited to the price you paid")
+    expect(text("en", "terms")).toContain("We are not liable for indirect damage such as lost profit or business interruption")
+    expect(text("ar", "terms")).not.toContain("بالسعر الذي دفعته مقابل الترخيص")
+    expect(text("ar", "terms")).toContain("ولا نتحمّل الضرر غير المباشر")
+  })
+
+  test("Privacy: the processing-terms sentence, Amazon SES as a processor, and the Waitlist subsection", () => {
+    expect(text("en", "privacy")).toContain("We have a data processing agreement, or the provider's standard data processing terms apply, with each processor.")
+    expect(text("ar", "privacy")).toContain("لدينا اتفاقية معالجة بيانات مع كل جهة معالجة، أو تسري شروط معالجة البيانات القياسية لدى المزوّد.")
+    expect(text("en", "privacy")).toContain("| Amazon Web Services (Amazon SES, EU region Frankfurt) | Sends the waitlist and launch emails | Processor for us |")
+    expect(text("ar", "privacy")).toContain("| Amazon Web Services (خدمة Amazon SES في منطقة الاتحاد الأوروبي، فرانكفورت) | ترسل رسائل قائمة الانتظار ورسائل الإطلاق | جهة معالجة لصالحنا |")
+    expect(text("en", "privacy")).toMatch(/### Waitlist\n\nIf you leave your email address on a Coming soon page/)
+    expect(text("ar", "privacy")).toMatch(/### قائمة الانتظار\n\nإذا تركتَ بريدك الإلكتروني/)
+    // The subsection closes section 2.
+    for (const locale of ["en", "ar"]) {
+      const source = text(locale, "privacy")
+      expect(source.indexOf("###")).toBeLessThan(source.indexOf("## 3."))
+      expect(source.indexOf("###")).toBeGreaterThan(source.indexOf("## 2."))
+    }
+  })
+})
