@@ -9,7 +9,7 @@ const check = readFileSync(path.join(root, "scripts/check-free-only.mjs"), "utf8
 // The free-only check refuses every path the Pro blocks and templates used,
 // apart from the Blocks and Templates sections' three switched page files.
 describe("free-only check: the Blocks and Templates sections' own pages", () => {
-  test("allows exactly the Install blocks page, the family page, the Pro template page, Mahaam's page and the templates page", () => {
+  test("allows exactly the Install blocks page, the family page, the Pro template page, Mahaam's page, the templates page and Navbar's redirect", () => {
     const set = /const PRO_SECTION_PAGES = new Set\(\[([\s\S]*?)\]\)/.exec(check)?.[1] ?? ""
     const entries = [...set.matchAll(/"([^"]+)"/g)].map((match) => match[1])
     expect(entries).toEqual([
@@ -18,13 +18,14 @@ describe("free-only check: the Blocks and Templates sections' own pages", () => 
       "apps/docs/app/[locale]/docs/templates/[template]/page.pro.tsx",
       "apps/docs/app/[locale]/docs/templates/mahaam/page.free.tsx",
       "apps/docs/app/[locale]/docs/templates/page.free.tsx",
+      "apps/docs/app/[locale]/docs/blocks/navbar/page.tsx",
     ])
   })
 
   test("still refuses the rest of docs/blocks, docs/templates and the old preview routes", () => {
     const rx = new RegExp(/const PRO_PATHS =\s*\n?\s*(\/.*\/)\n/.exec(check)[1].slice(1, -1))
     for (const file of [
-      "apps/docs/app/[locale]/docs/blocks/navbar/page.tsx",
+      "apps/docs/app/[locale]/docs/blocks/hero/page.tsx",
       "apps/docs/app/[locale]/docs/blocks/[family]/page.tsx",
       "apps/docs/app/[locale]/docs/blocks/install/page.tsx",
       "apps/docs/app/[locale]/docs/templates/mahaam/page.tsx",

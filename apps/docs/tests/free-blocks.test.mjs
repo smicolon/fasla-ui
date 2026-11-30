@@ -244,3 +244,20 @@ describe("Templates page", () => {
     expect(ar.title).toBe("القوالب")
   })
 })
+
+// Her decision of 2026-11-30: Navbar's old family address goes to the Free
+// blocks page at Navbar (Coming soon with the switch off).
+describe("Navbar's old family address", () => {
+  const page = read("app/[locale]/docs/blocks/navbar/page.tsx")
+
+  test("sends the reader to the Free blocks page at Navbar, or Coming soon with the switch off", () => {
+    expect(page).toContain('process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? `/${locale}${FREE_BLOCKS_PATH}#navbar` : `/${locale}/coming-soon/`')
+    expect(page).toContain('<meta httpEquiv="refresh" content={`0;url=${target(locale)}`} />')
+    expect(page).toContain("robots: { index: false, follow: true }")
+  })
+
+  test("Navbar has no family page in any state: it is not a gallery family", async () => {
+    const { GALLERY_FAMILIES, FIGMA_FAMILIES } = await import("../lib/pro-gallery.ts")
+    expect([...GALLERY_FAMILIES, ...FIGMA_FAMILIES].some((family) => family.path === "/docs/blocks/navbar/")).toBe(false)
+  })
+})

@@ -68,7 +68,8 @@ describe("Top-level section links", () => {
   test("adds no blocks or templates route, apart from the switched pages", () => {
     const blocksDir = path.join(docsRoot, "app/[locale]/docs/blocks")
     const files = readdirSync(blocksDir, { recursive: true }).map(String).sort()
-    expect(files).toEqual(["[family]", path.join("[family]", "page.gallery.tsx"), "install", path.join("install", "page.pro.tsx")])
+    // Plus Navbar's old address, now a redirect to the Free blocks page (navbar/page.tsx).
+    expect(files).toEqual(["[family]", path.join("[family]", "page.gallery.tsx"), "install", path.join("install", "page.pro.tsx"), "navbar", path.join("navbar", "page.tsx")])
     const templatesDir = path.join(docsRoot, "app/[locale]/docs/templates")
     expect(readdirSync(templatesDir, { recursive: true }).map(String).sort()).toEqual([
       "[template]",
