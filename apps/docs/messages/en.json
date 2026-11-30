@@ -100,6 +100,7 @@
       "gettingStarted": "Getting started",
       "blocks": "Blocks",
       "templates": "Templates",
+      "allTemplates": "All templates",
       "soon": "Coming soon",
       "primitives": "UI primitives",
       "effects": "Effects",
@@ -2972,11 +2973,19 @@
     },
     "templates": {
       "title": "Templates",
-      "lead": "Complete sites built from Fasla blocks, in English and Arabic. Mahaam is free; the others are on their way.",
+      "lead": "Whole pages built from Fasla blocks and components, in English and Arabic, at three breakpoints.",
       "open": "View template",
       "tags": "Template details",
-      "free": "Free",
-      "soon": "Coming soon"
+      "mahaam": {
+        "title": "Mahaam",
+        "description": "A voice-first task manager landing page: ten sections, with motion built in.",
+        "thumbs": {
+          "hero": "The Mahaam Hero: a headline beside a painting with a day planner on it.",
+          "features": "The Mahaam Features: three cards on languages, hand-offs and recaps."
+        }
+      },
+      "soon": "Soon",
+      "notify": "Notify me"
     },
     "freeBlocks": {
       "lead": "Blocks you can use for free, under the MIT license. Each one is live in English and Arabic, light and dark, at desktop, tablet and phone width, with its code and a one-line install.",

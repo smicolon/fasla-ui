@@ -8,7 +8,7 @@ import { Badge } from "@fasla-ui/ui/badge/badge"
 import { cn } from "@/lib/utils"
 import { blocksRoutes, componentRouteGroups, freeFamilyPageRoutes, freeRoutes, routeText } from "@/lib/seo-routes"
 import { docsSection } from "@/lib/docs-sections"
-import { GALLERY_TEMPLATES, previewBase, sidebarShowsBlocksPath } from "@/lib/pro-gallery"
+import { GALLERY_TEMPLATES, NAVBAR_PATH, TEMPLATES_INDEX_PATH, previewBase, sidebarShowsBlocksPath } from "@/lib/pro-gallery"
 import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 import type { Locale } from "@/i18n/routing"
 
@@ -61,10 +61,15 @@ function useProBlocksLinks() {
   return blocksRoutes.filter((route) => sidebarShowsBlocksPath(route.path, base, manifest))
 }
 
-/** The Blocks section's links with the Free blocks page right after Install blocks (first when there is none). */
-function withFreeBlocks<T extends { path: string }>(links: T[]): (T | (typeof freeRoutes)[number])[] {
+/**
+ * The Blocks section's links with the Pro switch: Install blocks, then the Free
+ * blocks page, then Navbar's family page (free in full, so not a Pro route),
+ * then the live families.
+ */
+function withFreeBlocks<T extends { path: string }>(links: T[]): (T | (typeof freeRoutes)[number] | (typeof freeFamilyPageRoutes)[number])[] {
   const at = links.findIndex((route) => route.path === PRO_INSTALL_PATH) + 1
-  return [...links.slice(0, at), ...freeRoutes, ...links.slice(at)]
+  const navbar = freeFamilyPageRoutes.filter((route) => route.path === NAVBAR_PATH)
+  return [...links.slice(0, at), ...freeRoutes, ...navbar, ...links.slice(at)]
 }
 
 type NavItem = { path: string; title: React.ReactNode; badge?: "free" | "soon"; external?: boolean }
@@ -128,13 +133,16 @@ function DocsNav() {
           ? [
               {
                 title: t("templates"),
-                // Mahaam first, then the five on their way: their own pages stay unlinked.
-                items: [...GALLERY_TEMPLATES.filter((template) => template.free), ...GALLERY_TEMPLATES.filter((template) => !template.free)].map(
-                  (template) =>
-                    template.free
-                      ? { path: template.path, title: locale === "ar" ? template.ar : template.name, badge: "free" as const }
-                      : { path: "/coming-soon/", title: locale === "ar" ? template.ar : template.name, badge: "soon" as const, external: true },
-                ),
+                // The templates page, then Mahaam, then the five on their way: their own pages stay unlinked.
+                items: [
+                  { path: TEMPLATES_INDEX_PATH, title: t("allTemplates") },
+                  ...[...GALLERY_TEMPLATES.filter((template) => template.free), ...GALLERY_TEMPLATES.filter((template) => !template.free)].map(
+                    (template): NavItem =>
+                      template.free
+                        ? { path: template.path, title: locale === "ar" ? template.ar : template.name, badge: "free" }
+                        : { path: "/coming-soon/", title: locale === "ar" ? template.ar : template.name, badge: "soon", external: true },
+                  ),
+                ],
               },
             ]
           : [

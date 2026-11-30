@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { spawnSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 
 const docsRoot = path.resolve(import.meta.dir, "..")
@@ -103,10 +103,21 @@ describe("Free blocks: the switch", () => {
 })
 
 describe("Free blocks: the page and the sidebar", () => {
-  test("with the Pro switch the sidebar puts Free blocks right after Install blocks, in the Blocks section", () => {
+  test("with the Pro switch the sidebar puts Free blocks, then Navbar, right after Install blocks", () => {
     const sidebar = read("components/docs-sidebar.tsx")
     expect(sidebar).toContain("const at = links.findIndex((route) => route.path === PRO_INSTALL_PATH) + 1")
-    expect(sidebar).toContain("return [...links.slice(0, at), ...freeRoutes, ...links.slice(at)]")
+    expect(sidebar).toContain("const navbar = freeFamilyPageRoutes.filter((route) => route.path === NAVBAR_PATH)")
+    expect(sidebar).toContain("return [...links.slice(0, at), ...freeRoutes, ...navbar, ...links.slice(at)]")
+  })
+
+  test("with both switches the five placeholder template pages stay out of the sitemap", () => {
+    const out = withSwitches("1", "1", ROUTES)
+    for (const key of ["rihla", "qahwahouse", "sanad", "dar", "majalla"]) {
+      expect(out.routes).toContain(`/docs/templates/${key}/`)
+      expect(out.sitemap.filter((url) => url.includes(`/docs/templates/${key}/`)), key).toEqual([])
+    }
+    expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/templates/mahaam/")
+    expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/blocks/navbar/")
   })
 
   test("the page has line tabs (All, then one per family) in one row that scrolls sideways, lazy frames, and only the families in its table of contents", () => {
@@ -223,17 +234,25 @@ describe("Free blocks: the Pro family pages' search description", () => {
 describe("Templates page", () => {
   const page = read("app/[locale]/docs/templates/page.free.tsx")
 
-  test("is built with the Free blocks switch and lists every template, the free one first", async () => {
+  // Round 6 (her pick, 2026-11-30): version 5 of 6 November (8998ad82), reused as it was.
+  test("the Mahaam card is the 6 November card: tags, title, description, View template, two large pictures", async () => {
     const { GALLERY_TEMPLATES } = await import("../lib/pro-gallery.ts")
-    expect(page).toContain("const ORDER = [...GALLERY_TEMPLATES.filter((template) => template.free), ...GALLERY_TEMPLATES.filter((template) => !template.free)]")
     expect(GALLERY_TEMPLATES).toHaveLength(6)
-    expect(GALLERY_TEMPLATES.filter((template) => template.free).map((template) => template.path)).toEqual(["/docs/templates/mahaam/"])
+    expect(page).toContain("<div data-docs-wide className=\"space-y-8\">")
+    expect(page).toContain('{ key: "hero", src: "/landing/templates/mahaam-hero.webp" }')
+    expect(page).toContain('{ key: "features", src: "/landing/templates/mahaam-features.webp" }')
+    expect(page).toContain('className="aspect-[3/2] w-full rounded-lg border bg-muted object-cover"')
+    expect(page).toContain("<Link href={`/${locale}/docs/templates/mahaam/`}>")
+    for (const file of ["mahaam-hero.webp", "mahaam-features.webp"]) expect(existsSync(path.join(docsRoot, "public/landing/templates", file)), file).toBe(true)
+    expect(read("app/[locale]/docs/layout.tsx")).toContain("<div data-docs-grid ")
+    expect(read("app/globals.css")).toContain("[data-docs-grid]:has([data-docs-wide])")
   })
 
-  test("links Mahaam only (the five have no button in any state), and has a picture for each", () => {
-    expect(page).toContain("const href = template.free ? `/${locale}${template.path}` : null")
+  test("the five on their way: the same card, Soon, one picture from the home rail, and Coming soon", () => {
+    expect(page).toContain("const SOON = GALLERY_TEMPLATES.filter((template) => !template.free)")
+    expect(page).toContain("<Link href={`/${locale}/coming-soon/`}>")
     expect(page).not.toContain("NEXT_PUBLIC_PRO_INSTALL_PAGE")
-    for (const key of ["rihla", "qahwahouse", "sanad", "dar", "mahaam", "majalla"]) expect(page).toMatch(new RegExp(`${key}: "0\\d"`))
+    for (const key of ["rihla", "qahwahouse", "sanad", "dar", "majalla"]) expect(page).toMatch(new RegExp(`${key}: "0\\d"`))
   })
 
   test("has its text in both languages", () => {
@@ -242,6 +261,9 @@ describe("Templates page", () => {
     expect(Object.keys(ar).sort()).toEqual(Object.keys(en).sort())
     expect(en.title).toBe("Templates")
     expect(ar.title).toBe("القوالب")
+    expect(en.lead).toBe("Whole pages built from Fasla blocks and components, in English and Arabic, at three breakpoints.")
+    expect(en.soon).toBe("Soon")
+    expect(ar.soon).toBe("قريبًا")
   })
 })
 

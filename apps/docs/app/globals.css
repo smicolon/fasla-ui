@@ -497,6 +497,19 @@
   }
 }
 
+/* Docs pages that hold a [data-docs-wide] element (the templates page) do not
+   reserve the empty "On this page" column: the content fills the container.
+   The container, the sidebar and the gap are the ones every docs page has.
+   (From the templates index of 6 November 2026, feat/template-mahaam 8998ad82.) */
+@media (min-width: 1280px) {
+  [data-docs-grid]:has([data-docs-wide]) {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  [data-docs-grid]:has([data-docs-wide]) > nav:last-child {
+    display: none;
+  }
+}
+
 @layer utilities {
   .flex-center {
     @apply flex items-center justify-center;
