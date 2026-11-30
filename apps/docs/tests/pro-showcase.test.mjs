@@ -38,7 +38,7 @@ describe("Fasla Pro showcase", () => {
   test("has a picture for every card in both languages and both themes", () => {
     const families = [...showcase.matchAll(/\["[a-z]+", "([a-z]+)", \d+, \d+\]/g)].map((m) => m[1])
     const templates = [...rail.matchAll(/\["[a-z]+", \d+\]/g)].length
-    expect(families).toHaveLength(16)
+    expect(families).toHaveLength(28)
     expect(templates).toBe(6)
     const expected = []
     for (const locale of ["en", "ar"]) {
@@ -52,10 +52,10 @@ describe("Fasla Pro showcase", () => {
   })
 })
 
-const { CARD_FAMILY_PAGES, CARD_FIGMA_PAGES, CARD_SOON_ITEMS, CARD_SOON_PAGES, cardLink, landingLinks, templateCardLink } = await import(
+const { CARD_FAMILY_PAGES, CARD_FIGMA_PAGES, CARD_PRO_ONLY_PAGES, CARD_SOON_ITEMS, CARD_SOON_PAGES, cardLink, landingLinks, templateCardLink } = await import(
   "../app/[locale]/(home)/_components/links.ts"
 )
-const { FIGMA_FAMILIES, FREE_GALLERY_FAMILIES, GALLERY_FAMILIES, GALLERY_TEMPLATES } = await import("../lib/pro-gallery.ts")
+const { FIGMA_FAMILIES, FREE_FAMILY_PAGES, FREE_GALLERY_FAMILIES, GALLERY_FAMILIES, GALLERY_TEMPLATES } = await import("../lib/pro-gallery.ts")
 
 // Her decisions of 2026-11-30: a family card opens its own family page, which
 // the Free blocks switch alone already builds (free Types only); a card with no
@@ -67,16 +67,22 @@ const BOTH = { free: true, pro: true }
 describe("Pro showcase: each block card opens its own page", () => {
   const cards = [...showcase.matchAll(/\["([a-z]+)", "[a-z]+", \d+, \d+\]/g)].map((m) => m[1])
 
-  test("every card is in exactly one list: family in code, family in Figma only, or no family", () => {
-    expect(cards).toHaveLength(16)
-    const lists = [CARD_FAMILY_PAGES, CARD_FIGMA_PAGES, CARD_SOON_PAGES].map(Object.keys)
-    expect(lists.map((list) => list.length)).toEqual([6, 5, 5])
+  test("every card is in exactly one list: family with free Types, Video Call, family in Figma only, or no family", () => {
+    expect(cards).toHaveLength(28)
+    const lists = [CARD_FAMILY_PAGES, CARD_PRO_ONLY_PAGES, CARD_FIGMA_PAGES, CARD_SOON_PAGES].map(Object.keys)
+    expect(lists.map((list) => list.length)).toEqual([17, 1, 5, 5])
     expect(lists.flat().sort()).toEqual([...cards].sort())
-    expect(Object.keys(CARD_SOON_ITEMS).sort()).toEqual([...lists[1], ...lists[2]].sort())
+    expect(Object.keys(CARD_SOON_ITEMS).sort()).toEqual([...lists[1], ...lists[2], ...lists[3]].sort())
+  })
+
+  test("every family with code has a card: the 17 family pages the Free blocks switch builds, and Video Call", () => {
+    expect(Object.values(CARD_FAMILY_PAGES).sort()).toEqual(FREE_FAMILY_PAGES.map((family) => family.path).sort())
+    expect(CARD_PRO_ONLY_PAGES).toEqual({ video: "video-call" })
+    expect(GALLERY_FAMILIES.length + 1).toBe(Object.keys(CARD_FAMILY_PAGES).length + 1)
   })
 
   test("a family card names a family page that the Free blocks switch builds; a Figma card a Figma-only family", () => {
-    const freePages = new Set(FREE_GALLERY_FAMILIES.map((family) => family.path))
+    const freePages = new Set(FREE_FAMILY_PAGES.map((family) => family.path))
     for (const [key, page] of Object.entries(CARD_FAMILY_PAGES)) expect(freePages.has(page), key).toBe(true)
     const figma = new Set(FIGMA_FAMILIES.map((family) => family.path))
     for (const [key, item] of Object.entries(CARD_FIGMA_PAGES)) expect(figma.has(`/docs/blocks/${item}/`), key).toBe(true)
@@ -127,7 +133,7 @@ describe("Pro showcase: each block card opens its own page", () => {
 })
 
 describe("Pro showcase: the cards with their own Coming soon page", () => {
-  test("ten pages: the five with no family and the five Figma-only families", () => {
+  test("eleven pages: the five with no family, the five Figma-only families and Video Call", () => {
     expect(CARD_SOON_PAGES).toEqual({ dash: "dashboard", chat: "messages", ai: "ai-assistant", cal: "date-pickers", toast: "notifications" })
     expect(CARD_FIGMA_PAGES).toEqual({ ban: "banners", price: "billing-payments", checkout: "checkout", order: "order-summary", prod: "product-list" })
     expect(landingLinks.comingSoonItem("ar", "messages")).toBe("/ar/coming-soon/messages/")
@@ -139,7 +145,7 @@ describe("Pro showcase: the cards with their own Coming soon page", () => {
   test("their names and the page's line exist in both languages", () => {
     for (const locale of ["en", "ar"]) {
       const landing = JSON.parse(readFileSync(path.join(import.meta.dir, `../messages/${locale}.json`), "utf8")).landing
-      for (const key of ["dash", "chat", "ai", "cal", "toast", "ban", "price", "checkout", "order", "prod"]) expect(typeof landing.blocks.families[key], `${locale} ${key}`).toBe("string")
+      for (const key of ["dash", "chat", "ai", "cal", "toast", "ban", "price", "checkout", "order", "prod", "video"]) expect(typeof landing.blocks.families[key], `${locale} ${key}`).toBe("string")
       expect(landing.soon.itemMeta).toContain("{name}")
       expect(typeof landing.soon.itemLede).toBe("string")
     }
@@ -158,10 +164,14 @@ describe("Pro showcase: no promise of blocks or templates that do not exist", ()
   const counts = Object.fromEntries([...showcase.matchAll(/\["([a-z]+)", "[a-z]+", (\d+), \d+\]/g)].map((m) => [m[1], Number(m[2])]))
 
   test("only the cards with block code carry a count, the number of their Types", () => {
+    // Round 3: the 18 families with code all have a card, the ones with free Types first.
     expect(counts).toEqual({
-      hero: 29, feat: 27, gallery: 22, ban: 0, auth: 26, price: 0, checkout: 0, order: 0,
-      dash: 0, prod: 0, chat: 0, ai: 0, faq: 26, err: 28, cal: 0, toast: 0,
+      hero: 29, feat: 27, gallery: 22, auth: 26, faq: 26, err: 28,
+      nav: 17, pricing: 5, footer: 33, blog: 21, careers: 11, contact: 23, how: 24, social: 23, team: 14, logos: 22, about: 19,
+      video: 14,
+      ban: 0, price: 0, checkout: 0, order: 0, dash: 0, prod: 0, chat: 0, ai: 0, cal: 0, toast: 0,
     })
+    expect(Object.keys(counts).slice(0, 17).every((key) => counts[key] > 0)).toBe(true)
     expect(showcase).toContain('t.rich("countFree", {')
     expect(showcase).toContain(': t.rich("count", { count, num: String(count), n: ltr })')
   })

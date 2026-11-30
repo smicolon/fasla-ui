@@ -31,7 +31,24 @@ export const CARD_FAMILY_PAGES = {
   auth: "/docs/blocks/authentications/",
   faq: "/docs/blocks/faq/",
   err: "/docs/blocks/error-state/",
+  nav: "/docs/blocks/navbar/",
+  pricing: "/docs/blocks/pricing/",
+  footer: "/docs/blocks/footer/",
+  blog: "/docs/blocks/blog-cards/",
+  careers: "/docs/blocks/careers/",
+  contact: "/docs/blocks/contact-us/",
+  how: "/docs/blocks/how-it-works/",
+  social: "/docs/blocks/social-proof/",
+  team: "/docs/blocks/team/",
+  logos: "/docs/blocks/logo-cloud/",
+  about: "/docs/blocks/about/",
 } as const
+
+/**
+ * Video Call: code, but no free Type, so its card opens its own Coming soon
+ * page (with the waitlist form) in every switch state.
+ */
+export const CARD_PRO_ONLY_PAGES = { video: "video-call" } as const
 
 /**
  * The Pro section cards with a family only in Figma, no code: card key → its
@@ -47,16 +64,17 @@ export const CARD_FIGMA_PAGES = {
 } as const
 
 /** Every own Coming soon page under /coming-soon/<item>/: card key → item. */
-export const CARD_SOON_ITEMS = { ...CARD_SOON_PAGES, ...CARD_FIGMA_PAGES } as const
+export const CARD_SOON_ITEMS = { ...CARD_SOON_PAGES, ...CARD_FIGMA_PAGES, ...CARD_PRO_ONLY_PAGES } as const
 
 /** The two launch switches, as the callers read them (written out, so the bundler folds them). */
 export type Switches = { free: boolean; pro: boolean }
 
 /**
- * Where a Pro section card goes (every card is in exactly one of the three
+ * Where a Pro section card goes (every card is in exactly one of the four
  * lists above):
  * - a family in code: its family page with either switch on, else Coming soon;
- * - a family only in Figma, or no family: its own Coming soon page, always.
+ * - a family only in Figma, no family, or Video Call (no free Type): its own
+ *   Coming soon page, always.
  */
 export function cardLink(locale: string, key: string, { free, pro }: Switches): string {
   if (key in CARD_FAMILY_PAGES) {

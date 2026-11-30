@@ -52,15 +52,30 @@ export function ThemedPicture({
 /**
  * The block families, in order: [message key, file name, block count, new
  * this release]. The count is the number of Types the family has in code
- * (Fasla Pro, 2026-11-25). A card with no block code has 0 and shows the
- * Coming soon badge's words instead of a count.
+ * (preview host manifest, 2026-11-30). The families with free Types come
+ * first, then Video Call (code, no free Type), then the cards with no block
+ * code, which have 0 and show the Coming soon badge's words instead of a count.
  */
 const FAMILIES: [string, string, number, number][] = [
   ["hero", "hero", 29, 2],
   ["feat", "features", 27, 0],
   ["gallery", "gallery", 22, 3],
-  ["ban", "banners", 0, 0],
   ["auth", "auth", 26, 0],
+  ["faq", "faq", 26, 0],
+  ["err", "error", 28, 0],
+  ["nav", "navbar", 17, 0],
+  ["pricing", "plans", 5, 0],
+  ["footer", "footer", 33, 0],
+  ["blog", "blog", 21, 0],
+  ["careers", "careers", 11, 0],
+  ["contact", "contact", 23, 0],
+  ["how", "howitworks", 24, 0],
+  ["social", "socialproof", 23, 0],
+  ["team", "team", 14, 0],
+  ["logos", "logocloud", 22, 0],
+  ["about", "about", 19, 0],
+  ["video", "videocall", 14, 0],
+  ["ban", "banners", 0, 0],
   ["price", "pricing", 0, 1],
   ["checkout", "checkout", 0, 0],
   ["order", "order", 0, 0],
@@ -68,14 +83,30 @@ const FAMILIES: [string, string, number, number][] = [
   ["prod", "product", 0, 0],
   ["chat", "chat", 0, 0],
   ["ai", "assistant", 0, 1],
-  ["faq", "faq", 26, 0],
-  ["err", "error", 28, 0],
   ["cal", "calendar", 0, 0],
   ["toast", "toast", 0, 1],
 ]
 
 /** The block family behind a card's file name, for its count of free Types. */
-const FREE_FAMILY: Record<string, string> = { hero: "hero", features: "features", gallery: "gallery", auth: "authentications", faq: "faq", error: "error-state" }
+const FREE_FAMILY: Record<string, string> = {
+  hero: "hero",
+  features: "features",
+  gallery: "gallery",
+  auth: "authentications",
+  faq: "faq",
+  error: "error-state",
+  navbar: "navbar",
+  plans: "pricing",
+  footer: "footer",
+  blog: "blog-cards",
+  careers: "careers",
+  contact: "contact-us",
+  howitworks: "how-it-works",
+  socialproof: "social-proof",
+  team: "team",
+  logocloud: "logo-cloud",
+  about: "about",
+}
 
 /** Narrower screens show fewer cards: twelve below 1180px, eight below 860px, four below 640px. */
 const hideFrom = (i: number) =>

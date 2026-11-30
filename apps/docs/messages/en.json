@@ -3260,7 +3260,19 @@
         "faq": "FAQ",
         "err": "Error states",
         "cal": "Date pickers",
-        "toast": "Notifications"
+        "toast": "Notifications",
+        "nav": "Navbar",
+        "pricing": "Pricing",
+        "footer": "Footer",
+        "blog": "Blog cards",
+        "careers": "Careers",
+        "contact": "Contact us",
+        "how": "How it works",
+        "social": "Social proof",
+        "team": "Team",
+        "logos": "Logo cloud",
+        "about": "About",
+        "video": "Video call"
       }
     },
     "templates": {
