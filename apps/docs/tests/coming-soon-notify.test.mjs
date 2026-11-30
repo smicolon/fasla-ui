@@ -51,3 +51,14 @@ describe("Coming soon: Notify me about Pro", () => {
     expect(form).not.toContain("mailto:")
   })
 })
+
+// Her decision of 2026-11-30: the general Coming soon page's line is neutral,
+// since a card, a plan button or a header link can lead there.
+describe("Coming soon page: neutral line", () => {
+  test("names no template, plan or block, in both languages", () => {
+    for (const locale of ["en", "ar"]) {
+      const lede = JSON.parse(readFileSync(path.join(import.meta.dir, `../messages/${locale}.json`), "utf8")).landing.soon.lede
+      expect(lede, locale).not.toMatch(/template|Team|قالب|القوالب/)
+    }
+  })
+})
