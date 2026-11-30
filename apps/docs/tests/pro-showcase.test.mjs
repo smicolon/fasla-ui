@@ -198,6 +198,9 @@ describe("Home page: plan cards and FAQ", () => {
     expect(en.pricing.os.features[5]).toBe("Free blocks to start")
     expect(en.pricing.os.features[6]).toBe("Fasla's Figma file")
     expect(en.pricing.pro.features[3]).toBe("Every Pro block")
+    // The same words as the dashboard's Buy page; the Arabic names the plan as the dashboard does.
+    const ar = JSON.parse(readFileSync(path.join(docsRoot, "messages/ar.json"), "utf8")).landing
+    expect(ar.pricing.pro.features[3]).toBe("كل كتل الخطة الاحترافية")
     expect(en.pricing.pro.features[4]).toBe("Fasla's Figma file")
     expect(en.pricing.team.features[3]).toBe("One shared Figma file for all seats")
   })
