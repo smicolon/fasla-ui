@@ -50,7 +50,7 @@ export default async function LocaleNotFoundPage({
           <span aria-hidden="true" className="mx-auto mb-6 block h-9 w-[18px]">
             <FaslaComma className="size-full" />
           </span>
-          <p className="font-mono text-sm text-muted-foreground">404</p>
+          <p className="mx-auto w-fit font-mono text-sm text-muted-foreground">404</p>
           <h1
             id="nf-h"
             className="mt-3 text-[length:clamp(36px,5vw,64px)] font-bold leading-[1.08] tracking-[-0.03em] [text-wrap:balance] rtl:font-extrabold rtl:leading-[1.34] rtl:tracking-normal"
