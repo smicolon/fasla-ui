@@ -150,35 +150,57 @@ describe("Pro gallery: the Blocks sidebar shows live families only", () => {
     expect(sidebarShowsTemplatePath("/docs/templates/rihla/", base, live)).toBe(false)
   })
 
-  test("the sidebar filters its Templates links the same way, and shows no section with none live", () => {
+  test("the sidebar filters its Pro Blocks links with it", () => {
     const sidebar = read("components/docs-sidebar.tsx")
-    expect(sidebar).toContain("templatesRoutes.filter((route) => sidebarShowsTemplatePath(route.path, base, manifest))")
-    expect(sidebar).toContain(": templatesLinks.map((route) => ({")
-    expect(sidebar).toContain("{templatesItems.length > 0 && (")
-    expect(sidebar).not.toContain("{templatesRoutes.map(")
-  })
-
-  test("the sidebar filters its Blocks links with it, and the section stays behind the switch", () => {
-    const sidebar = read("components/docs-sidebar.tsx")
-    expect(sidebar).toContain("blocksRoutes.filter((route) => sidebarShowsBlocksPath(route.path, base, manifest))")
-    expect(sidebar).toContain(": withFreeBlocks(blocksLinks).map((route) => ({ path: route.path, title: routeText(route, locale).h1 }))")
-    // The section also shows with the Free blocks switch alone, for the Free blocks page.
-    expect(sidebar).toContain("{(blocksRoutes.length > 0 || freeRoutes.length > 0) && (")
+    expect(sidebar).toContain("return blocksRoutes.filter((route) => sidebarShowsBlocksPath(route.path, base, manifest))")
+    expect(sidebar).toContain("withFreeBlocks(proBlocks)")
   })
 })
 
-// Her decision of 2026-11-30 (round 3): with the Free blocks switch alone the
-// sidebar lists one item per family page (Navbar first), no "Free blocks"
-// item, and one Templates item that opens the templates page.
-describe("Sidebar with the Free blocks switch alone", () => {
+// Her decision of 2026-11-30 (round 4): the sidebar shows only the section of
+// the page's address, one per header link: Docs, Components, Blocks, Templates.
+describe("Sidebar by section", () => {
   const sidebar = read("components/docs-sidebar.tsx")
 
-  test("switches on the Pro routes being absent", () => {
-    expect(sidebar).toContain("const freeOnly = blocksRoutes.length === 0 && freeFamilyPageRoutes.length > 0")
-    expect(sidebar).toContain("? freeFamilyPageRoutes.map((route) => ({ path: route.path, title: routeText(route, locale).h1 }))")
-    expect(sidebar).toContain('? [{ path: TEMPLATES_INDEX_PATH, title: t("allTemplates") }]')
+  test("the section comes from the address, with or without the locale", async () => {
+    const { docsSection } = await import("../lib/docs-sections.ts")
+    expect(docsSection("/en/docs/")).toBe("docs")
+    expect(docsSection("/ar/docs/installation/")).toBe("docs")
+    expect(docsSection("/en/docs/components/button/")).toBe("components")
+    expect(docsSection("/ar/docs/blocks/hero/")).toBe("blocks")
+    expect(docsSection("/en/docs/blocks/navbar")).toBe("blocks")
+    expect(docsSection("/en/docs/blocks/install/")).toBe("blocks")
+    expect(docsSection("/en/docs/free-blocks/")).toBe("blocks")
+    expect(docsSection("/ar/docs/templates/")).toBe("templates")
+    expect(docsSection("/en/docs/templates/mahaam/")).toBe("templates")
+    expect(docsSection("/docs/components/tabs/")).toBe("components")
   })
 
+  test("the sidebar draws one section: Docs, Components, Blocks or Templates", () => {
+    expect(sidebar).toContain("const section = docsSection(pathname)")
+    expect(sidebar).toContain('section === "components"')
+    expect(sidebar).toContain('section === "blocks"')
+    expect(sidebar).toContain('section === "templates"')
+    expect(sidebar).toContain('{ title: t("introduction"), path: "/docs/" }')
+    expect(sidebar).toContain('{ title: t("installation"), path: "/docs/installation/" }')
+  })
+
+  test("Templates: Mahaam with its Free badge, then the five on their way, which open Coming soon", () => {
+    expect(sidebar).toContain("[...GALLERY_TEMPLATES.filter((template) => template.free), ...GALLERY_TEMPLATES.filter((template) => !template.free)]")
+    expect(sidebar).toContain('{ path: "/coming-soon/", title: locale === "ar" ? template.ar : template.name, badge: "soon" as const, external: true }')
+    for (const [file, free, soon] of [["messages/en.json", "Free", "Coming soon"], ["messages/ar.json", "مجاني", "قريبًا"]]) {
+      const sidebarMessages = JSON.parse(read(file)).docs.sidebar
+      expect(sidebarMessages.free).toBe(free)
+      expect(sidebarMessages.soon).toBe(soon)
+    }
+  })
+
+  test("the phone's menu shows the same list (one DocsNav for both)", () => {
+    expect(sidebar.match(/<DocsNav \/>/g)).toHaveLength(2)
+  })
+})
+
+describe("Sidebar with the Free blocks switch alone", () => {
   test("lists the 17 family pages, Navbar first, and no Free blocks page", () => {
     const env = { ...process.env, NODE_ENV: "production", NEXT_PUBLIC_FREE_BLOCKS: "1" }
     delete env.NEXT_PUBLIC_PRO_INSTALL_PAGE
@@ -192,12 +214,6 @@ describe("Sidebar with the Free blocks switch alone", () => {
     expect(out.families[0]).toBe("/docs/blocks/navbar/")
     expect(out.families).not.toContain("/docs/free-blocks/")
     expect(out.families).not.toContain("/docs/blocks/video-call/")
-  })
-
-  test("the Templates item has its words in both languages", () => {
-    for (const [file, text] of [["messages/en.json", "All templates"], ["messages/ar.json", "كل القوالب"]]) {
-      expect(JSON.parse(read(file)).docs.sidebar.allTemplates).toBe(text)
-    }
   })
 })
 

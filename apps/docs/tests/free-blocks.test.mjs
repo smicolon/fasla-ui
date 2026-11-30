@@ -103,11 +103,10 @@ describe("Free blocks: the switch", () => {
 })
 
 describe("Free blocks: the page and the sidebar", () => {
-  test("the sidebar puts Free blocks right after Install blocks, in the Blocks section", () => {
+  test("with the Pro switch the sidebar puts Free blocks right after Install blocks, in the Blocks section", () => {
     const sidebar = read("components/docs-sidebar.tsx")
     expect(sidebar).toContain("const at = links.findIndex((route) => route.path === PRO_INSTALL_PATH) + 1")
     expect(sidebar).toContain("return [...links.slice(0, at), ...freeRoutes, ...links.slice(at)]")
-    expect(sidebar).toContain("{(blocksRoutes.length > 0 || freeRoutes.length > 0) && (")
   })
 
   test("the page has line tabs (All, then one per family) in one row that scrolls sideways, lazy frames, and only the families in its table of contents", () => {

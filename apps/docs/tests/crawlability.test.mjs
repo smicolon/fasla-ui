@@ -42,14 +42,16 @@ describe("static crawlability", () => {
       "utf8"
     )
 
-    for (const source of [landingSource, sidebarSource]) {
+    // The sidebar builds its items from the catalogue and links them through p().
+    for (const [source, link] of [[landingSource, "href={p(route.path)}"], [sidebarSource, "href={p(item.path)}"]]) {
       expect(source).toContain("componentRouteGroups")
       expect(source).toContain("<Link")
 
       // Catalogue paths are locale-agnostic, so a link must add the prefix.
       // `href={route.path}` shipped once and 404'd every Arabic docs link.
-      expect(source).toContain("href={p(route.path)}")
+      expect(source).toContain(link)
       expect(source).not.toContain("href={route.path}")
+      expect(source).not.toContain("href={item.path}")
     }
   })
 

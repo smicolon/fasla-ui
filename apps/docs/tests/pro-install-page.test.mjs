@@ -106,13 +106,11 @@ describe("Install blocks page: the launch-day switch", () => {
     expect(existsSync(path.join(docsRoot, PAGE_DIR, "page.tsx"))).toBe(false)
   })
 
-  test("the sidebar draws the Blocks section only from the switched routes", () => {
+  test("the sidebar's Blocks section is drawn only from the switched routes", () => {
     const sidebar = read("components/docs-sidebar.tsx")
-    expect(sidebar).toContain("(blocksRoutes.length > 0 || freeRoutes.length > 0) &&")
-    expect(sidebar).toContain('t("blocks")')
-    // Blocks comes right after Getting started.
-    expect(sidebar.indexOf("blocksRoutes.length > 0")).toBeGreaterThan(sidebar.indexOf('t("gettingStarted")'))
-    expect(sidebar.indexOf("blocksRoutes.length > 0")).toBeLessThan(sidebar.indexOf("groups.map("))
+    expect(sidebar).toContain('title: t("blocks"),')
+    // Install blocks comes only with the Pro routes; with the Free blocks switch alone, the family pages.
+    expect(sidebar).toContain("items: (blocksRoutes.length === 0 ? freeFamilyPageRoutes : withFreeBlocks(proBlocks)).map((route) => ({")
   })
 
   test("the page's text never ships to the browser: the layout drops it from the client messages", async () => {
