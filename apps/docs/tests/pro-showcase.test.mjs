@@ -202,13 +202,16 @@ describe("Pro showcase: no promise of blocks or templates that do not exist", ()
 // Her decision of 2026-11-30: the home page keeps its Figma promises
 // (hero, parity panel, FAQ, plan cards), as before the free blocks.
 describe("Home page: plan cards and FAQ", () => {
-  test("the open-source plan has free blocks and strikes through only the Figma file", () => {
+  // Round 9: the open-source card's last line is a normal line: the free Figma file, coming soon.
+  test("the open-source plan has free blocks and the free Figma file, coming soon, and strikes nothing through", () => {
     const pricing = read("app/[locale]/(home)/_components/pricing-section.tsx")
-    expect(pricing).toContain("const MISSING: Record<string, number[]> = { os: [6], pro: [], team: [] }")
+    expect(pricing).toContain("const MISSING: Record<string, number[]> = { os: [], pro: [], team: [] }")
+    const arLanding = JSON.parse(readFileSync(path.join(docsRoot, "messages/ar.json"), "utf8")).landing
+    expect(arLanding.pricing.os.features[6]).toBe("ملف Figma المجاني لفاصلة، قريبًا")
     const en = JSON.parse(readFileSync(path.join(docsRoot, "messages/en.json"), "utf8")).landing
     expect(en.pricing.os.features).toHaveLength(7)
     expect(en.pricing.os.features[5]).toBe("Free blocks to start")
-    expect(en.pricing.os.features[6]).toBe("Fasla's Figma file")
+    expect(en.pricing.os.features[6]).toBe("Fasla's free Figma file, coming soon")
     expect(en.pricing.pro.features[3]).toBe("Every Pro block")
     // The same words as the dashboard's Buy page; the Arabic names the plan as the dashboard does.
     const ar = JSON.parse(readFileSync(path.join(docsRoot, "messages/ar.json"), "utf8")).landing
