@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { getLocale, getTranslations } from "next-intl/server"
 import { atomCounts, atoms } from "@/lib/atoms"
+import { NOT_COMPONENTS } from "@/lib/registry"
 import { AtomIcon } from "./atom-icons"
 import { SectionHead, Stroked } from "./section-head"
 
@@ -11,11 +12,11 @@ const cell =
   "group flex min-h-[76px] flex-1 items-center gap-2.5 py-4 pe-4 ps-5 transition-colors max-[760px]:min-h-16 max-[760px]:pe-3 max-[760px]:ps-3.5"
 
 /**
- * Registry items the table does not show: they have no docs page yet, so they
- * would be names that lead nowhere. Display only: they stay in the registry,
- * the package and the count in the title.
+ * Registry items the table does not show: brand assets, not components
+ * (lib/registry.ts NOT_COMPONENTS). They stay in the registry and the package;
+ * the count in the title leaves them out too.
  */
-export const hiddenAtoms = new Set(["fasla-logo", "social-icons"])
+export const hiddenAtoms = NOT_COMPONENTS
 
 /**
  * Every component in the open-source package, as one contained table: each
