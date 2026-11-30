@@ -1,12 +1,12 @@
 import type { Locale } from "@/i18n/routing"
 
 /**
- * The legal pages are drafts until Smicolon's managing director approves the
- * texts. While this is true every legal page shows the draft banner, carries
- * `noindex`, and stays out of the sitemap. At launch, set it to false here and
- * nowhere else.
+ * The legal pages' draft state. While it is true every legal page shows the
+ * draft banner, carries `noindex`, and stays out of the sitemap. The texts
+ * were approved on 30 November 2026 and are final, so it is false; set it
+ * here and nowhere else.
  */
-export const LEGAL_DRAFT = true
+export const LEGAL_DRAFT = false
 
 /** The five legal documents, in the order the footer lists them. */
 export const legalDocs = ["terms", "license", "refund", "privacy", "imprint"] as const

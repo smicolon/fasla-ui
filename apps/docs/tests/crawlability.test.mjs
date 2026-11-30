@@ -6,16 +6,19 @@ const docsRoot = path.resolve(import.meta.dir, "..")
 
 describe("static crawlability", () => {
   test("publishes every canonical route in the sitemap", async () => {
-    const [{ default: sitemap }, { routes, SITE_URL, localisedPath }] = await Promise.all([
+    const [{ default: sitemap }, { routes, SITE_URL, localisedPath }, { LEGAL_DRAFT, legalDocs, legalPath }] = await Promise.all([
       import("../app/sitemap"),
       import("../lib/seo-routes"),
+      import("../lib/legal"),
     ])
-    // Every canonical route is published once per locale.
+    // Every canonical route is published once per locale, and the five legal
+    // pages once their texts are final (LEGAL_DRAFT false).
     const localeCodes = ["en", "ar"]
     const expectedUrls = [
       ...localeCodes.flatMap((locale) =>
         routes.map((route) => new URL(localisedPath(route.path, locale), SITE_URL).toString()),
       ),
+      ...(LEGAL_DRAFT ? [] : localeCodes.flatMap((locale) => legalDocs.map((doc) => new URL(legalPath(doc, locale), SITE_URL).toString()))),
       `${SITE_URL}/components/`,
     ]
 

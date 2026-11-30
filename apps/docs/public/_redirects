@@ -2,20 +2,20 @@
 # Legal pages: bare paths and the German "Impressum" open the English page;
 # /{en,ar}/impressum opens the Imprint in the same language. Kept in step with
 # bareLegalRedirects and legalAliases in lib/legal.ts (tests/legal-pages.test.mjs).
-# 302 while the texts are drafts; make them 301 at launch (browsers keep a 301 for good).
-/terms /en/terms/ 302
-/terms/ /en/terms/ 302
-/license /en/license/ 302
-/license/ /en/license/ 302
-/refund /en/refund/ 302
-/refund/ /en/refund/ 302
-/privacy /en/privacy/ 302
-/privacy/ /en/privacy/ 302
-/imprint /en/imprint/ 302
-/imprint/ /en/imprint/ 302
-/impressum /en/imprint/ 302
-/impressum/ /en/imprint/ 302
-/en/impressum /en/imprint/ 302
-/en/impressum/ /en/imprint/ 302
-/ar/impressum /ar/imprint/ 302
-/ar/impressum/ /ar/imprint/ 302
+# 301: the texts are final since 30 November 2026 (browsers keep a 301 for good).
+/terms /en/terms/ 301
+/terms/ /en/terms/ 301
+/license /en/license/ 301
+/license/ /en/license/ 301
+/refund /en/refund/ 301
+/refund/ /en/refund/ 301
+/privacy /en/privacy/ 301
+/privacy/ /en/privacy/ 301
+/imprint /en/imprint/ 301
+/imprint/ /en/imprint/ 301
+/impressum /en/imprint/ 301
+/impressum/ /en/imprint/ 301
+/en/impressum /en/imprint/ 301
+/en/impressum/ /en/imprint/ 301
+/ar/impressum /ar/imprint/ 301
+/ar/impressum/ /ar/imprint/ 301

@@ -125,13 +125,17 @@ describe("legal pages", () => {
       .filter((line) => line && !line.startsWith("#"))
       .map((line) => line.split(/\s+/))
     const expected = [
-      ...Object.entries(bareLegalRedirects).flatMap(([name, to]) => [[`/${name}`, to, "302"], [`/${name}/`, to, "302"]]),
+      ...Object.entries(bareLegalRedirects).flatMap(([name, to]) => [[`/${name}`, to, "301"], [`/${name}/`, to, "301"]]),
       ...locales.flatMap((locale) => [
-        [`/${locale}/impressum`, legalPath(legalAliases.impressum, locale), "302"],
-        [`/${locale}/impressum/`, legalPath(legalAliases.impressum, locale), "302"],
+        [`/${locale}/impressum`, legalPath(legalAliases.impressum, locale), "301"],
+        [`/${locale}/impressum/`, legalPath(legalAliases.impressum, locale), "301"],
       ]),
     ]
     expect(rules).toEqual(expected)
+  })
+
+  test("the texts are final: no draft banner, no noindex, in the sitemap", () => {
+    expect(LEGAL_DRAFT).toBe(false)
   })
 
   test("switches the draft banner, noindex and sitemap in one place", async () => {
