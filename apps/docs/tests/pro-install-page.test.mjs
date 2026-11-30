@@ -132,11 +132,10 @@ describe("Install blocks page: the launch-day switch", () => {
   })
 
   test("the route and the header read the documented variable where they use it", () => {
-    expect(read("lib/seo-routes.ts")).toContain(`...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
-    ? [proInstallRoute, ...galleryRoutes, ...figmaRoutes, ...templateRoutes]
-    : process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"
-      ? freeFamilyRoutes
-      : []),`)
+    const routes = read("lib/seo-routes.ts")
+    expect(routes).toContain('...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"')
+    expect(routes).toContain("proInstallRoute,\n        ...galleryRoutes,\n        ...figmaRoutes,\n        ...templateRoutes,")
+    expect(routes).toContain(': process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"\n      ? freeFamilyRoutes\n      : []),')
     expect(read("components/site-header.tsx")).toContain('process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"')
     expect(read("lib/pro-install-page.ts")).toContain(`"${PATH}"`)
   })

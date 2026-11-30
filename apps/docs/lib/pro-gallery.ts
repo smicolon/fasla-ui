@@ -92,10 +92,18 @@ export const familyKey = (path: string) => path.split("/").filter(Boolean).at(-1
 /**
  * The family pages built with the Free blocks switch alone: the families with
  * at least one free Type (all but Video Call). Each shows only its free Types.
- * Navbar, free in full, has no family page: its address sends the reader to
- * the Free blocks page (docs/blocks/navbar/page.tsx).
+ * Navbar, free in full, has its own page (docs/blocks/navbar/page.tsx).
  */
 export const FREE_GALLERY_FAMILIES = GALLERY_FAMILIES.filter((family) => freeCount(familyKey(family.path)) > 0)
+
+/** Navbar's family page: every Navbar Type is free, so it is built whenever the Free blocks switch is on (navbar/page.tsx). */
+export const NAVBAR_PATH = "/docs/blocks/navbar/" as const
+
+/**
+ * Every family page the Free blocks switch builds, in the sidebar's order:
+ * Navbar first, then the families with free Types in the approved order.
+ */
+export const FREE_FAMILY_PAGES = [{ path: NAVBAR_PATH, name: "Navbar", ar: "شريط التنقل" }, ...FREE_GALLERY_FAMILIES] as const
 
 /** A family page's route, locale-agnostic like every catalogue path. */
 export const galleryPath = (family: string) => `/docs/blocks/${family}/` as const

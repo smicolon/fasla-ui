@@ -97,7 +97,7 @@ const PRO_SECTION_PAGES = new Set([
   "apps/docs/app/[locale]/docs/templates/mahaam/page.free.tsx",
   // The templates page: names, pictures and links, no template code.
   "apps/docs/app/[locale]/docs/templates/page.free.tsx",
-  // Navbar's old family address: a redirect to the Free blocks page, no code.
+  // Navbar's family page (all its Types free): the shared family page, no code of its own.
   "apps/docs/app/[locale]/docs/blocks/navbar/page.tsx",
 ])
 const isProPath = (file) => PRO_PATHS.test(file) && !PRO_SECTION_PAGES.has(file) && !isFreeBlockFile(file) && !isFreeStory(file)

@@ -86,9 +86,10 @@ describe("Free blocks: the switch", () => {
     expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/free-blocks/")
     expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/templates/mahaam/")
     expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/templates/")
-    // The family pages of the families with free Types (all but Video Call), free Types only; no Install blocks page.
+    // The family pages of the families with free Types (all but Video Call), Navbar included, free Types only; no Install blocks page.
     const families = out.routes.filter((route) => route.startsWith("/docs/blocks/"))
-    expect(families).toHaveLength(16)
+    expect(families).toHaveLength(17)
+    expect(families[0]).toBe("/docs/blocks/navbar/")
     expect(families).not.toContain("/docs/blocks/install/")
     expect(families).not.toContain("/docs/blocks/video-call/")
     expect(families).toContain("/docs/blocks/hero/")
@@ -245,18 +246,29 @@ describe("Templates page", () => {
   })
 })
 
-// Her decision of 2026-11-30: Navbar's old family address goes to the Free
-// blocks page at Navbar (Coming soon with the switch off).
-describe("Navbar's old family address", () => {
+// Her decision of 2026-11-30 (round 3): Navbar is a family page like the
+// others, all 17 Types free, built whenever the Free blocks switch is on;
+// Coming soon with it off.
+describe("Navbar's family page", () => {
   const page = read("app/[locale]/docs/blocks/navbar/page.tsx")
 
-  test("sends the reader to the Free blocks page at Navbar, or Coming soon with the switch off", () => {
-    expect(page).toContain('process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? `/${locale}${FREE_BLOCKS_PATH}#navbar` : `/${locale}/coming-soon/`')
-    expect(page).toContain('<meta httpEquiv="refresh" content={`0;url=${target(locale)}`} />')
-    expect(page).toContain("robots: { index: false, follow: true }")
+  test("is the shared family page with the switch on, and Coming soon with it off", () => {
+    expect(page).toContain('if (process.env.NEXT_PUBLIC_FREE_BLOCKS === "1") return <BlockFamilyPage locale={locale} family="navbar" />')
+    expect(page).toContain("<meta httpEquiv=\"refresh\" content={`0;url=/${locale}/coming-soon/`} />")
+    expect(page).not.toContain("#navbar")
   })
 
-  test("Navbar has no family page in any state: it is not a gallery family", async () => {
+  test("shows all of Navbar's Types, every one free, in both switch states", async () => {
+    const { FREE_FAMILIES } = await import("../lib/free-blocks.ts")
+    expect(FREE_FAMILIES.find((family) => family.key === "navbar")?.types).toHaveLength(17)
+    expect(read("components/block-family-page.tsx")).toContain('if (free && (!withCode || process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE !== "1")) {')
+    const both = withSwitches("1", "1", ROUTES)
+    expect(both.routes).toContain("/docs/blocks/navbar/")
+    const off = withSwitches(undefined, "1", ROUTES)
+    expect(off.routes).not.toContain("/docs/blocks/navbar/")
+  })
+
+  test("Navbar is not a Pro gallery family", async () => {
     const { GALLERY_FAMILIES, FIGMA_FAMILIES } = await import("../lib/pro-gallery.ts")
     expect([...GALLERY_FAMILIES, ...FIGMA_FAMILIES].some((family) => family.path === "/docs/blocks/navbar/")).toBe(false)
   })

@@ -22,6 +22,8 @@ const docsRoot = path.resolve(import.meta.dir, "..")
 const read = (file) => readFileSync(path.join(docsRoot, file), "utf8")
 const PAGE = "app/[locale]/docs/blocks/[family]/page.gallery.tsx"
 const COMPONENT = "components/pro-gallery.tsx"
+// The family page's body, shared by [family]/page.gallery.tsx and navbar/page.tsx.
+const FAMILY_PAGE = "components/block-family-page.tsx"
 const TEMPLATE_PAGE = "app/[locale]/docs/templates/[template]/page.pro.tsx"
 
 describe("Pro gallery: the preview host's address", () => {
@@ -38,7 +40,7 @@ describe("Pro gallery: the preview host's address", () => {
   })
 
   test("the pages read the variable where they use it, so the build inlines it", () => {
-    expect(read(PAGE)).toContain("previewBase(process.env.NEXT_PUBLIC_PRO_PREVIEW_URL)")
+    expect(read(FAMILY_PAGE)).toContain("previewBase(process.env.NEXT_PUBLIC_PRO_PREVIEW_URL)")
     expect(read(TEMPLATE_PAGE)).toContain("previewBase(process.env.NEXT_PUBLIC_PRO_PREVIEW_URL)")
   })
 })
@@ -230,15 +232,17 @@ describe("Pro gallery: preview only", () => {
   })
 
   test("with the Free blocks switch alone a family page lists only the families with free Types, and shows only those", () => {
-    const page = read(PAGE)
-    expect(page).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [...GALLERY_FAMILIES, ...FIGMA_FAMILIES] : FREE_GALLERY_FAMILIES')
-    expect(page).toContain('if (process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE !== "1") {')
-    expect(page).toContain("<FreeFamilyGallery base={base} family={free}")
+    expect(read(PAGE)).toContain('process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [...GALLERY_FAMILIES, ...FIGMA_FAMILIES] : FREE_GALLERY_FAMILIES')
+    expect(read(PAGE)).toContain("<BlockFamilyPage locale={locale} family={family} />")
+    const body = read(FAMILY_PAGE)
+    // Free in full (Navbar), or the Free blocks switch alone: the free Types only.
+    expect(body).toContain('if (free && (!withCode || process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE !== "1")) {')
+    expect(body).toContain("<FreeFamilyGallery base={base} family={free}")
   })
 
   test("no code, no copy button, no registry, no install command", () => {
     // The family page's free branch shows code and install through FreeFamilyGallery (pro-gallery.tsx), as the Free blocks page does.
-    for (const file of [PAGE, TEMPLATE_PAGE, "components/pro-gallery-page.tsx", "lib/pro-gallery.ts"]) {
+    for (const file of [PAGE, FAMILY_PAGE, TEMPLATE_PAGE, "components/pro-gallery-page.tsx", "lib/pro-gallery.ts"]) {
       const source = read(file)
       expect(source, file).not.toContain("CodeBlock")
       expect(source, file).not.toContain("clipboard")

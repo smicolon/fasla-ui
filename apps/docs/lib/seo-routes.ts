@@ -3,7 +3,7 @@ import { locales, defaultLocale, type Locale } from "@/i18n/routing"
 import { registryCounts } from "@/lib/registry"
 import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 import { FREE_BLOCKS_PATH, freeCount } from "@/lib/free-blocks"
-import { FIGMA_FAMILIES, FREE_GALLERY_FAMILIES, GALLERY_FAMILIES, GALLERY_TEMPLATES, familyKey } from "@/lib/pro-gallery"
+import { FIGMA_FAMILIES, FREE_FAMILY_PAGES, GALLERY_FAMILIES, GALLERY_TEMPLATES, NAVBAR_PATH, familyKey } from "@/lib/pro-gallery"
 
 export const SITE_URL = "https://fasla.smicolon.com"
 
@@ -836,8 +836,12 @@ const freeRoute = {
   },
 } as const satisfies FreeRoute
 
-/** The family pages with the Free blocks switch alone: each family's free Types (FREE_GALLERY_FAMILIES). */
-const freeFamilyRoutes = FREE_GALLERY_FAMILIES.map(
+/**
+ * The family pages the Free blocks switch builds (FREE_FAMILY_PAGES): Navbar
+ * (all its Types, with or without the Pro switch), and with the Free blocks
+ * switch alone the families with free Types, each with those only.
+ */
+const freeFamilyRoutes = FREE_FAMILY_PAGES.map(
   (family) =>
     ({
       kind: "freeFamily",
@@ -907,7 +911,13 @@ export const routes: readonly CatalogueRoute[] = [
   ...catalogue,
   ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? [freeRoute] : []),
   ...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
-    ? [proInstallRoute, ...galleryRoutes, ...figmaRoutes, ...templateRoutes]
+    ? [
+        proInstallRoute,
+        ...galleryRoutes,
+        ...figmaRoutes,
+        ...templateRoutes,
+        ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? freeFamilyRoutes.filter((route) => route.path === NAVBAR_PATH) : []),
+      ]
     : process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"
       ? freeFamilyRoutes
       : []),
@@ -924,6 +934,11 @@ export const componentRoutes = routes.filter(
 /** The Blocks section's pages, empty while its switch is off. */
 export const blocksRoutes = routes.filter(
   (route): route is Extract<CatalogueRoute, { kind: "blocks" }> => route.kind === "blocks"
+)
+
+/** The family pages the Free blocks switch builds (Navbar; with the Pro switch off, every family with free Types). */
+export const freeFamilyPageRoutes = routes.filter(
+  (route): route is Extract<CatalogueRoute, { kind: "freeFamily" }> => route.kind === "freeFamily"
 )
 
 /** The Free blocks page, absent while its switch is off. */
