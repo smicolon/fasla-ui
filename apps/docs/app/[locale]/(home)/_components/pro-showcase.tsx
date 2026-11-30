@@ -194,7 +194,8 @@ export async function ProBlocksShowcase() {
 }
 
 /**
- * "Templates, on their way." Six example sites in a rail that runs
+ * "Templates, on their way." (with the Free blocks switch: "Templates,
+ * starting with Mahaam.") Six example sites in a rail that runs
  * past the page edge; on hover each card scrolls through its page.
  */
 export async function ProTemplatesShowcase() {
@@ -203,7 +204,12 @@ export async function ProTemplatesShowcase() {
   return (
     <section id="templates" aria-labelledby="tp-h" className="pb-[var(--l-section)]">
       <div className="l-wrap">
-        <SectionHead id="tp-h" center title={<Stroked text={t("title")} />} lede={t("lede")} />
+        {/* With the Free blocks switch Mahaam is free and live, so the title and lede say so (written out, so the bundler folds it). */}
+        {process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? (
+          <SectionHead id="tp-h" center title={<Stroked text={t("titleFree")} />} lede={t("ledeFree")} />
+        ) : (
+          <SectionHead id="tp-h" center title={<Stroked text={t("title")} />} lede={t("lede")} />
+        )}
       </div>
       <ProTemplateRail />
     </section>
