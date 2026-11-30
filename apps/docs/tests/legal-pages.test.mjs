@@ -220,3 +220,33 @@ describe("Legal pages: the final text of 2026-11-30", () => {
     }
   })
 })
+
+// Her 8 consistency fixes of 30 November 2026 (LEGAL-CONFLICTS.md, checked against the final text).
+describe("Legal pages: the consistency fixes of 2026-11-30", () => {
+  const text = (locale, doc) => readFileSync(path.join(import.meta.dir, `../content/legal/${locale}/${doc}.mdx`), "utf8")
+  const cases = [
+    ["refund", "End Products you already delivered or shipped may stay in use, as described in the License Agreement (section 8).", "أما المنتجات النهائية التي سلّمتها أو أطلقتها فيجوز أن تبقى قيد الاستخدام، كما هو موضح في اتفاقية الترخيص (القسم 8)."],
+    ["terms", "Before you pay you accept the Terms of Service and the License, confirm that you have read the Privacy Policy, and confirm that you want immediate access (see our Refund and Withdrawal Policy).", "قبل أن تدفع توافق على شروط الخدمة والترخيص، وتؤكد أنك قرأت سياسة الخصوصية، وتؤكد رغبتك في الوصول الفوري (انظر سياسة الاسترجاع والانسحاب لدينا)."],
+    ["terms", "The English version of these terms, the License Agreement, the Refund and Withdrawal Policy and the Privacy Policy prevails over any translation.", "النسخة الإنجليزية من هذه الشروط واتفاقية الترخيص وسياسة الاسترجاع والانسحاب وسياسة الخصوصية هي المعتمدة عند أي اختلاف مع أي ترجمة."],
+    ["refund", "paying the difference between the two prices at the time of the upgrade, as shown at checkout, taxes included", "بدفع الفرق بين سعري الخطتين وقت الترقية كما يظهر في صفحة الدفع، شاملًا الضريبة"],
+    ["privacy", "[Polar Software, Inc.](https://polar.sh/legal/privacy)", "[Polar Software, Inc.](https://polar.sh/legal/privacy)"],
+    ["privacy", "the waitlist on the Fasla documentation site (fasla.smicolon.com), and your purchases of Fasla Pro and Fasla Team.", "وقائمة الانتظار في موقع توثيق فاصلة (fasla.smicolon.com) ومشترياتك للخطة الاحترافية وخطة الفريق."],
+    ["license", "Do not give them to anyone outside your plan, and do not post them publicly.", "لا تعطهما لأحد خارج خطتك ولا تنشرهما علنًا."],
+    ["refund", "A partial refund, such as the refund of an upgrade (section 8), does not end your license unless we tell you so in writing.", "الاسترجاع الجزئي، مثل استرجاع الترقية (القسم 8)، لا ينهي ترخيصك ما لم نخبرك بذلك كتابةً."],
+  ]
+
+  test("each of the 8 places carries the approved wording, in English and Arabic", () => {
+    for (const [doc, en, ar] of cases) {
+      expect(text("en", doc), doc).toContain(en)
+      expect(text("ar", doc), doc).toContain(ar)
+    }
+  })
+
+  test("the old wording is gone", () => {
+    expect(text("en", "refund")).not.toMatch(/in good faith|EUR 200/)
+    expect(text("ar", "refund")).not.toMatch(/بحسن نية|200 يورو/)
+    expect(text("en", "privacy") + text("ar", "privacy")).not.toContain("checkout-buyer-terms")
+    expect(text("en", "license")).not.toContain("Do not give it")
+    expect(text("ar", "license")).not.toContain("لا تعطه ")
+  })
+})
