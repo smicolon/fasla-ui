@@ -1,7 +1,6 @@
 import type { Metadata, ResolvingMetadata } from "next"
 import type { MDXComponents } from "mdx/types"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { Alert, AlertDescription, AlertTitle } from "@fasla-ui/ui/alert/alert"
 import { DocsToc } from "@/components/docs-toc"
 import { legalTexts } from "@/content/legal"
 import { locales, type Locale } from "@/i18n/routing"
@@ -37,13 +36,6 @@ export async function legalMetadata(
     openGraph: { title, description: t("description"), url: url(locale), images: openGraph?.images },
   }
 }
-
-/**
- * The banner's text in light mode: the warning amber mixed toward the
- * foreground, so it reads at more than 4.5:1 on the soft amber ground (plain
- * --warning is about 3.2:1). Dark mode keeps the Alert's own colour.
- */
-const draftInk = "text-[color:color-mix(in_oklch,var(--warning)_55%,var(--foreground))] dark:text-warning"
 
 /** The page's own classes for what the MDX renders, so a text file needs no markup. */
 const baseProse: MDXComponents = {
@@ -122,7 +114,7 @@ function proseFor(locale: string, doc: LegalDoc): MDXComponents {
 
 /**
  * One legal document: the landing page's nav and footer, the title, the date
- * of the text, the draft banner while LEGAL_DRAFT holds, the text from its MDX
+ * of the text, the text from its MDX
  * file, and the contents beside it on wide screens. The language switch in
  * the nav swaps only the locale, so the reader stays on the same document.
  */
@@ -153,12 +145,6 @@ export async function LegalPage({ doc, params }: { doc: LegalDoc; params: Promis
                     {t("lastUpdated", { date: formatLegalDate(text.lastUpdated, locale) })}
                   </time>
                 </p>
-                {LEGAL_DRAFT && (
-                  <Alert variant="warning" type="soft" className="mt-8">
-                    <AlertTitle className={draftInk}>{t("draft.title")}</AlertTitle>
-                    <AlertDescription className={draftInk}>{t("draft.description")}</AlertDescription>
-                  </Alert>
-                )}
               </header>
 
               <div className="mt-12 text-base leading-7 text-[color:var(--l-fg-2)] sm:text-[17px] sm:leading-[1.75]">

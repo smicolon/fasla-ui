@@ -3569,10 +3569,6 @@
   "legal": {
     "nav": "Legal",
     "lastUpdated": "Last updated {date}",
-    "draft": {
-      "title": "Draft for review",
-      "description": "Not in force until approved."
-    },
     "terms": {
       "title": "Terms of Service",
       "meta": "Terms of Service | Fasla",

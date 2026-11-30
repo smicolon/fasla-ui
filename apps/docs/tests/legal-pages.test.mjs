@@ -144,7 +144,7 @@ describe("legal pages", () => {
 
     const layout = read("app/[locale]/(home)/_components/legal-page.tsx")
     expect(layout).toContain("robots: LEGAL_DRAFT ? { index: false, follow: true } : undefined")
-    expect(layout).toContain("{LEGAL_DRAFT && (")
+    expect(layout).not.toContain("<Alert")
 
     const { default: sitemap } = await import("../app/sitemap")
     const legalUrls = sitemap()
@@ -169,7 +169,8 @@ describe("legal pages", () => {
         for (const key of ["title", "meta", "description"]) expect(legal[doc][key]).toBeString()
       }
       expect(legal.lastUpdated).toContain("{date}")
-      expect(legal.draft.title).toBeString()
+      // The texts are final (30 November 2026): no draft banner and no banner words.
+      expect(legal).not.toHaveProperty("draft")
     }
     // The footer names each page by its title, the same words as the H1.
     const titles = (locale) => legalDocs.map((doc) => JSON.parse(read(`messages/${locale}.json`)).legal[doc].title)

@@ -1,10 +1,10 @@
 import type { Locale } from "@/i18n/routing"
 
 /**
- * The legal pages' draft state. While it is true every legal page shows the
- * draft banner, carries `noindex`, and stays out of the sitemap. The texts
- * were approved on 30 November 2026 and are final, so it is false; set it
- * here and nowhere else.
+ * The legal pages' draft state. While it is true every legal page carries
+ * `noindex` and stays out of the sitemap. The texts were approved on 30
+ * November 2026 and are final, so it is false, and the draft banner is gone;
+ * set it here and nowhere else.
  */
 export const LEGAL_DRAFT = false
 
