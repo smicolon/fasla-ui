@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { Badge } from "@fasla-ui/ui/badge/badge"
 import { cn } from "@/lib/utils"
-import { blocksRoutes, componentRouteGroups, freeRoutes, routeText, templatesRoutes } from "@/lib/seo-routes"
-import { GALLERY_TEMPLATES, previewBase, sidebarShowsBlocksPath, sidebarShowsTemplatePath } from "@/lib/pro-gallery"
+import { blocksRoutes, componentRouteGroups, freeFamilyPageRoutes, freeRoutes, routeText, templatesRoutes } from "@/lib/seo-routes"
+import { GALLERY_TEMPLATES, TEMPLATES_INDEX_PATH, previewBase, sidebarShowsBlocksPath, sidebarShowsTemplatePath } from "@/lib/pro-gallery"
 import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 import type { Locale } from "@/i18n/routing"
 
@@ -94,6 +94,21 @@ function DocsNav() {
   const groups = componentRouteGroups
   const { blocks: blocksLinks, templates: templatesLinks } = useProSectionLinks()
 
+  // With the Free blocks switch alone (no Pro routes): one item per family
+  // page (Navbar first), each with its free Types, and one Templates item that
+  // opens the templates page. With the Pro switch too, the sections as before.
+  const freeOnly = blocksRoutes.length === 0 && freeFamilyPageRoutes.length > 0
+  const blocksItems: { path: string; title: string }[] = freeOnly
+    ? freeFamilyPageRoutes.map((route) => ({ path: route.path, title: routeText(route, locale).h1 }))
+    : withFreeBlocks(blocksLinks).map((route) => ({ path: route.path, title: routeText(route, locale).h1 }))
+  const templatesItems: { path: string; title: string; free?: boolean }[] = freeOnly
+    ? [{ path: TEMPLATES_INDEX_PATH, title: t("allTemplates") }]
+    : templatesLinks.map((route) => ({
+        path: route.path,
+        title: routeText(route, locale).h1,
+        free: GALLERY_TEMPLATES.some((template) => template.path === route.path && template.free),
+      }))
+
   const gettingStarted = [
     { title: t("introduction"), path: "/docs/" },
     { title: t("installation"), path: "/docs/installation/" },
@@ -129,14 +144,14 @@ function DocsNav() {
           <div className="space-y-2">
             <h4 className="text-sm font-semibold text-foreground">{t("blocks")}</h4>
             <ul className="space-y-1">
-              {withFreeBlocks(blocksLinks).map((route) => (
-                <li key={route.path}>
+              {blocksItems.map((item) => (
+                <li key={item.path}>
                   <Link
-                    href={p(route.path)}
-                    aria-current={isActive(route.path) ? "page" : undefined}
-                    className={linkClass(isActive(route.path))}
+                    href={p(item.path)}
+                    aria-current={isActive(item.path) ? "page" : undefined}
+                    className={linkClass(isActive(item.path))}
                   >
-                    {routeText(route, locale).h1}
+                    {item.title}
                   </Link>
                 </li>
               ))}
@@ -144,20 +159,21 @@ function DocsNav() {
           </div>
         )}
 
-        {/* Only live templates; with none live, no Templates section. */}
-        {templatesLinks.length > 0 && (
+        {/* Only live templates; with none live, no Templates section. With
+            the Free blocks switch alone, one item: the templates page. */}
+        {templatesItems.length > 0 && (
           <div className="space-y-2">
             <h4 className="text-sm font-semibold text-foreground">{t("templates")}</h4>
             <ul className="space-y-1">
-              {templatesLinks.map((route) => (
-                <li key={route.path}>
+              {templatesItems.map((item) => (
+                <li key={item.path}>
                   <Link
-                    href={p(route.path)}
-                    aria-current={isActive(route.path) ? "page" : undefined}
-                    className={cn(linkClass(isActive(route.path)), "flex items-center gap-2")}
+                    href={p(item.path)}
+                    aria-current={isActive(item.path) ? "page" : undefined}
+                    className={cn(linkClass(isActive(item.path)), "flex items-center gap-2")}
                   >
-                    {routeText(route, locale).h1}
-                    {GALLERY_TEMPLATES.some((template) => template.path === route.path && template.free) ? (
+                    {item.title}
+                    {item.free ? (
                       <Badge variant="soft" tone="success" size="sm">
                         {t("free")}
                       </Badge>

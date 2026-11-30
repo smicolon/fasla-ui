@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
+import { spawnSync } from "node:child_process"
 import path from "node:path"
 import {
   FIGMA_FAMILIES,
@@ -152,17 +153,51 @@ describe("Pro gallery: the Blocks sidebar shows live families only", () => {
   test("the sidebar filters its Templates links the same way, and shows no section with none live", () => {
     const sidebar = read("components/docs-sidebar.tsx")
     expect(sidebar).toContain("templatesRoutes.filter((route) => sidebarShowsTemplatePath(route.path, base, manifest))")
-    expect(sidebar).toContain("{templatesLinks.length > 0 && (")
-    expect(sidebar).toContain("{templatesLinks.map((route) => (")
+    expect(sidebar).toContain(": templatesLinks.map((route) => ({")
+    expect(sidebar).toContain("{templatesItems.length > 0 && (")
     expect(sidebar).not.toContain("{templatesRoutes.map(")
   })
 
   test("the sidebar filters its Blocks links with it, and the section stays behind the switch", () => {
     const sidebar = read("components/docs-sidebar.tsx")
     expect(sidebar).toContain("blocksRoutes.filter((route) => sidebarShowsBlocksPath(route.path, base, manifest))")
-    expect(sidebar).toContain("{withFreeBlocks(blocksLinks).map((route) => (")
+    expect(sidebar).toContain(": withFreeBlocks(blocksLinks).map((route) => ({ path: route.path, title: routeText(route, locale).h1 }))")
     // The section also shows with the Free blocks switch alone, for the Free blocks page.
     expect(sidebar).toContain("{(blocksRoutes.length > 0 || freeRoutes.length > 0) && (")
+  })
+})
+
+// Her decision of 2026-11-30 (round 3): with the Free blocks switch alone the
+// sidebar lists one item per family page (Navbar first), no "Free blocks"
+// item, and one Templates item that opens the templates page.
+describe("Sidebar with the Free blocks switch alone", () => {
+  const sidebar = read("components/docs-sidebar.tsx")
+
+  test("switches on the Pro routes being absent", () => {
+    expect(sidebar).toContain("const freeOnly = blocksRoutes.length === 0 && freeFamilyPageRoutes.length > 0")
+    expect(sidebar).toContain("? freeFamilyPageRoutes.map((route) => ({ path: route.path, title: routeText(route, locale).h1 }))")
+    expect(sidebar).toContain('? [{ path: TEMPLATES_INDEX_PATH, title: t("allTemplates") }]')
+  })
+
+  test("lists the 17 family pages, Navbar first, and no Free blocks page", () => {
+    const env = { ...process.env, NODE_ENV: "production", NEXT_PUBLIC_FREE_BLOCKS: "1" }
+    delete env.NEXT_PUBLIC_PRO_INSTALL_PAGE
+    const result = spawnSync("bun", ["-e", `
+      const { freeFamilyPageRoutes, blocksRoutes } = await import("./lib/seo-routes.ts")
+      console.log(JSON.stringify({ families: freeFamilyPageRoutes.map((r) => r.path), blocks: blocksRoutes.length }))
+    `], { cwd: docsRoot, env, encoding: "utf8" })
+    const out = JSON.parse(result.stdout.trim().split("\n").at(-1))
+    expect(out.blocks).toBe(0)
+    expect(out.families).toHaveLength(17)
+    expect(out.families[0]).toBe("/docs/blocks/navbar/")
+    expect(out.families).not.toContain("/docs/free-blocks/")
+    expect(out.families).not.toContain("/docs/blocks/video-call/")
+  })
+
+  test("the Templates item has its words in both languages", () => {
+    for (const [file, text] of [["messages/en.json", "All templates"], ["messages/ar.json", "كل القوالب"]]) {
+      expect(JSON.parse(read(file)).docs.sidebar.allTemplates).toBe(text)
+    }
   })
 })
 

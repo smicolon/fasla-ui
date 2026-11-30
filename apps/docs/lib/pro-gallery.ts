@@ -82,6 +82,9 @@ export const GALLERY_TEMPLATES = [
   { path: "/docs/templates/majalla/", name: "Majalla", ar: "مجلة", code: false, free: false },
 ] as const
 
+/** The templates page: every template, built with the Free blocks switch (templates/page.free.tsx). */
+export const TEMPLATES_INDEX_PATH = "/docs/templates/" as const
+
 export type GalleryTemplate = (typeof GALLERY_TEMPLATES)[number]
 
 export type GalleryFamily = (typeof GALLERY_FAMILIES)[number]
