@@ -35,6 +35,11 @@ describe("Fasla Pro showcase", () => {
     }
   })
 
+  test("the templates rail starts with Mahaam, then the other five in their order", () => {
+    const keys = [...rail.matchAll(/\["([a-z]+)", \d+\]/g)].map((m) => m[1])
+    expect(keys).toEqual(["mahaam", "rihla", "qahwahouse", "sanad", "dar", "majalla"])
+  })
+
   test("has a picture for every card in both languages and both themes", () => {
     const families = [...showcase.matchAll(/\["[a-z]+", "([a-z]+)", \d+, \d+\]/g)].map((m) => m[1])
     const templates = [...rail.matchAll(/\["[a-z]+", \d+\]/g)].length

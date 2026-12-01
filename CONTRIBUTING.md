@@ -112,6 +112,9 @@ packages/fasla-ui/registry/ui/component-name/
 - **Motion.** Animation respects `prefers-reduced-motion`.
 - **States.** Cover loading, empty, error and disabled states where they apply.
 - **Light and dark.** Check both themes.
+- **Template card images.** A template card image on the docs site must match
+  the real template UI: take it from the template itself, in each theme and
+  language, never from a mockup.
 
 ### Localisation
 
