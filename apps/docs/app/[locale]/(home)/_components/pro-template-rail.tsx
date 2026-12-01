@@ -7,13 +7,13 @@ import { Button } from "@fasla-ui/ui/button/button"
 import { ArrowEndIcon } from "./icons"
 import { landingLinks } from "./links"
 
-/** The templates in order: [message key, picture height at 582px wide]. Brands are fictional. */
+/** The templates in order, Mahaam first: [message key, picture height at 582px wide]. Mahaam's pictures are the real template; the other five are mockups of templates not built yet. Brands are fictional. */
 const TEMPLATES: [string, number][] = [
+  ["mahaam", 2711],
   ["rihla", 1746],
   ["qahwahouse", 1435],
   ["sanad", 1369],
   ["dar", 1488],
-  ["mahaam", 1402],
   ["majalla", 1402],
 ]
 
