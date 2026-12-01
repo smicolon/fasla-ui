@@ -1,6 +1,6 @@
 import { freeCount } from "@/lib/free-blocks"
 import { GALLERY_TEMPLATES, familyKey } from "@/lib/pro-gallery"
-import { blocksLink, templatesLink } from "@/lib/pro-install-page"
+import { blocksLink, buyLink, templatesLink } from "@/lib/pro-install-page"
 
 /** The Coming soon page, for what is announced but not out yet. */
 const comingSoon = (locale: string) => `/${locale}/coming-soon/`
@@ -73,10 +73,12 @@ export type Switches = { free: boolean; pro: boolean }
  * Where a Pro section card goes (every card is in exactly one of the four
  * lists above):
  * - a family in code: its family page with either switch on, else Coming soon;
- * - a family only in Figma, no family, or Video Call (no free Type): its own
- *   Coming soon page, always.
+ * - a family only in Figma, or no family: its own Coming soon page, always;
+ * - Video Call (no free Type): its own Coming soon page, and with the Pro
+ *   switch (launch day) its family page.
  */
 export function cardLink(locale: string, key: string, { free, pro }: Switches): string {
+  if (pro && key in CARD_PRO_ONLY_PAGES) return `/${locale}/docs/blocks/${CARD_PRO_ONLY_PAGES[key as keyof typeof CARD_PRO_ONLY_PAGES]}/`
   if (key in CARD_FAMILY_PAGES) {
     const path = CARD_FAMILY_PAGES[key as keyof typeof CARD_FAMILY_PAGES]
     return pro || (free && freeCount(familyKey(path)) > 0) ? `/${locale}${path}` : comingSoon(locale)
@@ -106,7 +108,8 @@ export const templatePagePath = (key: string) => `/docs/templates/${key}/`
  * - `templates` (the header's Templates link and "See all templates"): the
  *   templates page with the Free blocks switch on, else Coming soon.
  * - `card` and `templateCard`: one card's page (cardLink, templateCardLink).
- * - `pro` and `team` (the plan cards' buttons): Coming soon, until checkout.
+ * - `pro` and `team` (the plan cards' buttons): Coming soon, until launch day
+ *   (NEXT_PUBLIC_PRO_INSTALL_PAGE=1), then the dashboard's buy page.
  * - `components` points at the first component page: there is no components
  *   index yet.
  * The switches are tested here, inline, so the bundler folds them (see
@@ -124,8 +127,8 @@ export const landingLinks = {
   templateCard: (locale: string, key: string) =>
     templateCardLink(locale, key, { free: process.env.NEXT_PUBLIC_FREE_BLOCKS === "1", pro: process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" }),
   templates: (locale: string) => templatesLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"),
-  pro: comingSoon,
-  team: comingSoon,
+  pro: (locale: string) => (process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? buyLink(locale, "pro") : comingSoon(locale)),
+  team: (locale: string) => (process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? buyLink(locale, "team") : comingSoon(locale)),
   // Relative, so it opens the Storybook built and deployed with this site
   // (build:pages serves it at /components/), on whichever host serves the page.
   storybook: "/components/?path=/docs/ui-button--docs",
