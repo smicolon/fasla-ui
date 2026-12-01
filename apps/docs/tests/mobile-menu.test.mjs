@@ -40,7 +40,8 @@ describe("the phone menu", () => {
       return [...source.slice(from, source.indexOf(end, from)).matchAll(/\{t\("(\w+)"\)\}/g)].map((m) => m[1])
     }
     expect(panelLabels(landing)).toEqual(desktop(landing, "<nav", "</nav>"))
-    expect(panelLabels(docsHeader)).toEqual(desktop(docsHeader, "{/* Desktop Nav Links */}", "{/* Right:"))
+    // The docs header's phone menu adds "Sign in" on launch day (NEXT_PUBLIC_PRO_INSTALL_PAGE=1), outside its nav links.
+    expect(panelLabels(docsHeader)).toEqual([...desktop(docsHeader, "{/* Desktop Nav Links */}", "{/* Right:"), "signIn"])
     expect(panelLabels(landing)).toEqual(["docs", "components", "blocks", "templates", "github"])
   })
 

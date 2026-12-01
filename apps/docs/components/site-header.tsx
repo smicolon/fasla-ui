@@ -7,7 +7,7 @@ import { ThemeToggle } from "./theme-toggle"
 import { LocaleSwitcher } from "./locale-switcher"
 import { MobileMenuButton, MobileMenuPanel, useMobileMenu } from "./mobile-menu"
 import { localeDirection, type Locale } from "@/i18n/routing"
-import { blocksLink, templatesLink } from "@/lib/pro-install-page"
+import { blocksLink, signInLink, templatesLink } from "@/lib/pro-install-page"
 
 export function SiteHeader() {
   const menu = useMobileMenu("mobile-menu")
@@ -21,6 +21,8 @@ export function SiteHeader() {
   // Free blocks switch is on (lib/pro-install-page.ts); until then Coming soon.
   const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")
   const templatesHref = templatesLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")
+  // Launch day (NEXT_PUBLIC_PRO_INSTALL_PAGE=1): a Sign in link to the dashboard beside "Get started".
+  const signInHref = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? signInLink(locale) : null
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
@@ -91,6 +93,14 @@ export function SiteHeader() {
         <div className="flex items-center gap-1 sm:gap-2 ps-1 sm:ps-2 border-s border-border/40">
           <LocaleSwitcher />
           <ThemeToggle />
+          {signInHref && (
+            <a
+              href={signInHref}
+              className="hidden sm:inline-flex items-center justify-center rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            >
+              {t("signIn")}
+            </a>
+          )}
           <Link
             href={p("/docs")}
             className="hidden sm:inline-flex items-center justify-center rounded-full border border-foreground px-4 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
@@ -116,6 +126,7 @@ export function SiteHeader() {
           { href: blocksHref, label: t("blocks") },
           { href: templatesHref, label: t("templates") },
           { href: "https://github.com/smicolon/fasla-ui", label: t("github"), newTab: true },
+          ...(signInHref ? [{ href: signInHref, label: t("signIn") }] : []),
         ]}
         cta={{ href: p("/docs"), label: t("getStarted") }}
         className="md:hidden absolute inset-x-4 top-full mt-2 rounded-2xl border border-border/40 bg-background shadow-lg p-4 animate-in fade-in slide-in-from-top-2"

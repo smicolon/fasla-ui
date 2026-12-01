@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 import { Button } from "@fasla-ui/ui/button/button"
 import { MobileMenuButton, MobileMenuPanel, useMobileMenu } from "@/components/mobile-menu"
-import { blocksLink } from "@/lib/pro-install-page"
+import { blocksLink, signInLink } from "@/lib/pro-install-page"
 import { cn } from "@/lib/utils"
 import { MoonIcon, SunIcon } from "./icons"
 import { Lockup } from "./lockup"
@@ -33,6 +33,8 @@ export function LandingNav() {
   const themeLabel = useThemeActionLabel()
   // The Free blocks page once its switch is on; Coming soon until then.
   const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")
+  // Launch day (NEXT_PUBLIC_PRO_INSTALL_PAGE=1): a Sign in link to the dashboard beside "Get started".
+  const signInHref = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? signInLink(locale) : null
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background">
@@ -93,6 +95,11 @@ export function LandingNav() {
             <span className="sr-only dark:hidden">{tn("themeToDark")}</span>
             <span className="sr-only hidden dark:inline">{tn("themeToLight")}</span>
           </Button>
+          {signInHref && (
+            <Button asChild variant="ghost" size="sm" className="font-normal text-muted-foreground max-[760px]:hidden">
+              <a href={signInHref}>{tn("signIn")}</a>
+            </Button>
+          )}
           <Button asChild size="sm" className="max-[760px]:hidden">
             <Link href={landingLinks.docs(locale)}>{tc("start")}</Link>
           </Button>
@@ -112,6 +119,7 @@ export function LandingNav() {
           { href: blocksHref, label: t("blocks") },
           { href: landingLinks.templates(locale), label: t("templates") },
           { href: landingLinks.github, label: t("github"), newTab: true },
+          ...(signInHref ? [{ href: signInHref, label: tn("signIn") }] : []),
         ]}
         cta={{ href: landingLinks.docs(locale), label: tc("start") }}
         className="absolute inset-x-0 top-full border-b bg-background px-4 pb-4 pt-2 shadow-lg min-[761px]:hidden"
