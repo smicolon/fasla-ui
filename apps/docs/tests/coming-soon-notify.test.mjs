@@ -46,8 +46,9 @@ describe("Coming soon: Notify me about Pro", () => {
     expect(page).not.toContain("mailto:")
     expect(page).not.toContain("notifyProMailto")
     const form = read("app/[locale]/(home)/_components/waitlist-form.tsx")
-    expect(form).toContain('href={notifyProMailto(t("notifySubject"))}')
-    expect(form).toContain('{t("notify")}')
+    // Launch day (NEXT_PUBLIC_PRO_INSTALL_PAGE=1) swaps the two texts for their Launch keys (tests/launch-site-links.test.mjs).
+    expect(form).toContain('href={notifyProMailto(t(launch ? "notifySubjectLaunch" : "notifySubject"))}')
+    expect(form).toContain('{t(launch ? "notifyLaunch" : "notify")}')
     expect(form).not.toContain("mailto:")
   })
 })

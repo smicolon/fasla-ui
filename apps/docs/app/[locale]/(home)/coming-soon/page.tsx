@@ -18,13 +18,14 @@ export async function generateMetadata(
   const t = await getTranslations({ locale: locale as Locale, namespace: "landing.soon" })
   const url = (l: string) => new URL(landingLinks.comingSoon(l), SITE_URL).toString()
   const { openGraph } = await parent
+  const lede = t(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? "ledeLaunch" : "lede")
 
   return {
     title: t("meta"),
-    description: t("lede"),
+    description: lede,
     robots: { index: false, follow: true },
     alternates: { canonical: url(locale), languages: Object.fromEntries(locales.map((l) => [l, url(l)])) },
-    openGraph: { title: t("meta"), description: t("lede"), url: url(locale), images: openGraph?.images },
+    openGraph: { title: t("meta"), description: lede, url: url(locale), images: openGraph?.images },
   }
 }
 

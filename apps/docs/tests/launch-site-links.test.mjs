@@ -1,0 +1,131 @@
+import { describe, expect, test } from "bun:test"
+import { readFileSync } from "node:fs"
+import { spawnSync } from "node:child_process"
+import path from "node:path"
+
+const docsRoot = path.resolve(import.meta.dir, "..")
+const read = (file) => readFileSync(path.join(docsRoot, file), "utf8")
+const landingNav = read("app/[locale]/(home)/_components/landing-nav.tsx")
+const siteHeader = read("components/site-header.tsx")
+const SWITCH = 'process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"'
+
+/** Runs a snippet in a fresh Bun process so the switch is read at import time. */
+function run(value, code) {
+  const env = { ...process.env, NODE_ENV: "production" }
+  delete env.NEXT_PUBLIC_PRO_INSTALL_PAGE
+  if (value !== undefined) env.NEXT_PUBLIC_PRO_INSTALL_PAGE = value
+  const result = spawnSync("bun", ["-e", code], { cwd: docsRoot, env, encoding: "utf8" })
+  if (result.status !== 0) throw new Error(result.stderr)
+  return JSON.parse(result.stdout.trim().split("\n").at(-1))
+}
+
+const LINKS = `
+  const { landingLinks } = await import("./app/[locale]/(home)/_components/links.ts")
+  const out = {}
+  for (const l of ["en", "ar"]) out[l] = { pro: landingLinks.pro(l), team: landingLinks.team(l), video: landingLinks.card(l, "video"), hero: landingLinks.card(l, "hero"), dash: landingLinks.card(l, "dash") }
+  console.log(JSON.stringify(out))
+`
+
+// Launch day: nothing changes for visitors until NEXT_PUBLIC_PRO_INSTALL_PAGE=1 is set at build time.
+describe("launch-day site links: the switch off keeps today's site", () => {
+  test("Pro, Team and Video Call stay on Coming soon for unset, empty, 0 and any value but 1", () => {
+    for (const value of [undefined, "", "0", "true", "yes"]) {
+      const out = run(value, LINKS)
+      for (const l of ["en", "ar"]) {
+        expect(out[l].pro, String(value)).toBe(`/${l}/coming-soon/`)
+        expect(out[l].team, String(value)).toBe(`/${l}/coming-soon/`)
+        expect(out[l].video, String(value)).toBe(`/${l}/coming-soon/video-call/`)
+        expect(out[l].dash, String(value)).toBe(`/${l}/coming-soon/dashboard/`)
+      }
+    }
+  })
+
+  test("with it at 1: the buy page in each language, Video Call's family page, the other cards as before", () => {
+    const out = run("1", LINKS)
+    for (const l of ["en", "ar"]) {
+      expect(out[l].pro).toBe(`https://fasla-app.smicolon.com/${l}/buy?plan=pro`)
+      expect(out[l].team).toBe(`https://fasla-app.smicolon.com/${l}/buy?plan=team`)
+      expect(out[l].video).toBe(`/${l}/docs/blocks/video-call/`)
+      expect(out[l].dash).toBe(`/${l}/coming-soon/dashboard/`)
+      expect(out[l].hero).toBe(`/${l}/docs/blocks/hero/`)
+    }
+  })
+
+  test("the Video Call family page exists when the switch is on, and not when it is off", () => {
+    const snippet = `
+      const { routes, blocksRoutes } = await import("./lib/seo-routes.ts")
+      console.log(JSON.stringify(blocksRoutes.map((r) => r.path).includes("/docs/blocks/video-call/")))
+    `
+    expect(run("1", snippet)).toBe(true)
+    expect(run(undefined, snippet)).toBe(false)
+  })
+
+  test("the sign-in and buy addresses", async () => {
+    const { buyLink, signInLink } = await import("../lib/pro-install-page.ts")
+    expect(signInLink("en")).toBe("https://fasla-app.smicolon.com/en/sign-in")
+    expect(signInLink("ar")).toBe("https://fasla-app.smicolon.com/ar/sign-in")
+    expect(buyLink("ar", "team")).toBe("https://fasla-app.smicolon.com/ar/buy?plan=team")
+  })
+})
+
+describe("launch-day site links: the Sign in link", () => {
+  test("both headers read the switch inline, so it is absent from the build with the switch off", () => {
+    for (const source of [landingNav, siteHeader]) {
+      expect(source).toContain(`const signInHref = ${SWITCH} ? signInLink(locale) : null`)
+      expect(source).toContain("{signInHref && (")
+      expect(source).toContain("...(signInHref ? [{ href: signInHref")
+    }
+  })
+
+  test('"Get started" stays, in the bar and in the phone menu, in both headers', () => {
+    expect(landingNav).toContain('{tc("start")}')
+    expect(landingNav).toContain('cta={{ href: landingLinks.docs(locale), label: tc("start") }}')
+    expect(siteHeader).toContain('{t("getStarted")}')
+    expect(siteHeader).toContain('cta={{ href: p("/docs"), label: t("getStarted") }}')
+  })
+
+  test("on a desktop bar it hides where the links hide, and it uses logical sides only", () => {
+    expect(landingNav).toMatch(/<a href=\{signInHref\}>\{tn\("signIn"\)\}<\/a>/)
+    expect(landingNav).toContain("max-[760px]:hidden")
+    for (const source of [landingNav, siteHeader]) expect(source).not.toMatch(/\b(ml|mr|pl|pr)-[\w[]/)
+  })
+
+  test("the label is in both languages", () => {
+    expect(JSON.parse(read("messages/en.json")).nav.signIn).toBe("Sign in")
+    expect(JSON.parse(read("messages/ar.json")).nav.signIn).toBe("تسجيل الدخول")
+  })
+})
+
+describe("launch-day site links: the waitlist wording", () => {
+  const soon = (locale) => JSON.parse(read(`messages/${locale}.json`)).landing.soon
+
+  test("the launch lines name no Fasla Pro opening, and the other lines are untouched", () => {
+    const en = soon("en")
+    expect(en.ledeLaunch).toBe(
+      "This part of Fasla is not ready yet. Leave your email and we will write to you when it is. Everything in the docs is ready to use today.",
+    )
+    expect(en.itemLedeLaunch).toBe(en.ledeLaunch)
+    expect(soon("ar").ledeLaunch).toBe("هذا الجزء من فاصلة لم يجهز بعد. اترك بريدك وسنراسلك حين يجهز. وكل ما في التوثيق جاهز للاستخدام اليوم.")
+    expect(soon("ar").itemLedeLaunch).toBe(soon("ar").ledeLaunch)
+    for (const locale of ["en", "ar"]) {
+      const s = soon(locale)
+      for (const key of ["ledeLaunch", "itemLedeLaunch", "notifyLaunch", "notifySubjectLaunch"]) expect(s[key], `${locale} ${key}`).not.toMatch(/Pro|Pro\b/)
+      expect(s.waitlist.okLaunch, locale).not.toMatch(/Pro/)
+      // Western numerals only, as the rest of the site.
+      for (const text of [s.ledeLaunch, s.notifyLaunch, s.notifySubjectLaunch, s.waitlist.okLaunch]) expect(text).not.toMatch(/[٠-٩]/)
+    }
+    expect(soon("en").lede).toContain("when Fasla Pro opens")
+    expect(soon("en").waitlist.ok).toContain("when Fasla Pro opens")
+  })
+
+  test("each place picks the Launch key from the inline switch, and falls back to today's key", () => {
+    const form = read("app/[locale]/(home)/_components/waitlist-form.tsx")
+    expect(form.match(new RegExp(SWITCH.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"))).toHaveLength(2)
+    for (const key of ["notifySubject", "notify", "ok"]) expect(form).toContain(`launch ? "${key}Launch" : "${key}"`)
+    expect(read("app/[locale]/(home)/_components/coming-soon-view.tsx")).toContain(`${SWITCH} ? "ledeLaunch" : "lede"`)
+    const page = read("app/[locale]/(home)/coming-soon/page.tsx")
+    expect(page).toContain(`${SWITCH} ? "ledeLaunch" : "lede"`)
+    const item = read("app/[locale]/(home)/coming-soon/[item]/page.tsx")
+    expect(item.match(/"soon\.itemLedeLaunch" : "soon\.itemLede"/g)).toHaveLength(2)
+  })
+})

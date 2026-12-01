@@ -273,7 +273,7 @@ describe("the files", () => {
     for (const [lang, ok] of Object.entries(expected)) {
       const { waitlist } = JSON.parse(read(`messages/${lang}.json`)).landing.soon
       expect(waitlist.ok, lang).toBe(ok)
-      expect(Object.keys(waitlist).sort(), lang).toEqual(["fallback", "invalid", "label", "ok", "placeholder", "rate", "sending", "submit"])
+      expect(Object.keys(waitlist).sort(), lang).toEqual(["fallback", "invalid", "label", "ok", "okLaunch", "placeholder", "rate", "sending", "submit"])
       expect(JSON.stringify(waitlist), lang).not.toMatch(/@smicolon\.com|datenschutz/)
     }
   })

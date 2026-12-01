@@ -47,13 +47,14 @@ export async function generateMetadata(
   const title = t("soon.itemMeta", { name })
   const url = (l: string) => new URL(landingLinks.comingSoonItem(l, item), SITE_URL).toString()
   const { openGraph } = await parent
+  const lede = t(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? "soon.itemLedeLaunch" : "soon.itemLede")
 
   return {
     title,
-    description: t("soon.itemLede"),
+    description: lede,
     robots: { index: false, follow: true },
     alternates: { canonical: url(locale), languages: Object.fromEntries(locales.map((l) => [l, url(l)])) },
-    openGraph: { title, description: t("soon.itemLede"), url: url(locale), images: openGraph?.images },
+    openGraph: { title, description: lede, url: url(locale), images: openGraph?.images },
   }
 }
 
@@ -64,5 +65,5 @@ export default async function ComingSoonItemPage({ params }: { params: Promise<{
   const name = await itemName(item, locale)
   if (!name) notFound()
   const t = await getTranslations("landing")
-  return <ComingSoonView locale={locale} title={name} lede={t("soon.itemLede")} />
+  return <ComingSoonView locale={locale} title={name} lede={t(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? "soon.itemLedeLaunch" : "soon.itemLede")} />
 }

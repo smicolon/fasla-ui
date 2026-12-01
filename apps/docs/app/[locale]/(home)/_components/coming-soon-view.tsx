@@ -35,7 +35,7 @@ export async function ComingSoonView({ title, lede }: { locale: string; title?: 
           >
             {title ?? t("title")}
           </h1>
-          <p className="l-lede mx-auto max-w-[56ch]">{lede ?? t("lede")}</p>
+          <p className="l-lede mx-auto max-w-[56ch]">{lede ?? t(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? "ledeLaunch" : "lede")}</p>
           {/* Where the plain mailto link was: the waitlist form, which falls back to that link if it cannot save. */}
           <WaitlistForm source="coming-soon" className="mt-9" />
         </section>
