@@ -1,0 +1,22 @@
+{
+  "contact-first": [
+    "legalLabel",
+    "socialLabel",
+    "officesLabel"
+  ],
+  "four-column-directory": [
+    "legalLabel"
+  ],
+  "newsletter-split": [
+    "emailLabel",
+    "sentMessage",
+    "errorMessage",
+    "invalidMessage",
+    "legalLabel"
+  ],
+  "wide-sitemap-mega": [
+    "languageLabel",
+    "regionLabel",
+    "legalLabel"
+  ]
+}

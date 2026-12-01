@@ -1,5 +1,5 @@
 import registry from "@fasla-ui/registry.json"
-import { categoryOf, type RegistryCategory } from "./registry"
+import { NOT_COMPONENTS, categoryOf, type RegistryCategory } from "./registry"
 import { componentRoutes } from "./seo-routes"
 
 /**
@@ -21,7 +21,9 @@ export type Atom = {
 
 const pages = new Set<string>(componentRoutes.map((route) => route.path))
 
+// The components only: the free blocks (registry:block) are not atoms.
 export const atoms: Atom[] = (registry.items as Item[])
+  .filter((item) => item.type !== "registry:block")
   .map((item) => {
     const path = `/docs/components/${item.name}/`
     return {
@@ -33,8 +35,11 @@ export const atoms: Atom[] = (registry.items as Item[])
   })
   .sort((a, b) => (a.kind === b.kind ? a.name.localeCompare(b.name, "en") : a.kind === "primitives" ? -1 : 1))
 
+/** The counts the page states: the components only, not the brand assets (NOT_COMPONENTS). */
+const components = atoms.filter((atom) => !NOT_COMPONENTS.has(atom.slug))
+
 export const atomCounts = {
-  total: atoms.length,
-  primitives: atoms.filter((atom) => atom.kind === "primitives").length,
-  effects: atoms.filter((atom) => atom.kind === "effects").length,
+  total: components.length,
+  primitives: components.filter((atom) => atom.kind === "primitives").length,
+  effects: components.filter((atom) => atom.kind === "effects").length,
 }

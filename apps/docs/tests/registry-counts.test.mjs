@@ -10,12 +10,16 @@ describe("Registry-derived component counts", () => {
     const { registryCounts } = await import("../lib/registry")
     const registry = JSON.parse(readFileSync(registryPath, "utf8"))
 
-    expect(registryCounts.total).toBe(registry.items.length)
+    const components = registry.items.filter((item) => item.type !== "registry:block" && !["fasla-logo", "social-icons"].includes(item.name))
+    expect(registryCounts.total).toBe(components.length)
     expect(registryCounts.primitives + registryCounts.effects).toBe(registryCounts.total)
-    // The free product: the 35 UI items and the 7 effects. Everything else is premium.
-    expect(registryCounts.total).toBe(42)
+    // 40 components: 33 UI primitives and 7 effects. The Fasla logo and the social icons are brand assets, not components.
+    expect(registryCounts.total).toBe(40)
+    expect(registryCounts.primitives).toBe(33)
     expect(registryCounts.effects).toBe(7)
-    expect(registry.items.some((item) => item.type === "registry:block")).toBe(false)
+    const blocks = registry.items.filter((item) => item.type === "registry:block").map((item) => item.name)
+    const freeBlocks = JSON.parse(readFileSync(path.resolve(docsRoot, "../../packages/fasla-ui/free-blocks.json"), "utf8")).items
+    expect(blocks).toEqual(freeBlocks)
   })
 
   test("are never hard-coded on the pages that state them", () => {

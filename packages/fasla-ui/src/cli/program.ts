@@ -11,7 +11,7 @@ import { cliVersion } from "./version.js"
 export function createProgram() {
   return new Command()
     .name("fasla-ui")
-    .description("CLI for installing the 42 Fasla UI components: 35 UI primitives and 7 effects")
+    .description("CLI for installing the 143 free Fasla UI items: 40 components (33 UI primitives and 7 effects), the Fasla logo, the social icons and 101 blocks")
     .version(cliVersion())
     .addCommand(initCommand())
     .addCommand(addCommand())

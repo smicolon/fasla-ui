@@ -9,17 +9,23 @@ const freeNames: string[] = JSON.parse(readFileSync(REGISTRY, "utf8")).items.map
 
 describe("Fasla Pro names", () => {
   it("never claims a free item", () => {
-    expect(freeNames).toHaveLength(42)
+    expect(freeNames).toHaveLength(143)
     expect(freeNames.filter(isProName)).toEqual([])
   })
 
-  it("knows a family Type, a family's shared parts, a former application block and a template", () => {
-    for (const name of ["hero-split-image", "faq-dark-panel", "navbar", "data-table", "mahaam"]) {
+  it("knows a family Type, a family's shared parts and a former application block", () => {
+    for (const name of ["hero-split-image", "faq-dark-panel", "video-call", "data-table"]) {
       expect(isProName(name), name).toBe(true)
     }
-    for (const name of ["button", "card", "sidebar", "buton", "heroic"]) {
+    for (const name of ["button", "card", "sidebar", "buton", "heroic", "hero-framed-full-bleed", "navbar", "navbar-rounded", "footer", "mahaam"]) {
       expect(isProName(name), name).toBe(false)
     }
+  })
+
+  it("lists in free-blocks.json exactly the registry's blocks", () => {
+    const items: { name: string; type: string }[] = JSON.parse(readFileSync(REGISTRY, "utf8")).items
+    const list = JSON.parse(readFileSync(resolve(dirname(REGISTRY), "free-blocks.json"), "utf8")).items
+    expect(list).toEqual(items.filter((item) => item.type === "registry:block").map((item) => item.name))
   })
 
   it("says coming soon and links the pricing", () => {
@@ -34,8 +40,13 @@ describe("CLI help", () => {
     const { createProgram } = await import("./program")
     const items: { categories: string[] }[] = JSON.parse(readFileSync(REGISTRY, "utf8")).items
     const effects = items.filter((item) => item.categories.includes("effects")).length
+    const blocks = items.filter((item) => (item as { type?: string }).type === "registry:block").length
+    // The Fasla logo and the social icons are brand assets, not components: 40 components, as the docs say.
+    const brandAssets = items.filter((item) => ["fasla-logo", "social-icons"].includes((item as { name?: string }).name ?? "")).length
+    const primitives = items.length - effects - blocks - brandAssets
+    expect(brandAssets).toBe(2)
     expect(createProgram().description()).toBe(
-      `CLI for installing the ${items.length} Fasla UI components: ${items.length - effects} UI primitives and ${effects} effects`
+      `CLI for installing the ${items.length} free Fasla UI items: ${primitives + effects} components (${primitives} UI primitives and ${effects} effects), the Fasla logo, the social icons and ${blocks} blocks`
     )
   })
 })

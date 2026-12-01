@@ -92,9 +92,9 @@ describe("Registry build — what the shadcn CLI needs", () => {
 
   test("writes dependencies on Fasla items as full URLs and leaves shadcn's names bare", () => {
     const own = new Set(["status-indicator", "button"])
-    expect(dependencyUrls(["status-indicator", "button", "dialog"], own, "https://ui.smicolon.com/r")).toEqual([
-      "https://ui.smicolon.com/r/status-indicator.json",
-      "https://ui.smicolon.com/r/button.json",
+    expect(dependencyUrls(["status-indicator", "button", "dialog"], own, "https://fasla.smicolon.com/r")).toEqual([
+      "https://fasla.smicolon.com/r/status-indicator.json",
+      "https://fasla.smicolon.com/r/button.json",
       "dialog",
     ])
   })
@@ -109,12 +109,10 @@ describe("Registry build — what the shadcn CLI needs", () => {
   })
 })
 
-describe("Registry build — dependency links stay on ui.smicolon.com", () => {
-  // Published CLIs (@smicolon/cli 0.4.0–0.5.2, @smicolon/fasla-ui 0.5.0–0.5.1)
-  // only follow a dependency under ui.smicolon.com/r. One on fasla.smicolon.com
-  // is skipped, so `add avatar` would write an avatar.tsx whose
-  // status-indicator import doesn't resolve. See docs/DOMAINS.md.
-  test("no built item has a registryDependencies link on fasla.smicolon.com", () => {
+describe("Registry build — dependency links point at fasla.smicolon.com", () => {
+  // The registry's own address, as everywhere else in the repository. The old
+  // host still serves /r/* for configs that point there. See docs/DOMAINS.md.
+  test("every built item's registryDependencies link is on fasla.smicolon.com", () => {
     const env = { ...process.env }
     delete env.FASLA_REGISTRY_URL
     const build = spawnSync("node", ["scripts/build-registry.mjs"], { cwd: docsRoot, env, encoding: "utf8" })
@@ -132,8 +130,8 @@ describe("Registry build — dependency links stay on ui.smicolon.com", () => {
     // avatar → status-indicator and the theme chain, at least.
     expect(links.length).toBeGreaterThan(0)
     for (const [name, dep] of links) {
-      expect(dep, `${name}: ${dep}`).not.toContain("fasla.smicolon.com")
-      expect(dep.startsWith("https://ui.smicolon.com/r/"), `${name}: ${dep}`).toBe(true)
+      expect(dep, `${name}: ${dep}`).not.toContain("ui.smicolon.com")
+      expect(dep.startsWith("https://fasla.smicolon.com/r/"), `${name}: ${dep}`).toBe(true)
     }
   })
 })

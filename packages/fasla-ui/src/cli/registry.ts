@@ -6,8 +6,8 @@ export const DEFAULT_REGISTRY_URL = "https://fasla.smicolon.com/r"
 
 /**
  * Where the registry was served before fasla.smicolon.com. It still serves
- * /r/* with no redirect, and the registry's dependencies between items point
- * there (see docs/DOMAINS.md), so `add` still treats URLs under it as ours.
+ * /r/* with no redirect, and older registries and configs point there (see
+ * docs/DOMAINS.md), so `add` still treats URLs under it as ours.
  */
 export const LEGACY_REGISTRY_URL = "https://ui.smicolon.com/r"
 
@@ -102,4 +102,15 @@ export function getTargetDirectory(type: string, baseDir: string): string {
   }
   const subDir = typeMap[type] || "ui"
   return `${baseDir}/${subDir}`
+}
+
+/**
+ * The folder one file lands in: its type's folder, except a template's files,
+ * which the registry targets at components/templates/. That is where shadcn
+ * writes them and where the docs say templates go, and the imports in those
+ * files are written from that folder.
+ */
+export function getFileDirectory(file: Pick<RegistryFile, "type" | "target">, itemType: string, baseDir: string): string {
+  if (/(^|\/)components\/templates\/[^/]+$/.test(file.target ?? "")) return `${baseDir}/templates`
+  return getTargetDirectory(file.type || itemType, baseDir)
 }

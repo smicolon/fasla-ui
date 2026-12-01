@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import { useTranslations } from "next-intl"
+import { subscribeTocActive, tocActive } from "@/lib/toc-sync"
 import { cn } from "@/lib/utils"
 
 type TocItem = { id: string; text: string; level: 2 | 3 }
@@ -98,6 +99,12 @@ export function DocsToc() {
     if (items.length < 2) return
 
     function update() {
+      // A page that drives the list (lib/toc-sync.ts) decides what is highlighted.
+      const driven = tocActive()
+      if (driven !== undefined) {
+        setActiveId(driven)
+        return
+      }
       if (clickedRef.current) {
         setActiveId(clickedRef.current)
         return
@@ -127,12 +134,14 @@ export function DocsToc() {
     // Scroll events already arrive at most once per frame, and seven rect
     // reads are cheap, so there is no extra throttle to go stale.
     update()
+    const unsubscribe = subscribeTocActive(update)
     window.addEventListener("scroll", update, { passive: true })
     window.addEventListener("resize", update)
     window.addEventListener("wheel", release, { passive: true })
     window.addEventListener("touchstart", release, { passive: true })
     window.addEventListener("keydown", onKeyDown)
     return () => {
+      unsubscribe()
       window.removeEventListener("scroll", update)
       window.removeEventListener("resize", update)
       window.removeEventListener("wheel", release)

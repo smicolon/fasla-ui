@@ -21,23 +21,21 @@ and every developer's `components.json` (`"@fasla": "https://ui.smicolon.com/r/{
 Those can't be updated, so `/r/*` keeps answering on that host for good, with
 no redirect in between.
 
-## Why the registry's dependency links stay on ui.smicolon.com
+## The registry's dependency links point at fasla.smicolon.com
 
 Registry items depend on each other by full URL: `avatar` lists
-`https://ui.smicolon.com/r/status-indicator.json`, and the theme chains
-`theme` → `theme-base` → `font-cairo` the same way. The shadcn CLI follows any
-URL, but the published Fasla CLIs (`@smicolon/cli` 0.4.0–0.5.2 and
-`@smicolon/fasla-ui` 0.5.0–0.5.1) only treat a dependency as Fasla's when it is
-under `https://ui.smicolon.com/r`. Point one at `fasla.smicolon.com` and those
-CLIs skip it: `fasla-ui add avatar` writes an `avatar.tsx` whose
-`./status-indicator` import doesn't resolve.
+`https://fasla.smicolon.com/r/status-indicator.json`, and the theme chains
+`theme` → `theme-base` → `font-cairo` the same way. `DEPENDENCY_REGISTRY_URL`
+in `apps/docs/scripts/build-registry.mjs` is `https://fasla.smicolon.com/r`, and
+`apps/docs/tests/registry-build.test.mjs` fails if a built item's link points
+anywhere else. Until 2026-11-27 these links stayed on `ui.smicolon.com`.
 
-So `DEPENDENCY_REGISTRY_URL` in `apps/docs/scripts/build-registry.mjs` stays
-`https://ui.smicolon.com/r`, and `apps/docs/tests/registry-build.test.mjs`
-fails if any built item's `registryDependencies` link points at
-`fasla.smicolon.com`. Everything else in the registry, the file markers and
-`homepage` included, says `fasla.smicolon.com`. The current CLI accepts both
-hosts, so it resolves these links either way.
+The shadcn CLI follows any URL, and `@smicolon/fasla-ui` 0.9.0 and later treat
+a dependency under either host as Fasla's. The older published Fasla CLIs
+(`@smicolon/cli` 0.4.0–0.5.2 and `@smicolon/fasla-ui` 0.5.0–0.5.1) only follow a
+dependency under `https://ui.smicolon.com/r`, so with them `fasla-ui add avatar`
+writes an `avatar.tsx` whose `./status-indicator` import doesn't resolve:
+update the CLI.
 
 Moving the links is safe only once no one runs a CLI older than the one that
 accepts both hosts, which in practice means never.

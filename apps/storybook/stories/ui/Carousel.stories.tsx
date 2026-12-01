@@ -58,9 +58,9 @@ type Story = StoryObj<StoryArgs>
 /**
  * Sample copy, per script.
  *
- * Only the *rendered values* change — prop names stay English everywhere.
- * The Arabic shows a real situation (a photo tour of a
- * city guide), never a placeholder, and it matches the docs site.
+ * Only the *rendered values* change — prop names stay English everywhere. The
+ * demo photos stay with the docs previews, so these stories show each Type's
+ * muted placeholders.
  */
 const COPY = {
   ltr: {

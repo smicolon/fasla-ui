@@ -40,7 +40,8 @@ describe("Coming soon: Notify me about Pro", () => {
   })
 
   test("the page shows the waitlist form in that place, and the mailto lives only in the fallback", () => {
-    const page = read("app/[locale]/(home)/coming-soon/page.tsx")
+    expect(read("app/[locale]/(home)/coming-soon/page.tsx")).toContain("<ComingSoonView locale={locale} />")
+    const page = read("app/[locale]/(home)/_components/coming-soon-view.tsx")
     expect(page).toContain('<WaitlistForm source="coming-soon"')
     expect(page).not.toContain("mailto:")
     expect(page).not.toContain("notifyProMailto")
@@ -48,5 +49,16 @@ describe("Coming soon: Notify me about Pro", () => {
     expect(form).toContain('href={notifyProMailto(t("notifySubject"))}')
     expect(form).toContain('{t("notify")}')
     expect(form).not.toContain("mailto:")
+  })
+})
+
+// Her decision of 2026-11-30: the general Coming soon page's line is neutral,
+// since a card, a plan button or a header link can lead there.
+describe("Coming soon page: neutral line", () => {
+  test("names no template, plan or block, in both languages", () => {
+    for (const locale of ["en", "ar"]) {
+      const lede = JSON.parse(readFileSync(path.join(import.meta.dir, `../messages/${locale}.json`), "utf8")).landing.soon.lede
+      expect(lede, locale).not.toMatch(/template|Team|قالب|القوالب/)
+    }
   })
 })

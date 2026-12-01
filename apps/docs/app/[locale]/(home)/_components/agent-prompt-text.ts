@@ -3,8 +3,8 @@
  *
  * One constant, in English in both locales: agents follow English instructions
  * best, and the commands are English anyway. Only open-source commands, as the
- * CLI publishes them (0.8.0 or later, which has the flags that skip the prompts): the CLI does not check a licence key, so nothing here
- * mentions licences or premium blocks. No secrets, no private URLs.
+ * CLI publishes them (0.8.0 or later, which has the flags that skip the prompts): the CLI does not check a license key, so nothing here
+ * mentions licenses or premium blocks. No secrets, no private URLs.
  *
  * tests/agent-prompt.test.mjs holds every command in here to the CLI's own.
  */

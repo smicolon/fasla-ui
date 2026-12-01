@@ -1,0 +1,337 @@
+import { describe, expect, test } from "bun:test"
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+import { spawnSync } from "node:child_process"
+import path from "node:path"
+
+const docsRoot = path.resolve(import.meta.dir, "..")
+const read = (file) => readFileSync(path.join(docsRoot, file), "utf8")
+const PAGE_DIR = "app/[locale]/docs/blocks/install"
+const PAGE = `${PAGE_DIR}/page.pro.tsx`
+const PATH = "/docs/blocks/install/"
+
+function keys(value, prefix = "") {
+  if (typeof value === "string") return [prefix]
+  return Object.entries(value).flatMap(([k, v]) => keys(v, prefix ? `${prefix}.${k}` : k))
+}
+
+/** Runs a snippet in a fresh Bun process, so the switch is read at import time. */
+function withSwitch(value, code) {
+  const env = { ...process.env, NODE_ENV: "production" }
+  if (value === undefined) delete env.NEXT_PUBLIC_PRO_INSTALL_PAGE
+  else env.NEXT_PUBLIC_PRO_INSTALL_PAGE = value
+  const result = spawnSync("bun", ["-e", code], { cwd: docsRoot, env, encoding: "utf8" })
+  if (result.status !== 0) throw new Error(result.stderr)
+  return JSON.parse(result.stdout.trim().split("\n").at(-1))
+}
+
+const ROUTES_SNIPPET = `
+  const { routes, blocksRoutes } = await import("./lib/seo-routes.ts")
+  const { default: sitemap } = await import("./app/sitemap.ts")
+  console.log(JSON.stringify({
+    routes: routes.map((r) => r.path),
+    blocks: blocksRoutes.map((r) => ({ path: r.path, h1: r.h1, ar: r.ar.h1 })),
+    sitemap: sitemap().map((e) => e.url),
+  }))
+`
+
+// The page stays hidden until launch day: one build-time switch,
+// NEXT_PUBLIC_PRO_INSTALL_PAGE, hides the page and the whole Blocks section.
+describe("Install blocks page: the launch-day switch", () => {
+  test("with the switch off, the route, the Blocks section and the sitemap entries are gone", () => {
+    for (const value of [undefined, "", "0", "true"]) {
+      const out = withSwitch(value, ROUTES_SNIPPET)
+      expect(out.routes).not.toContain(PATH)
+      expect(out.blocks).toEqual([])
+      expect(out.sitemap.filter((url) => url.includes("/docs/blocks/"))).toEqual([])
+    }
+  })
+
+  test("with the switch at 1, the page is a normal route in both languages", () => {
+    const out = withSwitch("1", ROUTES_SNIPPET)
+    expect(out.routes).toContain(PATH)
+    // Install blocks stays the section's first page; the family galleries follow.
+    expect(out.blocks[0]).toEqual({ path: PATH, h1: "Install blocks", ar: "تثبيت الكتل" })
+    // Navbar is free in full: it is on the Free blocks page, not in this list.
+    expect(out.blocks.slice(1).map((route) => route.path)).toEqual([
+      "/docs/blocks/hero/",
+      "/docs/blocks/pricing/",
+      "/docs/blocks/footer/",
+      "/docs/blocks/authentications/",
+      "/docs/blocks/blog-cards/",
+      "/docs/blocks/careers/",
+      "/docs/blocks/contact-us/",
+      "/docs/blocks/features/",
+      "/docs/blocks/how-it-works/",
+      "/docs/blocks/social-proof/",
+      "/docs/blocks/team/",
+      "/docs/blocks/video-call/",
+      "/docs/blocks/faq/",
+      "/docs/blocks/error-state/",
+      "/docs/blocks/gallery/",
+      "/docs/blocks/logo-cloud/",
+      "/docs/blocks/about/",
+      ...[
+        "portfolio", "billing-payments", "marquee", "compare", "event", "download", "cookies", "banners",
+        "product-category", "product-list", "product-overview", "product-reviews", "shopping-cart",
+        "order-summary", "offers", "checkout", "marketing-banners", "gift-cards",
+      ].map((key) => `/docs/blocks/${key}/`),
+    ])
+    expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/blocks/install/")
+    expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/blocks/install/")
+  })
+
+  test("next.config builds the page file only in dev or with the switch at 1", async () => {
+    const { proInstallPageEnabled, default: config } = await import("../next.config.mjs")
+    const { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } = await import("next/constants.js")
+
+    expect(proInstallPageEnabled(PHASE_PRODUCTION_BUILD, {})).toBe(false)
+    expect(proInstallPageEnabled(PHASE_PRODUCTION_BUILD, { NEXT_PUBLIC_PRO_INSTALL_PAGE: "0" })).toBe(false)
+    expect(proInstallPageEnabled(PHASE_PRODUCTION_BUILD, { NEXT_PUBLIC_PRO_INSTALL_PAGE: "true" })).toBe(false)
+    expect(proInstallPageEnabled(PHASE_PRODUCTION_BUILD, { NEXT_PUBLIC_PRO_INSTALL_PAGE: "1" })).toBe(true)
+    expect(proInstallPageEnabled(PHASE_DEVELOPMENT_SERVER, {})).toBe(true)
+
+    // The dev server always lists the extension, so the page can be reviewed,
+    // and inlines the switch as a constant for the sidebar and the sitemap.
+    expect(config(PHASE_DEVELOPMENT_SERVER).pageExtensions).toContain("pro.tsx")
+    expect(config(PHASE_DEVELOPMENT_SERVER).env.NEXT_PUBLIC_PRO_INSTALL_PAGE).toBe("1")
+    // The other extensions never change.
+    expect(config(PHASE_PRODUCTION_BUILD).pageExtensions).toEqual(
+      expect.arrayContaining(["js", "jsx", "mdx", "ts", "tsx"]),
+    )
+  })
+
+  test("the page is the one file under the Blocks route, and it is not a plain page.tsx", () => {
+    expect(statSync(path.join(docsRoot, PAGE)).isFile()).toBe(true)
+    expect(readdirSync(path.join(docsRoot, PAGE_DIR))).toEqual(["page.pro.tsx"])
+    expect(existsSync(path.join(docsRoot, PAGE_DIR, "page.tsx"))).toBe(false)
+  })
+
+  test("the sidebar's Blocks section is drawn only from the switched routes", () => {
+    const sidebar = read("components/docs-sidebar.tsx")
+    expect(sidebar).toContain('title: t("blocks"),')
+    // Install blocks comes only with the Pro routes; with the Free blocks switch alone, the family pages.
+    expect(sidebar).toContain("items: (blocksRoutes.length === 0 ? freeFamilyPageRoutes : withNavbar(proBlocks)).map((route) => ({")
+  })
+
+  test("the page's text never ships to the browser: the layout drops it from the client messages", async () => {
+    const { clientMessages } = await import("../lib/pro-install-page.ts")
+    const en = JSON.parse(read("messages/en.json"))
+    const client = clientMessages(en)
+    expect(client.docs).not.toHaveProperty("blocksInstall")
+    // The gallery pages hand their client part only the labels it shows.
+    expect(client.docs).not.toHaveProperty("blocksGallery")
+    expect(client.docs).not.toHaveProperty("freeBlocks")
+    expect(client.docs).not.toHaveProperty("templates")
+    expect(client.docs.sidebar).toEqual(en.docs.sidebar)
+    expect(Object.keys(client.docs)).toHaveLength(Object.keys(en.docs).length - 4)
+    expect(en.docs).toHaveProperty("blocksInstall")
+    expect(en.docs).toHaveProperty("blocksGallery")
+    expect(read("app/[locale]/layout.tsx")).toContain("clientMessages(await getMessages())")
+  })
+
+  test("the route and the header read the documented variable where they use it", () => {
+    const routes = read("lib/seo-routes.ts")
+    expect(routes).toContain('...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"')
+    expect(routes).toContain("proInstallRoute,\n        ...galleryRoutes,\n        ...figmaRoutes,\n        ...templateRoutes,")
+    expect(routes).toContain(': process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"\n      ? freeFamilyRoutes\n      : []),')
+    expect(read("components/site-header.tsx")).toContain('process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"')
+    expect(read("lib/pro-install-page.ts")).toContain(`"${PATH}"`)
+  })
+})
+
+describe("Install blocks page: content", () => {
+  const page = read(PAGE)
+  const en = JSON.parse(read("messages/en.json"))
+  const ar = JSON.parse(read("messages/ar.json"))
+
+  test("every message exists in English and Arabic", () => {
+    expect(keys(ar.docs.blocksInstall).sort()).toEqual(keys(en.docs.blocksInstall).sort())
+    expect(en.docs.sidebar.blocks).toBe("Blocks")
+    expect(ar.docs.sidebar.blocks).toBe("الكتل")
+  })
+
+  test("uses the tested commands and a real Pro example block", () => {
+    for (const line of [
+      'const EXAMPLE_BLOCK = "hero-editorial-arch"',
+      '"npx @smicolon/fasla-ui@latest init"',
+      "https://fasla-pro.smicolon.com/r/{name}.json",
+      '"Authorization": "Bearer \\${FASLA_PRO_TOKEN}"',
+      '"FASLA_PRO_TOKEN=fpro_…"',
+      "npx shadcn@latest add @fasla-pro/${EXAMPLE_BLOCK}",
+      "${ADD_BLOCK} --yes --overwrite",
+      '"npx shadcn@latest add https://fasla.smicolon.com/r/theme-base.json"',
+      `'git add -A && git commit -m "Before Fasla Pro"'`,
+    ]) {
+      expect(page).toContain(line)
+    }
+  })
+
+  test("shows every command in the shared code block with its copy button", () => {
+    expect(page).toContain('import { CodeBlock } from "@/components/component-preview"')
+    expect(page).not.toContain("<pre")
+    expect(page.match(/<CodeBlock language=/g)).toHaveLength(8)
+  })
+
+  test("the Next.js 16 font note sits after the theme step, with the tested line", () => {
+    for (const messages of [en, ar]) {
+      const note = messages.docs.blocksInstall.existing.font
+      expect(note).toContain("<code>shadcn init</code>")
+      expect(note).toContain("<code>--font-sans: var(--font-sans);</code>")
+      expect(note).toContain("<code>--font-sans: var(--font-geist-sans);</code>")
+      expect(note).toContain("<code>app/globals.css</code>")
+      expect(note).toContain("Next.js 16")
+    }
+    expect(en.docs.blocksInstall.new).not.toHaveProperty("font")
+    expect(page.indexOf('"existing.font"')).toBeGreaterThan(page.indexOf('"existing.theme"'))
+    expect(page.indexOf('"existing.font"')).toBeLessThan(page.indexOf('"existing.registry"'))
+  })
+
+  test("has no template step until a Pro template has code (Mahaam is free), and the example is no free block", async () => {
+    const { FREE_TYPES } = await import("../lib/free-blocks.ts")
+    expect(en.docs.blocksInstall).not.toHaveProperty("template")
+    expect(ar.docs.blocksInstall).not.toHaveProperty("template")
+    expect(page).not.toMatch(/EXAMPLE_TEMPLATE|ADD_TEMPLATE|"template\./)
+    expect(page).not.toContain("@fasla-pro/mahaam")
+    expect(FREE_TYPES.map((type) => type.slug)).not.toContain("hero-editorial-arch")
+    expect(Object.keys(en.docs.blocksInstall.limits)).toEqual(["title", "monorepo"])
+    const all = JSON.stringify([en.docs.blocksInstall, ar.docs.blocksInstall])
+    expect(all).not.toMatch(/not available through the registry|غير متاحة عبر السجل|ship no images|من دون صور/)
+  })
+})
+
+// Her decision of 2026-11-30: "Blocks" (the docs header, the home page's header
+// and footer, "Browse all blocks") opens the Free blocks page, and "Templates"
+// (the same places, "See all templates") the templates page, once the Free
+// blocks switch is on; with it off, Coming soon. The Pro switch plays no part.
+function withSwitches(free, pro, code) {
+  const env = { ...process.env, NODE_ENV: "production" }
+  delete env.NEXT_PUBLIC_FREE_BLOCKS
+  delete env.NEXT_PUBLIC_PRO_INSTALL_PAGE
+  if (free !== undefined) env.NEXT_PUBLIC_FREE_BLOCKS = free
+  if (pro !== undefined) env.NEXT_PUBLIC_PRO_INSTALL_PAGE = pro
+  const result = spawnSync("bun", ["-e", code], { cwd: docsRoot, env, encoding: "utf8" })
+  if (result.status !== 0) throw new Error(result.stderr)
+  return JSON.parse(result.stdout.trim().split("\n").at(-1))
+}
+
+const LINKS_SNIPPET = `
+  const { landingLinks } = await import("./app/[locale]/(home)/_components/links.ts")
+  console.log(JSON.stringify(["en", "ar"].map((l) => ({ blocks: landingLinks.blocks(l), templates: landingLinks.templates(l), pro: landingLinks.pro(l), team: landingLinks.team(l) }))))
+`
+
+describe("Blocks and Templates links: the Free blocks switch", () => {
+  test("blocksLink and templatesLink take the state as an argument", async () => {
+    const { blocksLink, templatesLink } = await import("../lib/pro-install-page.ts")
+    // Round 7: the first block page, Navbar's family page, as Components opens the first component page.
+    expect(blocksLink("en", true)).toBe("/en/docs/blocks/navbar/")
+    expect(blocksLink("ar", false)).toBe("/ar/coming-soon/")
+    expect(templatesLink("ar", true)).toBe("/ar/docs/templates/")
+    expect(templatesLink("en", false)).toBe("/en/coming-soon/")
+  })
+
+  test("switch off (whatever the Pro switch): Blocks and Templates open Coming soon; Pro and Team always do", () => {
+    for (const [free, pro] of [[undefined, undefined], ["0", "1"], ["true", undefined]]) {
+      expect(withSwitches(free, pro, LINKS_SNIPPET), `${free} ${pro}`).toEqual(
+        ["en", "ar"].map((l) => ({ blocks: `/${l}/coming-soon/`, templates: `/${l}/coming-soon/`, pro: `/${l}/coming-soon/`, team: `/${l}/coming-soon/` })),
+      )
+    }
+  })
+
+  test("switch on (with or without the Pro switch): Navbar's family page and the templates page; Pro and Team stay on Coming soon", () => {
+    for (const pro of [undefined, "1"]) {
+      expect(withSwitches("1", pro, LINKS_SNIPPET), String(pro)).toEqual(
+        ["en", "ar"].map((l) => ({ blocks: `/${l}/docs/blocks/navbar/`, templates: `/${l}/docs/templates/`, pro: `/${l}/coming-soon/`, team: `/${l}/coming-soon/` })),
+      )
+    }
+  })
+
+  test("the docs header uses both, in the bar and the phone menu, written inline", () => {
+    const header = read("components/site-header.tsx")
+    expect(header).toContain('const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")')
+    expect(header).toContain('const templatesHref = templatesLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")')
+    expect(header.match(/href=\{blocksHref\}/g)).toHaveLength(1)
+    expect(header.match(/href=\{templatesHref\}/g)).toHaveLength(1)
+    expect(header).toContain('{ href: blocksHref, label: t("blocks") }')
+    expect(header).toContain('{ href: templatesHref, label: t("templates") }')
+    expect(header).not.toContain('p("/coming-soon/")')
+  })
+
+  test("the home page's header and footer use blocksLink inline, and landingLinks.templates", () => {
+    for (const file of ["app/[locale]/(home)/_components/landing-nav.tsx", "app/[locale]/(home)/_components/landing-footer.tsx"]) {
+      const source = read(file)
+      expect(source, file).toContain('const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")')
+      expect(source, file).toMatch(/href=\{blocksHref\}/)
+      expect(source, file).toMatch(/landingLinks\.templates\(locale\)/)
+    }
+    const links = read("app/[locale]/(home)/_components/links.ts")
+    expect(links).toContain('blocks: (locale: string) => blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")')
+    expect(links).toContain('templates: (locale: string) => templatesLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")')
+  })
+
+  test('"Browse all blocks" goes through landingLinks.blocks; the rail\'s "See all templates" through landingLinks.templates', () => {
+    const showcase = read("app/[locale]/(home)/_components/pro-showcase.tsx")
+    expect(showcase).toMatch(/<Link href=\{landingLinks\.blocks\(locale\)\}>\s*\{t\("all"\)\}/)
+    expect(showcase.match(/landingLinks\.blocks\(/g)).toHaveLength(1)
+    const rail = read("app/[locale]/(home)/_components/pro-template-rail.tsx")
+    expect(rail).toContain('<Link href={landingLinks.templates(locale)}>{t("all")}</Link>')
+    expect(rail).not.toContain("landingLinks.blocks")
+  })
+})
+
+describe("Install blocks page: Arabic wording", () => {
+  const ar = JSON.parse(read("messages/ar.json")).docs.blocksInstall
+  const text = JSON.stringify(ar)
+
+  test("says الكتل / كتلة, never بلوك", () => {
+    expect(text).not.toMatch(/بلوك/)
+    expect(ar.lead).toContain("كتل فاصلة Pro")
+    expect(ar.new.add).toBe("4. ثبّت كتلة.")
+  })
+
+  test("names the plans as the legal pages do", () => {
+    expect(ar.requirements.plan.startsWith("الخطة الاحترافية أو خطة الفريق،")).toBe(true)
+  })
+
+  test("no «المميزة», and Mahaam is named nowhere on the page now that it is free", () => {
+    expect(text).not.toContain("المميزة")
+    expect(text).not.toMatch(/mahaam|Mahaam/)
+    const enText = JSON.stringify(JSON.parse(read("messages/en.json")).docs.blocksInstall)
+    expect(enText).not.toMatch(/mahaam|Mahaam/)
+  })
+
+  // A list of Latin names in an Arabic sentence reads backwards when the names
+  // and their commas form one left-to-right run, so each name is isolated.
+  test("the technologies list isolates every Latin name, with Arabic commas between", () => {
+    const body = ar.requirements.body
+    for (const name of ["React", "TypeScript", "Tailwind CSS 4", "shadcn/ui", "Next.js 16", "Vite", "shadcn"]) {
+      expect(body).toContain(`<bdi>${name}</bdi>`)
+    }
+    expect(body).toContain("<bdi>React</bdi>، <bdi>TypeScript</bdi>، <bdi>Tailwind CSS 4</bdi>، <bdi>shadcn/ui</bdi>")
+    // No bare Latin outside a tag, and no و glued to a Latin word.
+    expect(body.replace(/<bdi>.*?<\/bdi>/g, "")).not.toMatch(/[A-Za-z]/)
+    expect(body).not.toMatch(/و(?=<|[A-Za-z])/)
+    // The page turns <bdi> into an isolated left-to-right element.
+    expect(read(PAGE)).toContain('bdi: (chunks: React.ReactNode) => <bdi dir="ltr">{chunks}</bdi>')
+    expect(read(PAGE)).toContain('i.rich("requirements.body", code)')
+  })
+})
+
+// The site writes the American spelling.
+describe("Spelling: license", () => {
+  test("no British licence in the docs messages, pages, components or tests", () => {
+    const offenders = []
+    const walk = (dir) => {
+      for (const entry of readdirSync(path.join(docsRoot, dir), { withFileTypes: true })) {
+        const rel = path.join(dir, entry.name)
+        if (entry.isDirectory()) walk(rel)
+        else if (/\.(json|tsx?|mjs|mdx?)$/.test(entry.name) && /licence/i.test(read(rel))) offenders.push(rel)
+      }
+    }
+    for (const dir of ["messages", "app", "components", "lib"]) walk(dir)
+    // This file names the British spelling on purpose; the other tests must not.
+    for (const file of readdirSync(path.join(docsRoot, "tests"))) {
+      if (file !== "pro-install-page.test.mjs" && /licence/i.test(read(`tests/${file}`))) offenders.push(`tests/${file}`)
+    }
+    expect(offenders).toEqual([])
+  })
+})

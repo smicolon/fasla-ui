@@ -98,6 +98,9 @@
     },
     "sidebar": {
       "gettingStarted": "Getting started",
+      "blocks": "Blocks",
+      "templates": "Templates",
+      "allTemplates": "All templates",
       "primitives": "UI primitives",
       "effects": "Effects",
       "introduction": "Introduction",
@@ -243,7 +246,8 @@
         "controlled": "Control the collapsed state",
         "router": "Link with your router",
         "plan": "Add the plan card"
-      }
+      },
+      "free": "Free"
     },
     "onThisPage": "On this page",
     "copyCode": "Copy code",
@@ -380,6 +384,133 @@
       "inverseFallback": "Both of Fasla’s theme layers add the tokens’ mapping, so a project set up with <code>init</code> already has it. When your theme doesn’t set the tokens, each falls back to your page colours, swapped: <code>foreground</code> for the surface, <code>background</code> for its text. To set your own, define <code>--background-inverse</code>, <code>--foreground-inverse</code> and <code>--muted-foreground-inverse</code> for light and dark.",
       "inverseTailwind4": "Adding the mapping by hand on Tailwind 4: these three lines go in your stylesheet’s <code>@theme inline</code> block.",
       "inverseTailwind3": "On Tailwind 3, these go under <code>theme.extend.colors</code> in <code>tailwind.config</code>:"
+    },
+    "blocksInstall": {
+      "title": "Install Fasla Pro",
+      "lead": "Fasla Pro blocks install into your shadcn/ui project with one command. They are built with Fasla’s free components, which are added to your project automatically.",
+      "requirements": {
+        "title": "Requirements",
+        "body": "Built with React, TypeScript, Tailwind CSS 4 and shadcn/ui. Tested in Next.js 16 and Vite. shadcn 3.0 or newer is required.",
+        "plan": "A Fasla Pro or Team plan and your registry token. Create the token on the License page of your dashboard; it is shown once. Each person on a Team creates their own.",
+        "replace": "Components with the same name as yours (such as Button) are replaced by Fasla’s versions. Commit your changes first.",
+        "internet": "An internet connection is needed to install."
+      },
+      "new": {
+        "title": "New project",
+        "body": "The first step sets Fasla up, so nothing needs replacing and no questions appear.",
+        "init": "1. Set up Fasla (once). It writes <code>components.json</code>, the theme and the helpers.",
+        "registry": "2. Add the Pro registry to <code>components.json</code>, next to the other entries in <code>\"registries\"</code>. Do this after the first step: <code>init</code> rewrites <code>components.json</code>.",
+        "token": "3. Add your registry token to <code>.env.local</code> and keep that file out of git.",
+        "add": "4. Install a block."
+      },
+      "existing": {
+        "title": "Existing shadcn/ui project",
+        "body": "Do not run Fasla’s <code>init</code>: it rewrites <code>components.json</code> and removes the registries you have.",
+        "commit": "1. Commit your changes. Git is your backup: installing a block can replace files you edited.",
+        "theme": "2. Add the Fasla theme (once). It adds the colour tokens (<code>soft</code>, <code>success</code>, <code>warning</code>, <code>info</code>) and the Cairo font. Your brand colours stay.",
+        "font": "Next.js 16: in a project set up with <code>shadcn init</code>, English text can show in a serif font after this step. That command writes <code>--font-sans: var(--font-sans);</code> in <code>app/globals.css</code>. Change the line to <code>--font-sans: var(--font-geist-sans);</code>, then restart the dev server. Fasla’s <code>init</code> writes the right line itself.",
+        "registry": "3. Add the Pro registry entry to <code>components.json</code> and the token to <code>.env.local</code>, exactly as in steps 2 and 3 of the new project.",
+        "add": "4. Install a block. If shadcn asks to replace files such as <code>button.tsx</code>, answer yes: these are the Fasla versions the blocks need."
+      },
+      "ci": {
+        "title": "Install in CI",
+        "body": "In CI always use <code>--yes --overwrite</code>. Without <code>--overwrite</code>, shadcn can stop halfway after writing one file and still exit with success, so a build can be green with a block missing. The flag replaces files that have the same name."
+      },
+      "notes": {
+        "title": "Notes",
+        "button": "Answering no to the overwrite question for <code>button.tsx</code> breaks the project: Pro blocks use Fasla’s Button.",
+        "baseUi": "If your project uses Base UI and your code calls Button with <code>render</code> or <code>nativeButton</code>, change those calls to <code>asChild</code>.",
+        "rerun": "Running <code>add</code> again for a block asks before it replaces files. If you answer yes, edits you made to those files are lost, so commit first.",
+        "https": "Use https only. If a token was ever sent over http, rotate it on the License page.",
+        "offline": "With no internet the install stops with a clear message and writes no files."
+      },
+      "trouble": {
+        "title": "If something goes wrong",
+        "message": "Message",
+        "meaning": "What it means",
+        "action": "What to do",
+        "noEnv": {
+          "meaning": "shadcn found no token",
+          "action": "Add <code>FASLA_PRO_TOKEN</code> to <code>.env.local</code>, or export it in your terminal"
+        },
+        "missing": {
+          "meaning": "The request had no token",
+          "action": "Check the <code>Authorization</code> header in <code>components.json</code>"
+        },
+        "invalid": {
+          "meaning": "The token is wrong or was revoked",
+          "action": "Copy it again from the License page, or rotate it"
+        },
+        "https": {
+          "meaning": "The request used http",
+          "action": "Use the https address; rotate the token if it went over http"
+        }
+      },
+      "limits": {
+        "title": "Known limits",
+        "monorepo": "A monorepo where the components live in a shared package is not supported yet."
+      }
+    },
+    "blocksGallery": {
+      "proBadge": "Pro",
+      "getCode": "Get Code",
+      "newTab": "Open in a new tab",
+      "lead": {
+        "navbar": "Navigation bars for the top of a page: a site’s links, a floating bar, or an app’s search, notifications and account.",
+        "hero": "Heroes for the top of a landing page: split layouts, photo-led openers, cards and patterns, and type-led heroes, some of them moving.",
+        "pricing": "Pricing sections: plans to compare side by side, and a choice of plan or billing that leads to checkout.",
+        "footer": "Sections that close a page: sitemaps, brand-led footers, call-to-action bands, minimal bars, contact and support layouts, legal and trust, commerce, community and careers, and app footers.",
+        "authentications": "Screens between a visitor and their account: the ways in, and the steps that follow, from a code to a locked session.",
+        "blogCards": "Sections that show a blog’s posts: card grids, editorial features, lists and indexes, search and filters, a carousel, and author and related-post strips.",
+        "careers": "Sections for hiring: open roles as lists, cards, tables and accordions, a featured role, perks and benefits, an empty state for when nothing is open, and a role’s full details.",
+        "contactUs": "Sections that let a visitor reach your team: forms set in type, forms beside a photo, places and hours, and other ways in.",
+        "features": "Sections that set out what a product does: icon cards, numbered rows and checklists, layouts led by photos, panels the visitor operates, and the product in use.",
+        "howItWorks": "Sections that walk through a process step by step: timelines, steps beside photos, cards and panels, tabs and accordions, and an orbital diagram.",
+        "socialProof": "Sections that let customers speak for you: testimonial grids and walls, large quotes, portraits and photo quotes, carousels, reviews and figures, video stories and case studies.",
+        "team": "Sections that introduce the people behind a product: grids and portrait walls, directories and tables, a founder spotlight, a carousel, profile cards, and a call to join the team.",
+        "videoCall": "Screens for a video call, from the lobby to the summary: grid and speaker views, screen sharing, side panels and controls, waiting rooms and incoming calls, captions, meeting links and recaps.",
+        "faq": "Sections that answer the questions visitors ask: accordions and grids, search and topics, help centres, and a way to reach support.",
+        "errorState": "Pages for when something goes wrong: not found, server errors, no access, offline and maintenance, empty results, and ways back.",
+        "gallery": "Sections that show photos and video: grids and masonry, bentos and collages, sliders and rails, a lightbox, and before and after.",
+        "logoCloud": "Sections that show who uses a product: rows and walls of logos, logos with quotes and figures, integrations, and a closing call to action.",
+        "about": "Sections that tell a company’s story: mission and values, how it works, the story in photos, impact figures, and a letter from the team."
+      },
+      "try": "Try each one at desktop, tablet and phone width, in English and Arabic, light and dark.",
+      "tryTemplate": "Try it at desktop, tablet and phone width, in English and Arabic, light and dark.",
+      "viewport": {
+        "label": "Screen width",
+        "desktop": "Desktop",
+        "tablet": "Tablet",
+        "phone": "Phone"
+      },
+      "theme": {
+        "label": "Theme",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "language": {
+        "label": "Language"
+      },
+      "frameTitle": "Live preview: {name}",
+      "loading": "Loading the previews…",
+      "loadFailed": "The previews could not load. Check your connection, then try again.",
+      "retry": "Try again",
+      "soon": {
+        "body": "The live previews of this family are on their way.",
+        "link": "Install blocks",
+        "figma": "This family is designed in Figma and on its way to code. Its live previews will appear here once it is built.",
+        "template": "This template is on its way. Its live preview will appear here once it is ready."
+      },
+      "free": {
+        "badge": "Free",
+        "show": "Show",
+        "preview": "Preview",
+        "code": "Code",
+        "codeLoading": "Loading the code…",
+        "codeFailed": "The code couldn't be loaded. Reload the page to try again.",
+        "previewUnavailable": "The live preview isn’t available here yet. The install command and the code are above.",
+        "template": "Free and open source: try it live, read its code and add it with one command."
+      }
     },
     "propsTable": {
       "prop": "Prop",
@@ -2838,6 +2969,26 @@
         "glowContainer": "A container with a glow that slides round its border.",
         "className": "Extra classes for the component."
       }
+    },
+    "templates": {
+      "title": "Templates",
+      "lead": "Whole pages built from Fasla blocks and components, in English and Arabic, at three breakpoints.",
+      "open": "View template",
+      "tags": "Template details",
+      "mahaam": {
+        "title": "Mahaam",
+        "description": "A voice-first task manager landing page: ten sections, with motion built in.",
+        "thumbs": {
+          "hero": "The Mahaam Hero: a headline beside a painting with a day planner on it.",
+          "features": "The Mahaam Features: three cards on languages, hand-offs and recaps."
+        }
+      }
+    },
+    "freeBlocks": {
+      "lead": "Blocks you can use for free, under the MIT license. Each one is live in English and Arabic, light and dark, at desktop, tablet and phone width, with its code and a one-line install.",
+      "filterLabel": "Show the blocks of",
+      "all": "All",
+      "count": "{n} free"
     }
   },
   "copyCommand": {
@@ -3097,6 +3248,7 @@
       "lede": "Copy a full-width section into your app. Every block ships in English and Arabic and mirrors to right-to-left on its own.",
       "all": "Browse all blocks",
       "count": "{count, plural, one {{num} block} other {{num} blocks}}",
+      "countFree": "{count, plural, one {{num} block} other {{num} blocks}} · {freeNum} free",
       "new": "+{num} New",
       "families": {
         "hero": "Hero",
@@ -3114,12 +3266,26 @@
         "faq": "FAQ",
         "err": "Error states",
         "cal": "Date pickers",
-        "toast": "Notifications"
+        "toast": "Notifications",
+        "nav": "Navbar",
+        "pricing": "Pricing",
+        "footer": "Footer",
+        "blog": "Blog cards",
+        "careers": "Careers",
+        "contact": "Contact us",
+        "how": "How it works",
+        "social": "Social proof",
+        "team": "Team",
+        "logos": "Logo cloud",
+        "about": "About",
+        "video": "Video call"
       }
     },
     "templates": {
-      "title": "Templates, ready for launch day.",
-      "lede": "Complete bilingual sites built from Fasla blocks. Pick one, swap the content, and ship English and Arabic together.",
+      "title": "Templates, on their way.",
+      "lede": "Complete bilingual sites built from Fasla blocks. The first one, Mahaam, is coming soon.",
+      "titleFree": "Templates, starting with Mahaam.",
+      "ledeFree": "Complete bilingual sites built from Fasla blocks. Mahaam is free today; the other five are on their way.",
       "all": "See all templates",
       "prev": "Previous templates",
       "next": "Next templates",
@@ -3299,7 +3465,7 @@
         },
         {
           "q": "Is it free?",
-          "a": "Yes. The core is MIT licensed and free forever, for personal and commercial work. Pro is €149 and Team is €349, both one-time payments with lifetime access to the premium blocks, templates and the Figma file. <link>See the plans</link>."
+          "a": "Yes. The core is MIT licensed and free forever, for personal and commercial work. Pro is €149 and Team is €349, both one-time payments with lifetime access to the premium blocks and the Figma file. <link>See the plans</link>."
         },
         {
           "q": "How do I add it to my project?",
@@ -3321,7 +3487,7 @@
     },
     "pricing": {
       "title": "Free to start. Pay once for more.",
-      "lede": "The core is MIT for any project. Pro and Team add a commercial licence for premium blocks, templates and the Figma file.",
+      "lede": "The core is MIT for any project. Pro and Team add a commercial license for premium blocks and the Figma file.",
       "best": "Best value",
       "free": "free forever",
       "once": "one-time",
@@ -3338,8 +3504,8 @@
           "All {count} components, LTR and RTL",
           "CLI that copies the source into your project",
           "Community support on GitHub",
-          "Premium blocks and templates",
-          "Fasla's Figma file"
+          "Free blocks to start",
+          "Fasla's free Figma file, coming soon"
         ]
       },
       "pro": {
@@ -3349,7 +3515,7 @@
           "Single user access",
           "Unlimited commercial projects",
           "Everything in Open source",
-          "All premium blocks and templates",
+          "Every Pro block",
           "Fasla's Figma file",
           "Lifetime access and free updates",
           "Support within 48 business hours"
@@ -3389,7 +3555,9 @@
       "meta": "Coming soon | Fasla",
       "badge": "On the way",
       "title": "Coming soon",
-      "lede": "The templates and the Pro and Team plans are on their way. The open-source components and the docs are ready to use today.",
+      "lede": "This part of Fasla is on its way. Leave your email and we'll write to you when Fasla Pro opens. Everything in the docs is ready to use today.",
+      "itemMeta": "{name}: coming soon | Fasla",
+      "itemLede": "These blocks are on their way to Fasla Pro. The open-source components and the docs are ready to use today.",
       "notify": "Notify me about Pro",
       "notifySubject": "Fasla Pro: notify me",
       "waitlist": {
@@ -3402,6 +3570,35 @@
         "rate": "Too many tries. Please wait a few minutes and try again.",
         "fallback": "We couldn't save your address here. Write to us instead and we'll add you:"
       }
+    }
+  },
+  "legal": {
+    "nav": "Legal",
+    "lastUpdated": "Last updated {date}",
+    "terms": {
+      "title": "Terms of Service",
+      "meta": "Terms of Service | Fasla",
+      "description": "The terms for your Fasla account, the dashboard, and the Fasla Pro and Fasla Team licenses."
+    },
+    "license": {
+      "title": "License Agreement",
+      "meta": "License Agreement | Fasla",
+      "description": "What you may do with the Fasla Pro and Fasla Team blocks and templates."
+    },
+    "refund": {
+      "title": "Refund and Withdrawal Policy",
+      "meta": "Refund and Withdrawal Policy | Fasla",
+      "description": "When Fasla refunds a purchase, and the right of withdrawal for consumers in the EU, EEA and UK."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "meta": "Privacy Policy | Fasla",
+      "description": "What personal data Fasla keeps, why, who receives it, for how long, and your rights."
+    },
+    "imprint": {
+      "title": "Imprint",
+      "meta": "Imprint | Fasla",
+      "description": "The company behind Fasla: Smicolon GmbH, its address, register and contacts."
     }
   }
 }

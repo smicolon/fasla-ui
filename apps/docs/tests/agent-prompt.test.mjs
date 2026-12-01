@@ -73,7 +73,7 @@ describe("The agent prompt", () => {
     expect(agentPrompt).toContain('"brand"')
   })
 
-  test("is open-source only: nothing about licences, premium blocks or plans", () => {
+  test("is open-source only: nothing about licenses, premium blocks or plans", () => {
     expect(agentPrompt).not.toMatch(/licen[cs]e|premium|\bpro\b|paid|plan(?!\s+before)|subscription|checkout/i)
   })
 

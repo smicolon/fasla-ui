@@ -1,8 +1,8 @@
 # Fasla UI
 
-<p dir="rtl">مكتبة مكوّنات React بالعربية أولًا: 42 مكوّنًا تدعم الكتابة من اليمين إلى اليسار تلقائيًا.</p>
+<p dir="rtl">مكتبة مكوّنات React بالعربية أولًا: 40 مكوّنًا تدعم الكتابة من اليمين إلى اليسار تلقائيًا.</p>
 
-Arabic-first React components: 35 UI primitives and 7 animated effects, 42 in all, copied into your project by a CLI.
+Arabic-first React components: 33 UI primitives and 7 animated effects, 40 in all, copied into your project by a CLI.
 
 **Documentation:** [fasla.smicolon.com](https://fasla.smicolon.com)
 
@@ -22,7 +22,7 @@ Date Picker use [React DayPicker](https://daypicker.dev), and OTP Input uses
 ## Features
 
 - **Arabic-first, RTL by default** - Logical properties throughout, so layouts mirror under `dir="rtl"`
-- **35 UI Primitives** - Button, Input, Select, Dialog, Tabs, Sidebar and more, with CVA variants
+- **33 UI Primitives** - Button, Input, Select, Dialog, Tabs, Sidebar and more, with CVA variants
 - **7 Effects** - ShimmerButton, AnimatedGradient, TextReveal, BorderBeam, Spotlight, GlowCard, TypewriterText
 - **Design Tokens** - Consistent spacing, colors, typography
 - **Motion Presets** - Built-in animations that respect `prefers-reduced-motion`

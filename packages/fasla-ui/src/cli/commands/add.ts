@@ -4,7 +4,7 @@ import ora from "ora"
 import prompts from "prompts"
 import fs from "fs-extra"
 import path from "path"
-import { DEFAULT_REGISTRY_URL, LEGACY_REGISTRY_URL, REGISTRY_URL, THEME_ITEMS, fetchRegistry, fetchComponent, getTargetDirectory, type RegistryFile, type RegistryItem } from "../registry.js"
+import { DEFAULT_REGISTRY_URL, LEGACY_REGISTRY_URL, REGISTRY_URL, THEME_ITEMS, fetchRegistry, fetchComponent, getFileDirectory, getTargetDirectory, type RegistryFile, type RegistryItem } from "../registry.js"
 import { andList, describeAdded, ownItemName, registryItemName, resolveWithDependencies, rewriteComponentImports } from "../resolve.js"
 import { aliasToPath, checkDestination, effectiveComponentsAlias, installFile, resolveInsideProject } from "../paths.js"
 import { isInteractive } from "../tty.js"
@@ -174,8 +174,8 @@ export function addCommand() {
       // avatar` also writes status-indicator.tsx, which avatar.tsx imports.
       // Dependencies on other Fasla items are full URLs, so the shadcn CLI can
       // follow them too. Map each back to its name here, under the registry this
-      // run reads from, the default one, or ui.smicolon.com, which the published
-      // URLs point at.
+      // run reads from, the default one (where the published URLs point), or the
+      // old host, where older registries pointed.
       const known = new Set(registry.items.map((item) => item.name))
       const bases = [REGISTRY_URL, DEFAULT_REGISTRY_URL, LEGACY_REGISTRY_URL]
       const nameOf = (dep: string) => registryItemName(dep, known, bases)
@@ -212,7 +212,7 @@ export function addCommand() {
       }
 
       const targetPathOf = (file: RegistryFile, component: RegistryItem) =>
-        path.join(getTargetDirectory(file.type || component.type, baseDir), path.basename(file.target || file.path))
+        path.join(getFileDirectory(file, component.type, baseDir), path.basename(file.target || file.path))
 
       // Check every destination before writing any, so a path that leads out of
       // the project, or a destination that is itself a symlink, stops the whole
@@ -380,7 +380,11 @@ export function addCommand() {
         console.log("\nImport them in your code:")
         for (const componentName of importable) {
           const item = registry.items.find((i) => i.name === componentName)
-          const importPath = `${getTargetDirectory(item?.type ?? "registry:ui", componentsAlias)}/${componentName}`
+          // A template lands in templates/, under its file's own name.
+          const file = resolved.items.find((i) => i.name === componentName)?.files?.[0]
+          const importPath = file?.target && getFileDirectory(file, "", "") === "/templates"
+            ? `${componentsAlias}/templates/${path.basename(file.target).replace(/\.tsx?$/, "")}`
+            : `${getTargetDirectory(item?.type ?? "registry:ui", componentsAlias)}/${componentName}`
           console.log(chalk.cyan(`  import { ... } from "${importPath}"`))
         }
       }

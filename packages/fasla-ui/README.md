@@ -15,7 +15,7 @@ so the code is yours to change.
 ## Features
 
 - **Arabic-first, RTL by default** - Logical properties throughout, so layouts mirror under `dir="rtl"`
-- **42 Components** - 35 UI primitives and 7 animated effects
+- **40 Components** - 33 UI primitives and 7 animated effects
 - **Themes** - Fasla's palette, or keep your brand's colours and add only the base layer
 - **shadcn Compatible** - Works seamlessly with existing shadcn/ui projects
 - **Tailwind CSS** - Utility-first styling with full customization

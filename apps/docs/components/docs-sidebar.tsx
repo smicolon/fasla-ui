@@ -4,8 +4,12 @@ import { useEffect, useId, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
+import { Badge } from "@fasla-ui/ui/badge/badge"
 import { cn } from "@/lib/utils"
-import { componentRouteGroups, routeText } from "@/lib/seo-routes"
+import { blocksRoutes, componentRouteGroups, freeFamilyPageRoutes, routeText } from "@/lib/seo-routes"
+import { docsSection } from "@/lib/docs-sections"
+import { GALLERY_TEMPLATES, NAVBAR_PATH, TEMPLATES_INDEX_PATH, previewBase, sidebarShowsBlocksPath } from "@/lib/pro-gallery"
+import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 import type { Locale } from "@/i18n/routing"
 
 /** Category keys as they appear in seo-routes, mapped to message keys. */
@@ -29,10 +33,63 @@ export function SidebarLabel({ text }: { text: string }) {
   )
 }
 
+/**
+ * The Blocks section's links with the Pro switch: Install blocks and the
+ * families that are live (lib/pro-gallery.ts, sidebarShowsBlocksPath). The
+ * status lives on the preview host, so its manifest is read once the section
+ * has Pro routes.
+ */
+function useProBlocksLinks() {
+  // Written out here so the build inlines it.
+  const base = previewBase(process.env.NEXT_PUBLIC_PRO_PREVIEW_URL)
+  const [manifest, setManifest] = useState<unknown | null>(null)
+
+  useEffect(() => {
+    if (!base || blocksRoutes.length === 0) return
+    let cancelled = false
+    fetch(`${base}/manifest.json`, { credentials: "omit" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((value: unknown) => {
+        if (!cancelled && value) setManifest(value)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [base])
+
+  return blocksRoutes.filter((route) => sidebarShowsBlocksPath(route.path, base, manifest))
+}
+
+/**
+ * The Blocks section's links with the Pro switch: Install blocks, then
+ * Navbar's family page (free in full, so not a Pro route), then the live
+ * families. The Free blocks page has no item: it is linked from nowhere until
+ * the Pro blocks are out.
+ */
+function withNavbar<T extends { path: string }>(links: T[]): (T | (typeof freeFamilyPageRoutes)[number])[] {
+  const at = links.findIndex((route) => route.path === PRO_INSTALL_PATH) + 1
+  const navbar = freeFamilyPageRoutes.filter((route) => route.path === NAVBAR_PATH)
+  return [...links.slice(0, at), ...navbar, ...links.slice(at)]
+}
+
+type NavItem = { path: string; title: React.ReactNode; badge?: "free" }
+type NavGroup = { title: string; items: NavItem[] }
+
+/**
+ * The sidebar of one section only (lib/docs-sections.ts), chosen by the
+ * page's address: Docs (Introduction, Installation), Components (UI primitives
+ * and Effects), Blocks (with the Free blocks switch alone, the family pages,
+ * Navbar first; with the Pro switch, Install blocks, Free blocks and the live
+ * families, as before), or Templates (Mahaam, then the five on their way,
+ * which open the Coming soon page). The phone's menu shows the same list.
+ */
 function DocsNav() {
   const pathname = usePathname()
   const locale = useLocale() as Locale
   const t = useTranslations("docs.sidebar")
+  const section = docsSection(pathname)
+  const proBlocks = useProBlocksLinks()
 
   // Every route in the catalogue is locale-agnostic, so the prefix is added
   // here. Without it each link drops the locale and 404s.
@@ -51,52 +108,77 @@ function DocsNav() {
         : "text-muted-foreground hover:bg-accent hover:text-foreground",
     )
 
-  const groups = componentRouteGroups
-
-  const gettingStarted = [
-    { title: t("introduction"), path: "/docs/" },
-    { title: t("installation"), path: "/docs/installation/" },
-  ]
+  const groups: NavGroup[] =
+    section === "components"
+      ? componentRouteGroups.map((group) => ({
+          title: categoryKeys[group.category] ? t(categoryKeys[group.category]) : group.category,
+          items: group.routes.map((route) => ({
+            path: route.path,
+            // Component names on /ar/ are Arabic with the English in parentheses.
+            title: <SidebarLabel text={routeText(route, locale).h1} />,
+          })),
+        }))
+      : section === "blocks"
+        ? [
+            {
+              title: t("blocks"),
+              // With the Free blocks switch alone (no Pro routes): one item per
+              // family page, Navbar first. With the Pro switch: as before.
+              items: (blocksRoutes.length === 0 ? freeFamilyPageRoutes : withNavbar(proBlocks)).map((route) => ({
+                path: route.path,
+                title: routeText(route, locale).h1,
+              })),
+            },
+          ]
+        : section === "templates"
+          ? [
+              {
+                title: t("templates"),
+                // The templates page, then Mahaam: the five on their way are not listed (their pages stay unlinked).
+                items: [
+                  { path: TEMPLATES_INDEX_PATH, title: t("allTemplates") },
+                  ...GALLERY_TEMPLATES.filter((template) => template.free).map(
+                    (template): NavItem => ({ path: template.path, title: locale === "ar" ? template.ar : template.name, badge: "free" }),
+                  ),
+                ],
+              },
+            ]
+          : [
+              {
+                title: t("gettingStarted"),
+                items: [
+                  { title: t("introduction"), path: "/docs/" },
+                  { title: t("installation"), path: "/docs/installation/" },
+                ],
+              },
+            ]
 
   return (
     <>
-      <nav className="space-y-6">
-        <div className="space-y-2">
-          <h4 className="text-sm font-semibold text-foreground">{t("gettingStarted")}</h4>
-          <ul className="space-y-1">
-            {gettingStarted.map((item) => (
-              <li key={item.path}>
-                <Link
-                  href={p(item.path)}
-                  aria-current={isActive(item.path) ? "page" : undefined}
-                  className={linkClass(isActive(item.path))}
-                >
-                  {item.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
+      <nav className="space-y-6" data-docs-section={section}>
         {groups.map((group) => (
-          <div key={group.category} className="space-y-2">
-            <h4 className="text-sm font-semibold text-foreground">
-              {categoryKeys[group.category] ? t(categoryKeys[group.category]) : group.category}
-            </h4>
+          <div key={group.title} className="space-y-2">
+            <h4 className="text-sm font-semibold text-foreground">{group.title}</h4>
             <ul className="space-y-1">
-              {group.routes.map((route) => (
-                <li key={route.path}>
-                  {/* Component names on /ar/ are Arabic with the English in
-                      parentheses. */}
-                  <Link
-                    href={p(route.path)}
-                    aria-current={isActive(route.path) ? "page" : undefined}
-                    className={linkClass(isActive(route.path))}
-                  >
-                    <SidebarLabel text={routeText(route, locale).h1} />
-                  </Link>
-                </li>
-              ))}
+              {group.items.map((item, index) => {
+                const active = isActive(item.path)
+                return (
+                  <li key={`${item.path}-${index}`}>
+                    <Link
+                      href={p(item.path)}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(linkClass(active), item.badge && "flex items-center gap-2")}
+                    >
+                      {item.title}
+                      {item.badge === "free" ? (
+                        <Badge variant="soft" tone="success" size="sm">
+                          {t("free")}
+                        </Badge>
+                      ) : null}
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         ))}

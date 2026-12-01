@@ -2,8 +2,10 @@
  * Names that belong to Fasla Pro, not to this open-source package: the block
  * families, the six blocks this package used to ship, and the templates. `add` checks a
  * name here only when the registry it reads does not have it, so a registry
- * that does serve one of these names still installs it.
+ * that does serve one of these names still installs it. The free blocks
+ * (free-blocks.json) are never Pro, even where their family is.
  */
+import freeBlocks from "../../free-blocks.json"
 
 export const PRICING_URL = "https://fasla.smicolon.com/en/#pricing"
 
@@ -22,7 +24,6 @@ const PRO_FAMILIES = [
   "hero",
   "how-it-works",
   "logo-cloud",
-  "navbar",
   "pricing",
   "social-proof",
   "team",
@@ -38,10 +39,12 @@ const PRO_NAMES = new Set<string>([
   "form-section",
   "page-header",
   "stats-card",
-  "mahaam",
 ])
 
+const FREE_BLOCKS = new Set<string>(freeBlocks.items)
+
 export function isProName(name: string): boolean {
+  if (FREE_BLOCKS.has(name)) return false
   return PRO_NAMES.has(name) || PRO_FAMILIES.some((family) => name.startsWith(`${family}-`))
 }
 
@@ -50,7 +53,7 @@ export function proNotice(names: string[]): string {
   const list = names.join(", ")
   const subject = names.length === 1 ? `${list} is` : `${list} are`
   return [
-    `${subject} part of Fasla Pro, coming soon. This package has the free UI primitives and effects.`,
+    `${subject} part of Fasla Pro, coming soon. This package has the free UI primitives, effects and blocks.`,
     `Pricing: ${PRICING_URL}`,
   ].join("\n")
 }

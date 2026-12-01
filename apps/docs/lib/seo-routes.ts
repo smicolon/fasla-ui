@@ -1,6 +1,9 @@
 import type { Metadata } from "next"
 import { locales, defaultLocale, type Locale } from "@/i18n/routing"
 import { registryCounts } from "@/lib/registry"
+import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
+import { FREE_BLOCKS_PATH, freeCount } from "@/lib/free-blocks"
+import { FIGMA_FAMILIES, FREE_FAMILY_PAGES, GALLERY_FAMILIES, GALLERY_TEMPLATES, NAVBAR_PATH, familyKey } from "@/lib/pro-gallery"
 
 export const SITE_URL = "https://fasla.smicolon.com"
 
@@ -43,9 +46,53 @@ type ComponentRoute = {
   ar?: { title: string; description: string; h1: string }
 }
 
-export type SeoRoute = CoreRoute | ComponentRoute
+/** A page of the docs' Blocks section. Its body is Arabic on /ar. */
+type BlocksRoute = {
+  kind: "blocks"
+  path: `/docs/blocks/${string}/`
+  title: string
+  description: string
+  h1: string
+  ar: { title: string; description: string; h1: string }
+}
 
-export const routes = [
+/** A Fasla Pro template's page. Its body is Arabic on /ar. */
+type TemplatesRoute = {
+  kind: "templates"
+  path: "/docs/templates/" | `/docs/templates/${string}/`
+  title: string
+  description: string
+  h1: string
+  ar: { title: string; description: string; h1: string }
+}
+
+/** The Free blocks page. Its body is Arabic on /ar. */
+type FreeRoute = {
+  kind: "free"
+  path: typeof FREE_BLOCKS_PATH
+  title: string
+  description: string
+  h1: string
+  ar: { title: string; description: string; h1: string }
+}
+
+/**
+ * A block family's page while only the Free blocks switch is on: its free
+ * Types only. Not in the sidebar; the home page's family cards link to it.
+ */
+type FreeFamilyRoute = {
+  kind: "freeFamily"
+  path: `/docs/blocks/${string}/`
+  title: string
+  description: string
+  h1: string
+  ar: { title: string; description: string; h1: string }
+}
+
+export type SeoRoute = CoreRoute | ComponentRoute | BlocksRoute | TemplatesRoute | FreeRoute | FreeFamilyRoute
+
+/** Every route the site can have; `routes` below is the ones this build publishes. */
+const catalogue = [
   {
     kind: "core",
     path: "/",
@@ -700,11 +747,208 @@ export const routes = [
   },
 ] as const satisfies readonly SeoRoute[]
 
-export type RoutePath = (typeof routes)[number]["path"]
+const proInstallRoute = {
+  // The Blocks section and this page are behind the launch-day switch
+  // (lib/pro-install-page.ts). The sidebar names the page "Install blocks";
+  // its heading is "Install Fasla Pro".
+  kind: "blocks",
+  path: PRO_INSTALL_PATH,
+  title: "Install Fasla Pro blocks in your shadcn/ui project | Fasla",
+  description:
+    "Install Fasla Pro blocks and templates into a new or existing shadcn/ui project with one command, using your registry token.",
+  h1: "Install blocks",
+  ar: {
+    title: "ثبّت كتل فاصلة Pro في مشروع shadcn/ui | فاصلة",
+    description:
+      "ثبّت كتل فاصلة Pro وقوالبها في مشروع shadcn/ui جديد أو قائم بأمر واحد، باستخدام رمز السجل الخاص بك.",
+    h1: "تثبيت الكتل",
+  },
+} as const satisfies BlocksRoute
+
+/**
+ * The Pro block gallery's family pages (lib/pro-gallery.ts), after Install
+ * blocks and behind the same switch, with the approved Arabic names.
+ */
+const galleryRoutes = GALLERY_FAMILIES.map(
+  (family) =>
+    ({
+      kind: "blocks",
+      path: family.path,
+      title: `${family.name} blocks for React and Tailwind CSS | Fasla Pro`,
+      // A family with free Types says so; Video Call, with none, is all Pro.
+      description: `${family.name} sections for React and Tailwind CSS, live in English and Arabic, light and dark, at desktop, tablet and phone width. ${freeCount(familyKey(family.path)) > 0 ? "Some are free; the others are part of Fasla Pro." : "Part of Fasla Pro."}`,
+      h1: family.name,
+      ar: {
+        title: `كتل ${family.ar} لمشاريع React وTailwind CSS | فاصلة Pro`,
+        description: `كتل ${family.ar} لمشاريع React وTailwind CSS، تعمل مباشرةً بالعربية والإنجليزية، في الوضع الفاتح والداكن، على سطح المكتب والجهاز اللوحي والهاتف. ${freeCount(familyKey(family.path)) > 0 ? "بعضها مجاني، والباقي جزء من فاصلة Pro." : "جزء من فاصلة Pro."}`,
+        h1: family.ar,
+      },
+    }) satisfies BlocksRoute
+)
+
+/** The families that exist only in Figma: one Coming soon page each, after the families with code. */
+const figmaRoutes = FIGMA_FAMILIES.map(
+  (family) =>
+    ({
+      kind: "blocks",
+      path: family.path,
+      title: `${family.name} blocks for React and Tailwind CSS: coming soon | Fasla Pro`,
+      description: `${family.name} sections for React and Tailwind CSS are designed and on their way to Fasla Pro, in English and Arabic.`,
+      h1: family.name,
+      ar: {
+        title: `كتل ${family.ar} لمشاريع React وTailwind CSS: قريبًا | فاصلة Pro`,
+        description: `كتل ${family.ar} لمشاريع React وTailwind CSS مصمَّمة وفي طريقها إلى فاصلة Pro، بالعربية والإنجليزية.`,
+        h1: family.ar,
+      },
+    }) satisfies BlocksRoute
+)
+
+/** The Pro templates' pages, after the Blocks section and behind the same switch. */
+const templateRoutes = GALLERY_TEMPLATES.filter((template) => !template.free).map(
+  (template) =>
+    ({
+      kind: "templates",
+      path: template.path,
+      title: `${template.name}, a bilingual template for React and Tailwind CSS | Fasla Pro`,
+      description: `${template.name}: a complete English and Arabic site template for React and Tailwind CSS. Part of Fasla Pro.`,
+      h1: template.name,
+      ar: {
+        title: `${template.ar}، قالب ثنائي اللغة لمشاريع React وTailwind CSS | فاصلة Pro`,
+        description: `${template.ar}: قالب موقع كامل بالعربية والإنجليزية لمشاريع React وTailwind CSS. جزء من فاصلة Pro.`,
+        h1: template.ar,
+      },
+    }) satisfies TemplatesRoute
+)
+
+/** The Free blocks page, first in the sidebar, behind the Free blocks switch (lib/free-blocks.ts). */
+const freeRoute = {
+  kind: "free",
+  path: FREE_BLOCKS_PATH,
+  title: "Free blocks for React and Tailwind CSS, in English and Arabic | Fasla",
+  description:
+    "Free, open-source blocks for React and Tailwind CSS: live in English and Arabic, light and dark, with their code and a one-line install.",
+  h1: "Free blocks",
+  ar: {
+    title: "كتل مجانية لمشاريع React وTailwind CSS بالعربية والإنجليزية | فاصلة",
+    description:
+      "كتل مجانية مفتوحة المصدر لمشاريع React وTailwind CSS: تعمل مباشرةً بالعربية والإنجليزية، في الوضع الفاتح والداكن، مع شيفرتها وأمر تثبيت من سطر واحد.",
+    h1: "الكتل المجانية",
+  },
+} as const satisfies FreeRoute
+
+/**
+ * The family pages the Free blocks switch builds (FREE_FAMILY_PAGES): Navbar
+ * (all its Types, with or without the Pro switch), and with the Free blocks
+ * switch alone the families with free Types, each with those only.
+ */
+const freeFamilyRoutes = FREE_FAMILY_PAGES.map(
+  (family) =>
+    ({
+      kind: "freeFamily",
+      path: family.path,
+      title: `Free ${family.name} blocks for React and Tailwind CSS | Fasla`,
+      description: `Free ${family.name} sections for React and Tailwind CSS, live in English and Arabic, light and dark, with their code and a one-line install.`,
+      h1: family.name,
+      ar: {
+        title: `كتل ${family.ar} مجانية لمشاريع React وTailwind CSS | فاصلة`,
+        description: `كتل ${family.ar} مجانية لمشاريع React وTailwind CSS، تعمل مباشرةً بالعربية والإنجليزية، في الوضع الفاتح والداكن، مع شيفرتها وأمر تثبيت من سطر واحد.`,
+        h1: family.ar,
+      },
+    }) satisfies FreeFamilyRoute
+)
+
+/** The templates page (every template, Mahaam first), behind the Free blocks switch. Not in the sidebar. */
+const templatesIndexRoute = {
+  kind: "templates",
+  path: "/docs/templates/",
+  title: "Templates for React and Tailwind CSS, in English and Arabic | Fasla",
+  description: "Complete English and Arabic site templates built from Fasla blocks, for React and Tailwind CSS. Mahaam is free; the others are on their way.",
+  h1: "Templates",
+  ar: {
+    title: "قوالب لمشاريع React وTailwind CSS بالعربية والإنجليزية | فاصلة",
+    description: "قوالب مواقع كاملة بالعربية والإنجليزية مبنية من كتل فاصلة، لمشاريع React وTailwind CSS. قالب مهام مجاني، والباقي في الطريق.",
+    h1: "القوالب",
+  },
+} as const satisfies TemplatesRoute
+
+/** The free template's page (Mahaam), behind the Free blocks switch. */
+const freeTemplateRoutes = GALLERY_TEMPLATES.filter((template) => template.free).map(
+  (template) =>
+    ({
+      kind: "templates",
+      path: template.path,
+      title: `${template.name}, a free bilingual template for React and Tailwind CSS | Fasla`,
+      description: `${template.name}: a complete English and Arabic site template for React and Tailwind CSS, free and open source.`,
+      h1: template.name,
+      ar: {
+        title: `${template.ar}، قالب مجاني ثنائي اللغة لمشاريع React وTailwind CSS | فاصلة`,
+        description: `${template.ar}: قالب موقع كامل بالعربية والإنجليزية لمشاريع React وTailwind CSS، مجاني ومفتوح المصدر.`,
+        h1: template.ar,
+      },
+    }) satisfies TemplatesRoute
+)
+
+type CatalogueRoute =
+  | (typeof catalogue)[number]
+  | typeof freeRoute
+  | (typeof freeFamilyRoutes)[number]
+  | typeof templatesIndexRoute
+  | (typeof freeTemplateRoutes)[number]
+  | typeof proInstallRoute
+  | (typeof galleryRoutes)[number]
+  | (typeof figmaRoutes)[number]
+  | (typeof templateRoutes)[number]
+
+/**
+ * The routes this build publishes: the sitemap, the metadata and the sidebar
+ * read these. The Blocks section is left out while its switch is off; the
+ * switch is a build-time constant, so the route is not in the bundle either.
+ */
+// The variable is written out here, not read through lib/pro-install-page.ts:
+// the bundler only drops the dead branch when it can see the constant.
+// The Free blocks switch, likewise: the Free blocks page and Mahaam's.
+export const routes: readonly CatalogueRoute[] = [
+  ...catalogue,
+  ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? [freeRoute] : []),
+  ...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
+    ? [
+        proInstallRoute,
+        ...galleryRoutes,
+        ...figmaRoutes,
+        ...templateRoutes,
+        ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? freeFamilyRoutes.filter((route) => route.path === NAVBAR_PATH) : []),
+      ]
+    : process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"
+      ? freeFamilyRoutes
+      : []),
+  ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? [templatesIndexRoute, ...freeTemplateRoutes] : []),
+]
+
+export type RoutePath = CatalogueRoute["path"]
 
 export const componentRoutes = routes.filter(
-  (route): route is Extract<(typeof routes)[number], { kind: "component" }> =>
+  (route): route is Extract<CatalogueRoute, { kind: "component" }> =>
     route.kind === "component"
+)
+
+/** The Blocks section's pages, empty while its switch is off. */
+export const blocksRoutes = routes.filter(
+  (route): route is Extract<CatalogueRoute, { kind: "blocks" }> => route.kind === "blocks"
+)
+
+/** The family pages the Free blocks switch builds (Navbar; with the Pro switch off, every family with free Types). */
+export const freeFamilyPageRoutes = routes.filter(
+  (route): route is Extract<CatalogueRoute, { kind: "freeFamily" }> => route.kind === "freeFamily"
+)
+
+/** The Free blocks page, absent while its switch is off. */
+export const freeRoutes = routes.filter(
+  (route): route is Extract<CatalogueRoute, { kind: "free" }> => route.kind === "free"
+)
+
+/** The Templates section's pages: Mahaam with the Free blocks switch, the others with the Pro switch. */
+export const templatesRoutes = routes.filter(
+  (route): route is Extract<CatalogueRoute, { kind: "templates" }> => route.kind === "templates"
 )
 
 /** The catalogue by category, for the docs landing and sidebar. */

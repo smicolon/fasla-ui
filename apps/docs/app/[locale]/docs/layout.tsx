@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site-header"
 import { DocsSidebar } from "@/components/docs-sidebar"
 import { DocsToc } from "@/components/docs-toc"
+import { DocsFooter } from "@/components/docs-footer"
 import { metadataForRoute } from "@/lib/seo-routes"
 import type { Locale } from "@/i18n/routing"
 
@@ -27,7 +28,9 @@ export default function DocsLayout({
     <>
       <SiteHeader />
       <main className="site-container flex-1 pt-20">
-        <div className="items-start lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[220px_minmax(0,1fr)_200px]">
+        {/* data-docs-grid: a page holding [data-docs-wide] (the templates page) drops the
+            empty "On this page" column and takes the whole width (globals.css). */}
+        <div data-docs-grid className="items-start lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[220px_minmax(0,1fr)_200px]">
           <DocsSidebar />
           <div data-docs-content className="min-w-0 py-6 lg:py-8">
             {children}
@@ -35,6 +38,7 @@ export default function DocsLayout({
           <DocsToc />
         </div>
       </main>
+      <DocsFooter />
     </>
   )
 }

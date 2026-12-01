@@ -16,10 +16,13 @@ This repository holds the free, open-source part of Fasla UI:
   `packages/fasla-ui/src/cli/`
 - **The documentation site** in `apps/docs` (English and Arabic)
 - **The Storybook** in `apps/storybook`
+- **The free blocks and the Mahaam template** in `packages/fasla-ui/registry/blocks`,
+  listed in `packages/fasla-ui/free-blocks.json`
 
-Premium blocks and templates are not part of this repository. Fasla Pro, with
-premium blocks and templates, is coming soon; see
-[fasla.smicolon.com](https://fasla.smicolon.com).
+The other blocks and templates, Fasla Pro's, are not part of this repository.
+Fasla Pro, with premium blocks and templates, is coming soon; see
+[fasla.smicolon.com](https://fasla.smicolon.com). `scripts/check-free-only.mjs`
+fails a change that adds a block or names one that is not on the free list.
 
 Bug fixes, accessibility and RTL fixes, new primitives and effects, and
 documentation improvements are all welcome. For a large change, such as a new component
