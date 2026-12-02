@@ -1,5 +1,17 @@
 # @smicolon/fasla-ui
 
+## [0.10.0](https://github.com/smicolon/fasla-ui/compare/fasla-ui-v0.9.0...fasla-ui-v0.10.0) (2026-12-02)
+
+
+### Features
+
+* add the free blocks, their family pages and the final legal pages ([d6ed3de](https://github.com/smicolon/fasla-ui/commit/d6ed3dec5b0b7f0b1e1db19313f45559a388a7c2))
+
+
+### Bug Fixes
+
+* **cli:** neutral Pro message and consistent counts ([0119ed6](https://github.com/smicolon/fasla-ui/commit/0119ed69bfae832105cd3cc15c7e044cebf957f1))
+
 ## [0.9.0](https://github.com/smicolon/fasla-ui/compare/fasla-ui-v0.8.0...fasla-ui-v0.9.0) (2026-11-16)
 
 
