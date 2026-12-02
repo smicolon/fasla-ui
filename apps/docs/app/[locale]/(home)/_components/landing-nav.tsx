@@ -77,7 +77,8 @@ export function LandingNav() {
             lang={locale === "ar" ? "en" : "ar"}
             className={cn(
               "h-9 px-2.5 text-sm font-normal text-muted-foreground",
-              locale === "ar" ? "font-sans" : "font-arabic"
+              locale === "ar" ? "font-sans" : "font-arabic",
+              signInHref && bodyButtonRadius
             )}
           >
             {t("lang")}
@@ -87,7 +88,7 @@ export function LandingNav() {
             size="icon"
             onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
             aria-label={themeLabel}
-            className="text-muted-foreground [&_svg]:size-[18px]"
+            className={cn("text-muted-foreground [&_svg]:size-[18px]", signInHref && bodyButtonRadius)}
           >
             {/* The theme in effect, as the docs header shows it: the sun while the
                 page is light, the moon while it is dark. Both drawn, and both
@@ -110,7 +111,10 @@ export function LandingNav() {
           <MobileMenuButton
             menu={menu}
             label={tn("toggleMenu")}
-            className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-[761px]:hidden"
+            className={cn(
+              "inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-[761px]:hidden",
+              signInHref && bodyButtonRadius
+            )}
           />
         </div>
       </div>

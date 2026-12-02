@@ -141,8 +141,19 @@ describe("launch-day site links: the Sign in link", () => {
     expect(landingNav).toContain("bodyButtonRadius")
     expect(read("components/mobile-menu.tsx")).toContain("bodyButtonRadius")
     expect(siteHeader).not.toContain('radius="rounded"')
-    // Bar radius = button radius (10px) + the 11px gap to the bar's edge; the pill stays without the switch.
-    expect(siteHeader).toContain('signInHref ? "rounded-[calc(10px+11px)] px-2.5" : "rounded-full px-3 sm:px-4"')
+    // The bar's own values live in one constant: 16px corners, 14px edge to content; the pill stays without the switch.
+    const { headerBar } = await import("../lib/launch-buttons.ts")
+    expect(headerBar).toBe("rounded-[16px] px-[13px] py-[13px] sm:py-[11px]")
+    expect(siteHeader).toContain('signInHref ? headerBar : "rounded-full px-3 sm:px-4 py-2"')
+    expect(siteHeader).not.toContain("rounded-[calc(")
+  })
+
+  test("the menu, language and theme buttons take the body buttons' radius on launch day only", () => {
+    const inlineSwitch = 'process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" && bodyButtonRadius'
+    expect(read("components/locale-switcher.tsx")).toContain(inlineSwitch)
+    expect(read("components/theme-toggle.tsx")).toContain(inlineSwitch)
+    expect(siteHeader).toContain("signInHref && bodyButtonRadius")
+    expect(landingNav.match(/signInHref && bodyButtonRadius/g)?.length).toBeGreaterThanOrEqual(3)
   })
 
   test("the Storybook link in the parity playground is a solid primary button on launch day, outline before", () => {

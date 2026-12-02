@@ -9,7 +9,7 @@ import { LocaleSwitcher } from "./locale-switcher"
 import { MobileMenuButton, MobileMenuPanel, useMobileMenu } from "./mobile-menu"
 import { localeDirection, type Locale } from "@/i18n/routing"
 import { blocksLink, signInLink, templatesLink } from "@/lib/pro-install-page"
-import { bodyButtonRadius } from "@/lib/launch-buttons"
+import { bodyButtonRadius, headerBar } from "@/lib/launch-buttons"
 import { cn } from "@/lib/utils"
 
 export function SiteHeader() {
@@ -33,10 +33,9 @@ export function SiteHeader() {
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
       <nav
         className={cn(
-          "flex items-center gap-2 border border-border/40 bg-background/80 py-2 shadow-lg shadow-foreground/5 backdrop-blur-md",
-          // Launch day: concentric corners with the buttons. The buttons sit 11px from the bar's edge on every side
-          // (1px border + 8px padding + 2px centring), so the bar's radius is the buttons' 10px plus 11px.
-          signInHref ? "rounded-[calc(10px+11px)] px-2.5" : "rounded-full px-3 sm:px-4"
+          "flex items-center gap-2 border border-border/40 bg-background/80 shadow-lg shadow-foreground/5 backdrop-blur-md",
+          // Launch day: 16px corners and 14px from the bar's edge to its content (lib/launch-buttons.ts).
+          signInHref ? headerBar : "rounded-full px-3 sm:px-4 py-2"
         )}
       >
         {/* Logo */}
@@ -128,7 +127,10 @@ export function SiteHeader() {
           <MobileMenuButton
             menu={menu}
             label={t("toggleMenu")}
-            className="md:hidden inline-flex items-center justify-center rounded-full p-2 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+            className={cn(
+              "md:hidden inline-flex items-center justify-center rounded-full p-2 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors",
+              signInHref && bodyButtonRadius
+            )}
           />
         </div>
       </nav>

@@ -4,6 +4,8 @@ import * as React from "react"
 import { useTheme } from "next-themes"
 import { useTranslations } from "next-intl"
 import { useThemeActionLabel } from "./use-theme-action-label"
+import { bodyButtonRadius } from "@/lib/launch-buttons"
+import { cn } from "@/lib/utils"
 
 export function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme()
@@ -16,7 +18,11 @@ export function ThemeToggle() {
       // setting is "system", and the first click has to go to dark.
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label={label}
-      className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-9 w-9"
+      className={cn(
+        "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-9 w-9",
+        // Launch day: the same corner radius as the other buttons.
+        process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" && bodyButtonRadius
+      )}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
