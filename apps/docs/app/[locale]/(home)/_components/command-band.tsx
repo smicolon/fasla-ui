@@ -71,7 +71,8 @@ export function CommandBand() {
             <p className="max-w-[52ch] text-[17px] text-[color:var(--l-fg-2)] rtl:leading-[1.8]">{t("final.lede")}</p>
             <div className="flex gap-2.5 max-[760px]:w-full">
               <Button asChild size="lg" className="h-12 rounded-[10px] px-[22px] text-[15px] max-[760px]:flex-1">
-                <Link href={landingLinks.docs(locale)}>
+                {/* Launch day (NEXT_PUBLIC_PRO_INSTALL_PAGE=1): the plans on the home page, like the hero and the header; the docs before. */}
+                <Link href={process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? `/${locale}/#pricing` : landingLinks.docs(locale)}>
                   {t("cta.start")}
                   <ArrowEndIcon />
                 </Link>

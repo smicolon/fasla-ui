@@ -28,10 +28,13 @@ describe("Fasla Pro names", () => {
     expect(list).toEqual(items.filter((item) => item.type === "registry:block").map((item) => item.name))
   })
 
-  it("says coming soon and links the pricing", () => {
-    expect(proNotice(["hero-split-image"])).toContain("hero-split-image is part of Fasla Pro, coming soon.")
-    expect(proNotice(["a", "b"])).toContain("a, b are part of Fasla Pro")
+  it("says it is a Pro block that needs a license, never coming soon, and links the plans", () => {
+    expect(proNotice(["hero-split-image"])).toBe(
+      `hero-split-image is a Fasla Pro block. Pro blocks are installed with a Fasla Pro license: see the plans at ${PRICING_URL}`,
+    )
+    expect(proNotice(["a", "b"])).toContain("a, b are Fasla Pro blocks.")
     expect(proNotice(["a"])).toContain(PRICING_URL)
+    expect(proNotice(["a", "b"]).toLowerCase()).not.toContain("coming soon")
   })
 })
 

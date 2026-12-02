@@ -14,16 +14,18 @@ type State = "idle" | "sending" | "ok" | "invalid" | "rate" | "fallback"
 /** The old "Notify me about Pro" link, same look as before: what the page falls back to when the form cannot save. */
 function MailtoLink({ className }: { className?: string }) {
   const t = useTranslations("landing.soon")
+  // Launch day (NEXT_PUBLIC_PRO_INSTALL_PAGE=1): the wording is about the part that is not ready, not about Fasla Pro opening.
+  const launch = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
   return (
     <a
-      href={notifyProMailto(t("notifySubject"))}
+      href={notifyProMailto(t(launch ? "notifySubjectLaunch" : "notifySubject"))}
       className={cn(
         "inline-flex min-h-11 items-center gap-2 rounded-[10px] px-2 text-[15px] font-medium text-muted-foreground underline decoration-foreground/30 underline-offset-4 outline-none transition-colors hover:text-foreground hover:decoration-current focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className
       )}
     >
       <MailIcon />
-      {t("notify")}
+      {t(launch ? "notifyLaunch" : "notify")}
     </a>
   )
 }
@@ -46,6 +48,7 @@ function MailtoLink({ className }: { className?: string }) {
 export function WaitlistForm({ source, className }: { source: "coming-soon" | "install-page"; className?: string }) {
   const t = useTranslations("landing.soon.waitlist")
   const locale = useLocale()
+  const launch = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
   const inputId = useId()
   const [state, setState] = useState<State>("idle")
   // When the page was ready: the server drops a submit that claims to be sooner than MIN_FILL_MS after it.
@@ -87,7 +90,7 @@ export function WaitlistForm({ source, className }: { source: "coming-soon" | "i
   if (state === "ok") {
     return (
       <p role="status" className={cn("mx-auto max-w-[52ch] text-[17px] leading-7 text-foreground", className)}>
-        {t("ok")}
+        {t(launch ? "okLaunch" : "ok")}
       </p>
     )
   }
@@ -132,11 +135,12 @@ export function WaitlistForm({ source, className }: { source: "coming-soon" | "i
         maxLength={254}
         autoComplete="email"
         inputMode="email"
-        dir="ltr"
         size="lg"
         placeholder={t("placeholder")}
         invalid={error !== undefined}
         error={error}
+        // The Fasla Input, as it is, with no rule of our own: it follows the page, so Arabic
+        // starts at the right (placeholder, text and caret) and English at the left.
         className="min-w-0 flex-1 max-[560px]:w-full"
       />
       <Button

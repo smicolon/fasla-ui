@@ -4,6 +4,7 @@ import { Badge } from "@fasla-ui/ui/badge/badge"
 import { Button } from "@fasla-ui/ui/button/button"
 import { Card } from "@fasla-ui/ui/card/card"
 import { cn } from "@/lib/utils"
+import { secondaryButton } from "@/lib/launch-buttons"
 import { landingLinks } from "./links"
 import { SectionHead, Stroked } from "./section-head"
 
@@ -75,7 +76,13 @@ export async function PricingSection({ components }: { components: number }) {
                     )
                   })}
                 </ul>
-                <Button asChild variant={plan.best ? "default" : "outline"} size="lg" className="mt-auto h-12 w-full rounded-[10px] text-[15px]">
+                <Button
+                  asChild
+                  variant={plan.best ? "default" : "outline"}
+                  {...(plan.best ? {} : { tone: secondaryButton.tone })}
+                  size="lg"
+                  className={cn("mt-auto h-12 w-full rounded-[10px] text-[15px]", !plan.best && secondaryButton.className)}
+                >
                   <Link href={plan.href}>{plan.cta}</Link>
                 </Button>
               </Card>

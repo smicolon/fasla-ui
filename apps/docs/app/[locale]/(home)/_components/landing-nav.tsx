@@ -5,8 +5,9 @@ import { useLocale, useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 import { Button } from "@fasla-ui/ui/button/button"
 import { MobileMenuButton, MobileMenuPanel, useMobileMenu } from "@/components/mobile-menu"
-import { blocksLink } from "@/lib/pro-install-page"
+import { blocksLink, signInLink } from "@/lib/pro-install-page"
 import { cn } from "@/lib/utils"
+import { bodyButtonRadius } from "@/lib/launch-buttons"
 import { MoonIcon, SunIcon } from "./icons"
 import { Lockup } from "./lockup"
 import { landingLinks } from "./links"
@@ -33,6 +34,10 @@ export function LandingNav() {
   const themeLabel = useThemeActionLabel()
   // The Free blocks page once its switch is on; Coming soon until then.
   const blocksHref = blocksLink(locale, process.env.NEXT_PUBLIC_FREE_BLOCKS === "1")
+  // Launch day (NEXT_PUBLIC_PRO_INSTALL_PAGE=1): a Sign in link to the dashboard beside "Get started".
+  const signInHref = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? signInLink(locale) : null
+  // Get started: the docs today; the plans (#pricing on the home page) on launch day.
+  const startHref = process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? `/${locale}/#pricing` : landingLinks.docs(locale)
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background">
@@ -72,7 +77,8 @@ export function LandingNav() {
             lang={locale === "ar" ? "en" : "ar"}
             className={cn(
               "h-9 px-2.5 text-sm font-normal text-muted-foreground",
-              locale === "ar" ? "font-sans" : "font-arabic"
+              locale === "ar" ? "font-sans" : "font-arabic",
+              signInHref && bodyButtonRadius
             )}
           >
             {t("lang")}
@@ -82,7 +88,7 @@ export function LandingNav() {
             size="icon"
             onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
             aria-label={themeLabel}
-            className="text-muted-foreground [&_svg]:size-[18px]"
+            className={cn("text-muted-foreground [&_svg]:size-[18px]", signInHref && bodyButtonRadius)}
           >
             {/* The theme in effect, as the docs header shows it: the sun while the
                 page is light, the moon while it is dark. Both drawn, and both
@@ -93,13 +99,22 @@ export function LandingNav() {
             <span className="sr-only dark:hidden">{tn("themeToDark")}</span>
             <span className="sr-only hidden dark:inline">{tn("themeToLight")}</span>
           </Button>
-          <Button asChild size="sm" className="max-[760px]:hidden">
-            <Link href={landingLinks.docs(locale)}>{tc("start")}</Link>
+          {/* Launch day: Get started goes to the plans on the home page; Sign in opens the dashboard. */}
+          <Button asChild size="sm" className={cn("max-[760px]:hidden", signInHref && bodyButtonRadius)}>
+            <Link href={startHref}>{tc("start")}</Link>
           </Button>
+          {signInHref && (
+            <Button asChild variant="outline" tone="primary" size="sm" className={cn("bg-transparent max-[760px]:hidden", bodyButtonRadius)}>
+              <a href={signInHref}>{tn("signIn")}</a>
+            </Button>
+          )}
           <MobileMenuButton
             menu={menu}
             label={tn("toggleMenu")}
-            className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-[761px]:hidden"
+            className={cn(
+              "inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-[761px]:hidden",
+              signInHref && bodyButtonRadius
+            )}
           />
         </div>
       </div>
@@ -113,7 +128,8 @@ export function LandingNav() {
           { href: landingLinks.templates(locale), label: t("templates") },
           { href: landingLinks.github, label: t("github"), newTab: true },
         ]}
-        cta={{ href: landingLinks.docs(locale), label: tc("start") }}
+        cta={{ href: startHref, label: tc("start") }}
+        secondary={signInHref ? { href: signInHref, label: tn("signIn") } : undefined}
         className="absolute inset-x-0 top-full border-b bg-background px-4 pb-4 pt-2 shadow-lg min-[761px]:hidden"
       />
     </header>

@@ -149,7 +149,8 @@ export function ParityPlayground({ pageDir }: { pageDir: "ltr" | "rtl" }) {
             // wider than a 320px screen allows on one line, so it wraps there.
             <Button
               asChild
-              variant="outline"
+              // Launch day (NEXT_PUBLIC_PRO_INSTALL_PAGE=1): a solid primary button, like the header's Get started.
+              variant={process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? "default" : "outline"}
               size="lg"
               className="h-auto min-h-12 max-w-full whitespace-normal rounded-[10px] px-[22px] py-2 text-center text-[15px]"
             >

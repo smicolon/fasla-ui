@@ -109,7 +109,8 @@ export default async function HomePage({
                   className="h-12 rounded-[10px] border-foreground/15 bg-background py-0 max-[560px]:w-full max-[560px]:justify-between max-[560px]:gap-2 max-[560px]:px-3"
                 />
                 <Button asChild size="lg" className="h-12 rounded-[10px] px-[22px] text-[15px] max-[560px]:w-full">
-                  <Link href={landingLinks.docs(locale)}>
+                  {/* Launch day (NEXT_PUBLIC_PRO_INSTALL_PAGE=1): the plans on this page, like the header's Get started; the docs before. */}
+                  <Link href={process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? `/${locale}/#pricing` : landingLinks.docs(locale)}>
                     {t("cta.start")}
                     <ArrowEndIcon />
                   </Link>

@@ -36,6 +36,15 @@ export function clientMessages<T extends Record<string, unknown>>(messages: T): 
   return { ...messages, docs: rest }
 }
 
+/** The dashboard (the buy and sign-in pages), once NEXT_PUBLIC_PRO_INSTALL_PAGE is on. */
+export const APP_URL = "https://fasla-app.smicolon.com" as const
+
+/** The dashboard's buy page for a plan, in the page's language. */
+export const buyLink = (locale: string, plan: "pro" | "team") => `${APP_URL}/${locale}/buy?plan=${plan}`
+
+/** The dashboard's sign-in page, in the page's language. */
+export const signInLink = (locale: string) => `${APP_URL}/${locale}/sign-in`
+
 /**
  * Where the "Blocks" links go (the docs header, the home page's header and
  * footer, "Browse all blocks"): the first block page, Navbar's family page,

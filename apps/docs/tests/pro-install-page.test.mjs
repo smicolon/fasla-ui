@@ -229,20 +229,35 @@ describe("Blocks and Templates links: the Free blocks switch", () => {
     expect(templatesLink("en", false)).toBe("/en/coming-soon/")
   })
 
-  test("switch off (whatever the Pro switch): Blocks and Templates open Coming soon; Pro and Team always do", () => {
-    for (const [free, pro] of [[undefined, undefined], ["0", "1"], ["true", undefined]]) {
+  test("switch off: Blocks and Templates open Coming soon; Pro and Team open it too unless the Pro switch is 1 (launch day)", () => {
+    for (const [free, pro] of [[undefined, undefined], ["0", "0"], ["true", "true"], [undefined, ""]]) {
       expect(withSwitches(free, pro, LINKS_SNIPPET), `${free} ${pro}`).toEqual(
         ["en", "ar"].map((l) => ({ blocks: `/${l}/coming-soon/`, templates: `/${l}/coming-soon/`, pro: `/${l}/coming-soon/`, team: `/${l}/coming-soon/` })),
       )
     }
+    // The Pro switch alone changes Pro and Team, not Blocks and Templates.
+    expect(withSwitches("0", "1", LINKS_SNIPPET)).toEqual(
+      ["en", "ar"].map((l) => ({
+        blocks: `/${l}/coming-soon/`,
+        templates: `/${l}/coming-soon/`,
+        pro: `https://fasla-app.smicolon.com/${l}/buy?plan=pro`,
+        team: `https://fasla-app.smicolon.com/${l}/buy?plan=team`,
+      })),
+    )
   })
 
-  test("switch on (with or without the Pro switch): Navbar's family page and the templates page; Pro and Team stay on Coming soon", () => {
-    for (const pro of [undefined, "1"]) {
-      expect(withSwitches("1", pro, LINKS_SNIPPET), String(pro)).toEqual(
-        ["en", "ar"].map((l) => ({ blocks: `/${l}/docs/blocks/navbar/`, templates: `/${l}/docs/templates/`, pro: `/${l}/coming-soon/`, team: `/${l}/coming-soon/` })),
-      )
-    }
+  test("Free blocks switch on: Navbar's family page and the templates page; Pro and Team on Coming soon until the Pro switch is 1", () => {
+    expect(withSwitches("1", undefined, LINKS_SNIPPET)).toEqual(
+      ["en", "ar"].map((l) => ({ blocks: `/${l}/docs/blocks/navbar/`, templates: `/${l}/docs/templates/`, pro: `/${l}/coming-soon/`, team: `/${l}/coming-soon/` })),
+    )
+    expect(withSwitches("1", "1", LINKS_SNIPPET)).toEqual(
+      ["en", "ar"].map((l) => ({
+        blocks: `/${l}/docs/blocks/navbar/`,
+        templates: `/${l}/docs/templates/`,
+        pro: `https://fasla-app.smicolon.com/${l}/buy?plan=pro`,
+        team: `https://fasla-app.smicolon.com/${l}/buy?plan=team`,
+      })),
+    )
   })
 
   test("the docs header uses both, in the bar and the phone menu, written inline", () => {

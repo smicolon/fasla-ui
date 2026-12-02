@@ -101,14 +101,25 @@ describe("Pro showcase: each block card opens its own page", () => {
   })
 
   test("a card without code: its own Coming soon page in every state (round 3)", () => {
+    // Video Call alone changes, with the Pro switch (launch day): see the next test.
     for (const state of [OFF, FREE, BOTH]) {
-      for (const [key, item] of Object.entries(CARD_SOON_ITEMS)) expect(cardLink("en", key, state), key).toBe(`/en/coming-soon/${item}/`)
+      for (const [key, item] of Object.entries(CARD_SOON_ITEMS)) {
+        if (key === "video" && state.pro) continue
+        expect(cardLink("en", key, state), key).toBe(`/en/coming-soon/${item}/`)
+      }
     }
     expect(cardLink("ar", "price", BOTH)).toBe("/ar/coming-soon/billing-payments/")
   })
 
   test("a card with no family: its own Coming soon page in every state", () => {
     for (const state of [OFF, FREE, BOTH]) expect(cardLink("ar", "chat", state)).toBe("/ar/coming-soon/messages/")
+  })
+
+  test("Video Call opens its family page on launch day (Pro switch), Coming soon before", () => {
+    for (const state of [OFF, FREE]) expect(cardLink("en", "video", state)).toBe("/en/coming-soon/video-call/")
+    expect(cardLink("en", "video", BOTH)).toBe("/en/docs/blocks/video-call/")
+    expect(cardLink("ar", "video", { free: false, pro: true })).toBe("/ar/docs/blocks/video-call/")
+    expect(GALLERY_FAMILIES.some((family) => family.path === "/docs/blocks/video-call/")).toBe(true)
   })
 
   test("Video Call, the one family with no free Type, has no card and no page with the Free blocks switch alone", () => {

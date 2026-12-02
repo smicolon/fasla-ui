@@ -4,6 +4,8 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { locales, type Locale } from "@/i18n/routing"
+import { bodyButtonRadius } from "@/lib/launch-buttons"
+import { cn } from "@/lib/utils"
 
 /**
  * Labelled in the language it switches TO, the way baianat.com does it — an
@@ -31,7 +33,11 @@ export function LocaleSwitcher() {
       lang={other}
       hrefLang={other}
       aria-label={t("switchLanguage")}
-      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fasla-red"
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fasla-red",
+        // Launch day: the same corner radius as the other buttons.
+        process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" && bodyButtonRadius
+      )}
     >
       <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} aria-hidden="true">
         <circle cx="12" cy="12" r="9" />
