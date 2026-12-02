@@ -92,6 +92,26 @@ describe("launch-day site links: the Sign in link", () => {
     expect(home).toContain('{t("cta.start")}')
   })
 
+  test("the footer band's Get started goes to the plans on launch day, to the docs before", () => {
+    const band = read("app/[locale]/(home)/_components/command-band.tsx")
+    expect(band).toContain('<Link href={process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? `/${locale}/#pricing` : landingLinks.docs(locale)}>')
+  })
+
+  test("no Get started link on the home page or in a header still points to the docs without the switch guard", () => {
+    for (const file of [
+      "app/[locale]/(home)/page.tsx",
+      "app/[locale]/(home)/_components/command-band.tsx",
+      "app/[locale]/(home)/_components/landing-nav.tsx",
+      "components/site-header.tsx",
+    ]) {
+      const source = read(file)
+      // Every link whose label is the Get started text is built from the launch-aware address.
+      for (const m of source.matchAll(/<Link href=\{([^}]*(?:\{[^}]*\}[^}]*)*)\}>\s*\{t[cn]?\("(?:cta\.start|start|getStarted)"\)/g)) {
+        expect(m[1], file).toMatch(/startHref|NEXT_PUBLIC_PRO_INSTALL_PAGE/)
+      }
+    }
+  })
+
   test("the bar has a solid primary Get started and an outline primary Sign in with a transparent fill", () => {
     expect(landingNav).toMatch(/<Button asChild variant="outline" tone="primary" size="sm" className="bg-transparent max-\[760px\]:hidden">\s*<a href=\{signInHref\}>\{tn\("signIn"\)\}<\/a>/)
     expect(landingNav.indexOf("<Link href={startHref}>")).toBeLessThan(landingNav.indexOf("<a href={signInHref}>"))
