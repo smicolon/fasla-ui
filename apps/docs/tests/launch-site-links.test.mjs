@@ -86,6 +86,12 @@ describe("launch-day site links: the Sign in link", () => {
     expect(siteHeader).toContain('<Link href={startHref}>{t("getStarted")}</Link>')
   })
 
+  test("the hero's Get started goes to the plans on launch day, to the docs before, like the header's", () => {
+    const home = read("app/[locale]/(home)/page.tsx")
+    expect(home).toContain('<Link href={process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? `/${locale}/#pricing` : landingLinks.docs(locale)}>')
+    expect(home).toContain('{t("cta.start")}')
+  })
+
   test("the bar has a solid primary Get started and an outline primary Sign in with a transparent fill", () => {
     expect(landingNav).toMatch(/<Button asChild variant="outline" tone="primary" size="sm" className="bg-transparent max-\[760px\]:hidden">\s*<a href=\{signInHref\}>\{tn\("signIn"\)\}<\/a>/)
     expect(landingNav.indexOf("<Link href={startHref}>")).toBeLessThan(landingNav.indexOf("<a href={signInHref}>"))
