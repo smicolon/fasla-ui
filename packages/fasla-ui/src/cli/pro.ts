@@ -51,9 +51,7 @@ export function isProName(name: string): boolean {
 /** What `add` prints for names that are part of Fasla Pro. */
 export function proNotice(names: string[]): string {
   const list = names.join(", ")
-  const subject = names.length === 1 ? `${list} is` : `${list} are`
-  return [
-    `${subject} part of Fasla Pro, coming soon. This package has the free UI primitives, effects and blocks.`,
-    `Pricing: ${PRICING_URL}`,
-  ].join("\n")
+  const subject = names.length === 1 ? `${list} is a Fasla Pro block` : `${list} are Fasla Pro blocks`
+  // True before and after the launch: no "coming soon".
+  return `${subject}. Pro blocks are installed with a Fasla Pro license: see the plans at ${PRICING_URL}`
 }

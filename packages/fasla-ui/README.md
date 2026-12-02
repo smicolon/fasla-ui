@@ -73,7 +73,7 @@ pnpm add @smicolon/fasla-ui
 
 ## Components
 
-### UI Primitives (35)
+### UI Primitives (33)
 Core building blocks with CVA variants for consistent styling:
 
 | Component | Description |
@@ -94,7 +94,6 @@ Core building blocks with CVA variants for consistent styling:
 | **Date Picker** | A date field on Base UI's Popover |
 | **Dialog** | A modal dialog on Base UI for focused tasks and forms |
 | **Dropdown Menu** | A menu of actions on Base UI, opened from a button |
-| **Fasla Logo** | The Fasla logo |
 | **Input** | A text field with a label, helper labels, start and end icons, success and invalid states, four sizes and two radii |
 | **Input Number** | A number field with step buttons in five layouts, Input's success, invalid and disabled states, min and max limits, and Western digits in every language, mirrored for RTL |
 | **OTP Input** | A one-time code field on input-otp, with a slot per character in groups, separators or spaced slots |
@@ -106,7 +105,6 @@ Core building blocks with CVA variants for consistent styling:
 | **Sidebar** | App navigation that collapses to icons |
 | **Skeleton** | Loading placeholders that replace shadcn's Skeleton |
 | **Slider** | A slider on Base UI for one value or a range, in three track sizes with a 16px thumb |
-| **Social Icons** | Brand marks for 32 platforms, from Google and Apple to Slack and Zoom, in their own colours, one quiet muted colour, or the text colour around them |
 | **Status Indicator** | A presence dot — online, away, busy or offline — with an accessible name in the page's language, so colour never carries the status alone |
 | **Steps** | A display-only stepper for multi-step flows |
 | **Switch** | An accessible switch for on-off settings |
@@ -126,6 +124,22 @@ Animated components for visual flair; five of them use Motion (the `framer-motio
 | **Spotlight** | Cursor-following spotlight effect |
 | **Text Reveal** | Character and word reveal animations |
 | **Typewriter Text** | Text that types itself out, one character at a time |
+
+### Brand assets (2)
+The Fasla logo and the social icons are installed like components, but they are brand assets, not primitives:
+
+| Asset | Description |
+|-------|-------------|
+| **Fasla Logo** | The Fasla logo |
+| **Social Icons** | Brand marks for 32 platforms, from Google and Apple to Slack and Zoom, in their own colours, one quiet muted colour, or the text colour around them |
+
+### Free blocks and the Mahaam template
+The package also includes the free blocks, full-width sections you copy into your app, and the Mahaam template. Install them with the `add` command, the same way as a component. The other blocks and templates are Fasla Pro's: a Pro block needs a Fasla Pro license, and `add` points you to the plans instead of installing it. See [fasla.smicolon.com](https://fasla.smicolon.com).
+
+```bash
+npx @smicolon/fasla-ui@latest list
+npx @smicolon/fasla-ui@latest add <block-name>
+```
 
 ## Quick Start
 

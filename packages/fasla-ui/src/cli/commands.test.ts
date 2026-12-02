@@ -622,12 +622,12 @@ describe("add", () => {
     expect(await tree(dir)).toEqual(before)
   })
 
-  it("answers a Fasla Pro name with a coming-soon notice and the pricing link, and exits normally", async () => {
+  it("answers a Fasla Pro name with the license notice and the pricing link, and exits normally", async () => {
     const dir = await nextApp({ "components.json": JSON.stringify({ aliases: { components: "@/components", utils: "@/lib/utils" } }) })
     const before = await tree(dir)
     await expect(run("add", "hero-split-image", "--yes", "--cwd", dir)).rejects.toThrow("process.exit(0)")
-    expect(output()).toContain("hero-split-image is part of Fasla Pro, coming soon.")
-    expect(output()).toContain("Pricing: https://fasla.smicolon.com/en/#pricing")
+    expect(output()).toContain("hero-split-image is a Fasla Pro block. Pro blocks are installed with a Fasla Pro license: see the plans at https://fasla.smicolon.com/en/#pricing")
+    expect(output().toLowerCase()).not.toContain("coming soon")
     expect(output()).not.toContain("Unknown components")
     expect(output()).not.toContain("No valid components")
     expect(await tree(dir)).toEqual(before)
@@ -636,14 +636,14 @@ describe("add", () => {
   it("adds the free names and gives the notice for the Pro ones in the same run", async () => {
     const dir = await nextApp({ "components.json": JSON.stringify({ aliases: { components: "@/components", utils: "@/lib/utils" } }) })
     await run("add", "badge", "data-table", "--yes", "--no-install", "--cwd", dir)
-    expect(output()).toContain("data-table is part of Fasla Pro, coming soon.")
+    expect(output()).toContain("data-table is a Fasla Pro block.")
     expect(await fs.pathExists(path.join(dir, "components/ui/badge.tsx"))).toBe(true)
   })
 
   it("still calls a name that is neither free nor Pro unknown, and fails", async () => {
     const dir = await nextApp({ "components.json": JSON.stringify({ aliases: { components: "@/components", utils: "@/lib/utils" } }) })
     await expect(run("add", "buton", "faq-dark-panel", "--yes", "--cwd", dir)).rejects.toThrow("process.exit(1)")
-    expect(output()).toContain("faq-dark-panel is part of Fasla Pro, coming soon.")
+    expect(output()).toContain("faq-dark-panel is a Fasla Pro block.")
     expect(output()).toContain("Unknown components: buton")
   })
 
