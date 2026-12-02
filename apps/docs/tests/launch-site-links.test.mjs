@@ -72,22 +72,65 @@ describe("launch-day site links: the Sign in link", () => {
   test("both headers read the switch inline, so it is absent from the build with the switch off", () => {
     for (const source of [landingNav, siteHeader]) {
       expect(source).toContain(`const signInHref = ${SWITCH} ? signInLink(locale) : null`)
-      expect(source).toContain("{signInHref && (")
-      expect(source).toContain("...(signInHref ? [{ href: signInHref")
+      expect(source).toContain(`const startHref = ${SWITCH} ?`)
+      expect(source).toContain("secondary={signInHref ? { href: signInHref")
     }
   })
 
-  test('"Get started" stays, in the bar and in the phone menu, in both headers', () => {
-    expect(landingNav).toContain('{tc("start")}')
-    expect(landingNav).toContain('cta={{ href: landingLinks.docs(locale), label: tc("start") }}')
-    expect(siteHeader).toContain('{t("getStarted")}')
-    expect(siteHeader).toContain('cta={{ href: p("/docs"), label: t("getStarted") }}')
+  test("Get started goes to the plans on the home page on launch day, to the docs before", () => {
+    expect(landingNav).toContain('`/${locale}/#pricing` : landingLinks.docs(locale)')
+    expect(siteHeader).toContain('p("/#pricing") : p("/docs")')
+    expect(landingNav).toContain('cta={{ href: startHref, label: tc("start") }}')
+    expect(siteHeader).toContain('cta={{ href: startHref, label: t("getStarted") }}')
+    expect(landingNav).toContain("<Link href={startHref}>{tc(\"start\")}</Link>")
+    expect(siteHeader).toContain('<Link href={startHref}>{t("getStarted")}</Link>')
   })
 
-  test("on a desktop bar it hides where the links hide, and it uses logical sides only", () => {
-    expect(landingNav).toMatch(/<a href=\{signInHref\}>\{tn\("signIn"\)\}<\/a>/)
+  test("the bar has a solid primary Get started and an outline primary Sign in with a transparent fill", () => {
+    expect(landingNav).toMatch(/<Button asChild variant="outline" tone="primary" size="sm" className="bg-transparent max-\[760px\]:hidden">\s*<a href=\{signInHref\}>\{tn\("signIn"\)\}<\/a>/)
+    expect(landingNav.indexOf("<Link href={startHref}>")).toBeLessThan(landingNav.indexOf("<a href={signInHref}>"))
+    expect(siteHeader).toMatch(/<Button asChild variant="outline" tone="primary" size="sm" radius="rounded" className="hidden bg-transparent sm:inline-flex">\s*<a href=\{signInHref\}>/)
+    expect(siteHeader).toMatch(/<Button asChild size="sm" radius="rounded" className="hidden sm:inline-flex">/)
+    // No ghost Sign in any more.
+    expect(landingNav).not.toMatch(/variant="ghost" size="sm" className="font-normal/)
+  })
+
+  test("the phone menu stacks the two buttons at full width, with no icon, and keeps the arrow call to action without the switch", () => {
+    const menu = read("components/mobile-menu.tsx")
+    const from = menu.indexOf("{secondary ? (")
+    const stacked = menu.slice(from, menu.indexOf(") : (", from))
+    expect(stacked).toContain("flex flex-col gap-2")
+    expect(stacked.match(/className="w-full/g)).toHaveLength(2)
+    expect(stacked).toContain('variant="outline" tone="primary" size="lg" className="w-full bg-transparent"')
+    expect(stacked).not.toMatch(/<svg|Icon/)
+    expect(menu).toContain("rtl:-scale-x-100")
+  })
+
+  test("logical sides only in both headers", () => {
     expect(landingNav).toContain("max-[760px]:hidden")
     for (const source of [landingNav, siteHeader]) expect(source).not.toMatch(/\b(ml|mr|pl|pr)-[\w[]/)
+  })
+
+  test("the other secondary buttons use the same outline primary on launch day, and the neutral outline before", () => {
+    const code = `
+      const { secondaryButton } = await import("./lib/launch-buttons.ts")
+      console.log(JSON.stringify(secondaryButton))
+    `
+    for (const value of [undefined, "", "0"]) expect(run(value, code)).toEqual({ className: "" })
+    expect(run("1", code)).toEqual({ tone: "primary", className: "bg-transparent" })
+    for (const file of [
+      "app/[locale]/(home)/_components/pricing-section.tsx",
+      "app/[locale]/(home)/_components/parity-playground.tsx",
+      "components/pro-gallery.tsx",
+    ]) expect(read(file), file).toContain("secondaryButton")
+  })
+
+  test("the email field follows the page's direction while empty and is left to right once filled", () => {
+    const form = read("app/[locale]/(home)/_components/waitlist-form.tsx")
+    expect(form).not.toContain('dir="ltr"\n        size="lg"')
+    expect(form).toContain("[&_input:not(:placeholder-shown)]:[direction:ltr]")
+    // The only text field on the page, plus the hidden honeypot.
+    expect((form.match(/<Input\b/g) ?? []).length).toBe(1)
   })
 
   test("the label is in both languages", () => {

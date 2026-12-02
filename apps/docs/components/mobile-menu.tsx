@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useLocale } from "next-intl"
+import { Button } from "@fasla-ui/ui/button/button"
 
 /**
  * The phone menu both headers use: the docs' floating SiteHeader and the home
@@ -88,11 +89,17 @@ export function MobileMenuPanel({
   menu,
   links,
   cta,
+  secondary,
   className,
 }: {
   menu: MobileMenuState
   links: MobileMenuLink[]
   cta: MobileMenuLink
+  /**
+   * Launch day: with a second link the call to action becomes two buttons, a
+   * solid primary and an outline primary, stacked at full width with no icons.
+   */
+  secondary?: MobileMenuLink
   className: string
 }) {
   if (!menu.open) return null
@@ -111,6 +118,20 @@ export function MobileMenuPanel({
             {link.label}
           </Link>
         ))}
+        {secondary ? (
+          <div className="mt-2 flex flex-col gap-2 border-t border-border/40 pt-3">
+            <Button asChild size="lg" className="w-full">
+              <Link href={cta.href} onClick={close}>
+                {cta.label}
+              </Link>
+            </Button>
+            <Button asChild variant="outline" tone="primary" size="lg" className="w-full bg-transparent">
+              <a href={secondary.href} onClick={close}>
+                {secondary.label}
+              </a>
+            </Button>
+          </div>
+        ) : (
         <div className="border-t border-border/40 mt-2 pt-2">
           <Link
             href={cta.href}
@@ -123,6 +144,7 @@ export function MobileMenuPanel({
             </svg>
           </Link>
         </div>
+        )}
       </div>
     </div>
   )

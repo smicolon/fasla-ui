@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@fasla-ui/ui/tabs/tabs
 import { CodeBlock } from "@/components/component-preview"
 import { InstallCommand } from "@/components/install-command"
 import { cn } from "@/lib/utils"
+import { secondaryButton } from "@/lib/launch-buttons"
 import { familyFromHash, familyInView, freeType, hashFor, highlightedFamily, underlinedTab, type FreeFamily } from "@/lib/free-blocks"
 import { setTocActive } from "@/lib/toc-sync"
 import {
@@ -99,7 +100,7 @@ function ManifestState({ load, labels, retry, cards }: { load: Load<unknown>; la
     return (
       <div role="alert" className="space-y-4 rounded-xl border border-border p-6">
         <p className="text-muted-foreground">{labels.loadFailed}</p>
-        <Button variant="outline" size="sm" onClick={retry}>
+        <Button variant="outline" tone={secondaryButton.tone} size="sm" className={secondaryButton.className} onClick={retry}>
           {labels.retry}
         </Button>
       </div>
@@ -335,7 +336,7 @@ function TypeCard({
             { value: "ar", label: "العربية", lang: "ar" },
           ]}
         />
-        <Button asChild variant="outline" size="sm" className="ms-auto">
+        <Button asChild variant="outline" tone={secondaryButton.tone} size="sm" className={cn("ms-auto", secondaryButton.className)}>
           <a href={frameSrc(base, frameLocale, address, theme)} target="_blank" rel="noopener noreferrer">
             <ExternalLink aria-hidden="true" />
             {labels.newTab}

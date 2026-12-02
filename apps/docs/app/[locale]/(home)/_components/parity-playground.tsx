@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl"
 import { Button } from "@fasla-ui/ui/button/button"
 import { Switch } from "@fasla-ui/ui/switch/switch"
 import { cn } from "@/lib/utils"
+import { secondaryButton } from "@/lib/launch-buttons"
 import { ArrowRightIcon, BookIcon, ComponentIcon, ExternalIcon } from "./icons"
 import { landingLinks } from "./links"
 import { SectionHead, Stroked } from "./section-head"
@@ -150,8 +151,9 @@ export function ParityPlayground({ pageDir }: { pageDir: "ltr" | "rtl" }) {
             <Button
               asChild
               variant="outline"
+              tone={secondaryButton.tone}
               size="lg"
-              className="h-auto min-h-12 max-w-full whitespace-normal rounded-[10px] px-[22px] py-2 text-center text-[15px]"
+              className={cn("h-auto min-h-12 max-w-full whitespace-normal rounded-[10px] px-[22px] py-2 text-center text-[15px]", secondaryButton.className)}
             >
               <a href={landingLinks.storybook} target="_blank" rel="noopener noreferrer">
                 <BookIcon className="size-[17px]" />

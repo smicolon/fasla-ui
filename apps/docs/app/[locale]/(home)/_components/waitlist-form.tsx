@@ -135,12 +135,13 @@ export function WaitlistForm({ source, className }: { source: "coming-soon" | "i
         maxLength={254}
         autoComplete="email"
         inputMode="email"
-        dir="ltr"
         size="lg"
         placeholder={t("placeholder")}
         invalid={error !== undefined}
         error={error}
-        className="min-w-0 flex-1 max-[560px]:w-full"
+        // Follows the page's direction while empty, so the Arabic placeholder and the caret sit at the
+        // right; once something is typed the address is left to right (an email is Latin text).
+        className="min-w-0 flex-1 max-[560px]:w-full [&_input:not(:placeholder-shown)]:[direction:ltr]"
       />
       <Button
         type="submit"
