@@ -5,6 +5,8 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useLocale } from "next-intl"
 import { Button } from "@fasla-ui/ui/button/button"
+import { bodyButtonRadius } from "@/lib/launch-buttons"
+import { cn } from "@/lib/utils"
 
 /**
  * The phone menu both headers use: the docs' floating SiteHeader and the home
@@ -120,12 +122,12 @@ export function MobileMenuPanel({
         ))}
         {secondary ? (
           <div className="mt-2 flex flex-col gap-2 border-t border-border/40 pt-3">
-            <Button asChild size="lg" className="w-full">
+            <Button asChild size="lg" className={cn("w-full", bodyButtonRadius)}>
               <Link href={cta.href} onClick={close}>
                 {cta.label}
               </Link>
             </Button>
-            <Button asChild variant="outline" tone="primary" size="lg" className="w-full bg-transparent">
+            <Button asChild variant="outline" tone="primary" size="lg" className={cn("w-full bg-transparent", bodyButtonRadius)}>
               <a href={secondary.href} onClick={close}>
                 {secondary.label}
               </a>

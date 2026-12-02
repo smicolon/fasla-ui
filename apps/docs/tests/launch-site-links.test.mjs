@@ -113,10 +113,10 @@ describe("launch-day site links: the Sign in link", () => {
   })
 
   test("the bar has a solid primary Get started and an outline primary Sign in with a transparent fill", () => {
-    expect(landingNav).toMatch(/<Button asChild variant="outline" tone="primary" size="sm" className="bg-transparent max-\[760px\]:hidden">\s*<a href=\{signInHref\}>\{tn\("signIn"\)\}<\/a>/)
+    expect(landingNav).toMatch(/<Button asChild variant="outline" tone="primary" size="sm" className=\{cn\("bg-transparent max-\[760px\]:hidden", bodyButtonRadius\)\}>\s*<a href=\{signInHref\}>\{tn\("signIn"\)\}<\/a>/)
     expect(landingNav.indexOf("<Link href={startHref}>")).toBeLessThan(landingNav.indexOf("<a href={signInHref}>"))
-    expect(siteHeader).toMatch(/<Button asChild variant="outline" tone="primary" size="sm" radius="rounded" className="hidden bg-transparent sm:inline-flex">\s*<a href=\{signInHref\}>/)
-    expect(siteHeader).toMatch(/<Button asChild size="sm" radius="rounded" className="hidden sm:inline-flex">/)
+    expect(siteHeader).toMatch(/<Button asChild variant="outline" tone="primary" size="sm" className=\{cn\("hidden bg-transparent sm:inline-flex", bodyButtonRadius\)\}>\s*<a href=\{signInHref\}>/)
+    expect(siteHeader).toMatch(/<Button asChild size="sm" className=\{cn\("hidden sm:inline-flex", bodyButtonRadius\)\}>/)
     // No ghost Sign in any more.
     expect(landingNav).not.toMatch(/variant="ghost" size="sm" className="font-normal/)
   })
@@ -126,10 +126,29 @@ describe("launch-day site links: the Sign in link", () => {
     const from = menu.indexOf("{secondary ? (")
     const stacked = menu.slice(from, menu.indexOf(") : (", from))
     expect(stacked).toContain("flex flex-col gap-2")
-    expect(stacked.match(/className="w-full/g)).toHaveLength(2)
-    expect(stacked).toContain('variant="outline" tone="primary" size="lg" className="w-full bg-transparent"')
+    expect(stacked.match(/className=\{cn\("w-full/g)).toHaveLength(2)
+    expect(stacked).toContain('variant="outline" tone="primary" size="lg" className={cn("w-full bg-transparent", bodyButtonRadius)}')
     expect(stacked).not.toMatch(/<svg|Icon/)
     expect(menu).toContain("rtl:-scale-x-100")
+  })
+
+  test("the headers' buttons use the body buttons' corner radius, and the docs bar is concentric with them", async () => {
+    const { bodyButtonRadius } = await import("../lib/launch-buttons.ts")
+    expect(bodyButtonRadius).toBe("rounded-[10px]")
+    // The hero and the plan cards use the same class.
+    expect(read("app/[locale]/(home)/page.tsx")).toContain("rounded-[10px]")
+    expect(read("app/[locale]/(home)/_components/pricing-section.tsx")).toContain("rounded-[10px]")
+    expect(landingNav).toContain("bodyButtonRadius")
+    expect(read("components/mobile-menu.tsx")).toContain("bodyButtonRadius")
+    expect(siteHeader).not.toContain('radius="rounded"')
+    // Bar radius = button radius (10px) + the 11px gap to the bar's edge; the pill stays without the switch.
+    expect(siteHeader).toContain('signInHref ? "rounded-[calc(10px+11px)] px-2.5" : "rounded-full px-3 sm:px-4"')
+  })
+
+  test("the Storybook link in the parity playground is a solid primary button on launch day, outline before", () => {
+    const parity = read("app/[locale]/(home)/_components/parity-playground.tsx")
+    expect(parity).toContain('variant={process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? "default" : "outline"}')
+    expect(parity).not.toContain("secondaryButton")
   })
 
   test("logical sides only in both headers", () => {
@@ -146,7 +165,6 @@ describe("launch-day site links: the Sign in link", () => {
     expect(run("1", code)).toEqual({ tone: "primary", className: "bg-transparent" })
     for (const file of [
       "app/[locale]/(home)/_components/pricing-section.tsx",
-      "app/[locale]/(home)/_components/parity-playground.tsx",
       "components/pro-gallery.tsx",
     ]) expect(read(file), file).toContain("secondaryButton")
   })

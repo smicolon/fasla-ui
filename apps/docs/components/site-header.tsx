@@ -9,6 +9,8 @@ import { LocaleSwitcher } from "./locale-switcher"
 import { MobileMenuButton, MobileMenuPanel, useMobileMenu } from "./mobile-menu"
 import { localeDirection, type Locale } from "@/i18n/routing"
 import { blocksLink, signInLink, templatesLink } from "@/lib/pro-install-page"
+import { bodyButtonRadius } from "@/lib/launch-buttons"
+import { cn } from "@/lib/utils"
 
 export function SiteHeader() {
   const menu = useMobileMenu("mobile-menu")
@@ -29,7 +31,14 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
-      <nav className="flex items-center gap-2 rounded-full border border-border/40 bg-background/80 px-3 sm:px-4 py-2 shadow-lg shadow-foreground/5 backdrop-blur-md">
+      <nav
+        className={cn(
+          "flex items-center gap-2 border border-border/40 bg-background/80 py-2 shadow-lg shadow-foreground/5 backdrop-blur-md",
+          // Launch day: concentric corners with the buttons. The buttons sit 11px from the bar's edge on every side
+          // (1px border + 8px padding + 2px centring), so the bar's radius is the buttons' 10px plus 11px.
+          signInHref ? "rounded-[calc(10px+11px)] px-2.5" : "rounded-full px-3 sm:px-4"
+        )}
+      >
         {/* Logo */}
         <Link
           href={p("")}
@@ -99,10 +108,10 @@ export function SiteHeader() {
           {signInHref ? (
             <>
               {/* Launch day: a solid primary Get started to the plans, and an outline primary Sign in to the dashboard. */}
-              <Button asChild size="sm" radius="rounded" className="hidden sm:inline-flex">
+              <Button asChild size="sm" className={cn("hidden sm:inline-flex", bodyButtonRadius)}>
                 <Link href={startHref}>{t("getStarted")}</Link>
               </Button>
-              <Button asChild variant="outline" tone="primary" size="sm" radius="rounded" className="hidden bg-transparent sm:inline-flex">
+              <Button asChild variant="outline" tone="primary" size="sm" className={cn("hidden bg-transparent sm:inline-flex", bodyButtonRadius)}>
                 <a href={signInHref}>{t("signIn")}</a>
               </Button>
             </>

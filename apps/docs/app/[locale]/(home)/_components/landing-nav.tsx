@@ -7,6 +7,7 @@ import { Button } from "@fasla-ui/ui/button/button"
 import { MobileMenuButton, MobileMenuPanel, useMobileMenu } from "@/components/mobile-menu"
 import { blocksLink, signInLink } from "@/lib/pro-install-page"
 import { cn } from "@/lib/utils"
+import { bodyButtonRadius } from "@/lib/launch-buttons"
 import { MoonIcon, SunIcon } from "./icons"
 import { Lockup } from "./lockup"
 import { landingLinks } from "./links"
@@ -98,11 +99,11 @@ export function LandingNav() {
             <span className="sr-only hidden dark:inline">{tn("themeToLight")}</span>
           </Button>
           {/* Launch day: Get started goes to the plans on the home page; Sign in opens the dashboard. */}
-          <Button asChild size="sm" className="max-[760px]:hidden">
+          <Button asChild size="sm" className={cn("max-[760px]:hidden", signInHref && bodyButtonRadius)}>
             <Link href={startHref}>{tc("start")}</Link>
           </Button>
           {signInHref && (
-            <Button asChild variant="outline" tone="primary" size="sm" className="bg-transparent max-[760px]:hidden">
+            <Button asChild variant="outline" tone="primary" size="sm" className={cn("bg-transparent max-[760px]:hidden", bodyButtonRadius)}>
               <a href={signInHref}>{tn("signIn")}</a>
             </Button>
           )}

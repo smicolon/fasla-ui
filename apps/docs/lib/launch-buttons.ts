@@ -8,5 +8,8 @@
  * The variable is tested here, written out, so the build inlines it like the
  * other launch switches (lib/pro-install-page.ts).
  */
+/** The corner radius of the home page's body buttons (hero, plan cards), which the headers' buttons reuse on launch day. */
+export const bodyButtonRadius = "rounded-[10px]"
+
 export const secondaryButton: { tone?: "primary"; className: string } =
   process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? { tone: "primary", className: "bg-transparent" } : { className: "" }
