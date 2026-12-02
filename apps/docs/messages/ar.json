@@ -3567,7 +3567,7 @@
       "notifySubjectLaunch": "أبلغني حين يجهز هذا الجزء من فاصلة",
       "waitlist": {
         "label": "بريدك الإلكتروني",
-        "placeholder": "you@example.com",
+        "placeholder": "بريدك الإلكتروني",
         "submit": "أبلغني",
         "sending": "جارٍ الإرسال…",
         "ok": "تم تسجيلك. سنراسلك عند إطلاق فاصلة Pro.",

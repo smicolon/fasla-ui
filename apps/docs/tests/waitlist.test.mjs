@@ -276,5 +276,12 @@ describe("the files", () => {
       expect(Object.keys(waitlist).sort(), lang).toEqual(["fallback", "invalid", "label", "ok", "okLaunch", "placeholder", "rate", "sending", "submit"])
       expect(JSON.stringify(waitlist), lang).not.toMatch(/@smicolon\.com|datenschutz/)
     }
+    // The field's placeholder and its accessible name, in each language, from the messages (never in the component).
+    const en = JSON.parse(read("messages/en.json")).landing.soon.waitlist
+    const ar = JSON.parse(read("messages/ar.json")).landing.soon.waitlist
+    expect(en.placeholder).toBe("you@example.com")
+    expect(ar.placeholder).toBe("بريدك الإلكتروني")
+    expect(ar.label).toBe("بريدك الإلكتروني")
+    expect(read("app/[locale]/(home)/_components/waitlist-form.tsx")).not.toContain("you@example.com")
   })
 })
