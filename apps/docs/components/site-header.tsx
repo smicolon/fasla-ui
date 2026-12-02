@@ -9,8 +9,18 @@ import { LocaleSwitcher } from "./locale-switcher"
 import { MobileMenuButton, MobileMenuPanel, useMobileMenu } from "./mobile-menu"
 import { localeDirection, type Locale } from "@/i18n/routing"
 import { blocksLink, signInLink, templatesLink } from "@/lib/pro-install-page"
-import { bodyButtonRadius, headerBar } from "@/lib/launch-buttons"
+import { bodyButtonRadius } from "@/lib/launch-buttons"
 import { cn } from "@/lib/utils"
+
+/**
+ * The docs header's bar on launch day: a 16px corner radius and 14px between the
+ * bar's edge and its content on all four sides. The 14px is the 1px border plus
+ * the padding: 13px at the sides; at the top and bottom 13px below `sm`, where
+ * the 36px controls are the tallest content, and 11px from `sm`, where the 32px
+ * Get started and Sign in buttons sit centred in that 36px row (2px more each side).
+ * Kept in this file, not in lib/, because Tailwind only scans app/ and components/ for class names.
+ */
+const HEADER_BAR = "rounded-[16px] px-[13px] py-[13px] sm:py-[11px]"
 
 export function SiteHeader() {
   const menu = useMobileMenu("mobile-menu")
@@ -34,8 +44,8 @@ export function SiteHeader() {
       <nav
         className={cn(
           "flex items-center gap-2 border border-border/40 bg-background/80 shadow-lg shadow-foreground/5 backdrop-blur-md",
-          // Launch day: 16px corners and 14px from the bar's edge to its content (lib/launch-buttons.ts).
-          signInHref ? headerBar : "rounded-full px-3 sm:px-4 py-2"
+          // Launch day: 16px corners and 14px from the bar's edge to its content (HEADER_BAR above).
+          signInHref ? HEADER_BAR : "rounded-full px-3 sm:px-4 py-2"
         )}
       >
         {/* Logo */}

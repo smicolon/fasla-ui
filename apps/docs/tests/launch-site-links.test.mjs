@@ -142,9 +142,8 @@ describe("launch-day site links: the Sign in link", () => {
     expect(read("components/mobile-menu.tsx")).toContain("bodyButtonRadius")
     expect(siteHeader).not.toContain('radius="rounded"')
     // The bar's own values live in one constant: 16px corners, 14px edge to content; the pill stays without the switch.
-    const { headerBar } = await import("../lib/launch-buttons.ts")
-    expect(headerBar).toBe("rounded-[16px] px-[13px] py-[13px] sm:py-[11px]")
-    expect(siteHeader).toContain('signInHref ? headerBar : "rounded-full px-3 sm:px-4 py-2"')
+    expect(siteHeader).toContain('const HEADER_BAR = "rounded-[16px] px-[13px] py-[13px] sm:py-[11px]"')
+    expect(siteHeader).toContain('signInHref ? HEADER_BAR : "rounded-full px-3 sm:px-4 py-2"')
     expect(siteHeader).not.toContain("rounded-[calc(")
   })
 
