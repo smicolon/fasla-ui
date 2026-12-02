@@ -139,9 +139,9 @@ export function WaitlistForm({ source, className }: { source: "coming-soon" | "i
         placeholder={t("placeholder")}
         invalid={error !== undefined}
         error={error}
-        // Follows the page's direction while empty, so the Arabic placeholder and the caret sit at the
-        // right; once something is typed the address is left to right (an email is Latin text).
-        className="min-w-0 flex-1 max-[560px]:w-full [&_input:not(:placeholder-shown)]:[direction:ltr]"
+        // The Fasla Input, as it is, with no rule of our own: it follows the page, so Arabic
+        // starts at the right (placeholder, text and caret) and English at the left.
+        className="min-w-0 flex-1 max-[560px]:w-full"
       />
       <Button
         type="submit"

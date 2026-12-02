@@ -125,10 +125,11 @@ describe("launch-day site links: the Sign in link", () => {
     ]) expect(read(file), file).toContain("secondaryButton")
   })
 
-  test("the email field follows the page's direction while empty and is left to right once filled", () => {
+  test("the email field is the Fasla Input as it is: no direction rule of its own", () => {
     const form = read("app/[locale]/(home)/_components/waitlist-form.tsx")
-    expect(form).not.toContain('dir="ltr"\n        size="lg"')
-    expect(form).toContain("[&_input:not(:placeholder-shown)]:[direction:ltr]")
+    const field = form.slice(form.indexOf("<Input\n"), form.indexOf("/>", form.indexOf("<Input\n")))
+    expect(field).not.toMatch(/\bdir=|direction|placeholder-shown|text-(left|right)/)
+    expect(form).not.toContain("[direction:")
     // The only text field on the page, plus the hidden honeypot.
     expect((form.match(/<Input\b/g) ?? []).length).toBe(1)
   })
