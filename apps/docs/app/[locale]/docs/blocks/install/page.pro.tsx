@@ -3,6 +3,7 @@ import { metadataForRoute } from "@/lib/seo-routes"
 import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 import type { Locale } from "@/i18n/routing"
 import { CodeBlock } from "@/components/component-preview"
+import { supportEmail } from "@/app/[locale]/(home)/_components/links"
 
 /*
  * The Fasla Pro install guide, first page of the Blocks section. The file is
@@ -18,6 +19,7 @@ import { CodeBlock } from "@/components/component-preview"
 const EXAMPLE_BLOCK = "hero-editorial-arch"
 
 const INIT = "npx @smicolon/fasla-ui@latest init"
+const INIT_CI = "npx @smicolon/fasla-ui@latest init --yes --theme fasla"
 const REGISTRY_ENTRY = `"@fasla-pro": {
   "url": "https://fasla-pro.smicolon.com/r/{name}.json",
   "headers": {
@@ -36,6 +38,10 @@ const TROUBLE = [
   { key: "missing", message: "missing_token (401)" },
   { key: "invalid", message: "invalid_token (401)" },
   { key: "https", message: "https_required (400)" },
+  { key: "inactive", message: "inactive (403)" },
+  { key: "notFound", message: "not_found (404)" },
+  { key: "rateLimited", message: "rate_limited (429)" },
+  { key: "unavailable", message: "unavailable (503)" },
 ] as const
 
 export async function generateMetadata({
@@ -92,6 +98,10 @@ export default async function InstallBlocksPage({
           <div>
             <p className="text-sm font-medium mb-2">{i.rich("new.init", code)}</p>
             <CodeBlock language="bash">{INIT}</CodeBlock>
+          </div>
+          <div>
+            <p className="text-sm font-medium mb-2">{i.rich("new.initCi", code)}</p>
+            <CodeBlock language="bash">{INIT_CI}</CodeBlock>
           </div>
           <div>
             <p className="text-sm font-medium mb-2">{i.rich("new.registry", code)}</p>
@@ -170,7 +180,7 @@ export default async function InstallBlocksPage({
                     <code className="text-xs">{row.message}</code>
                   </td>
                   <td className="px-3 py-2 text-start text-muted-foreground">{i(`trouble.${row.key}.meaning`)}</td>
-                  <td className="px-3 py-2 text-start text-muted-foreground">{i.rich(`trouble.${row.key}.action`, code)}</td>
+                  <td className="px-3 py-2 text-start text-muted-foreground">{i.rich(`trouble.${row.key}.action`, { ...code, email: supportEmail })}</td>
                 </tr>
               ))}
             </tbody>

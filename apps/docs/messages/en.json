@@ -398,7 +398,8 @@
       },
       "new": {
         "title": "New project",
-        "body": "The first step sets Fasla up, so nothing needs replacing and no questions appear.",
+        "body": "The first step sets Fasla up, so nothing needs replacing. In a terminal, <code>init</code> asks four questions: where components go, where your utils file is, which shadcn style to use, and how your components should look (Fasla’s colours or your own). If a <code>components.json</code> already exists, it asks before overwriting it.",
+        "initCi": "Without a terminal (CI or an agent shell) <code>init</code> cannot ask, so it exits with an error and writes nothing unless you pass <code>--yes</code>, or all of <code>--path</code>, <code>--style</code> and <code>--theme</code>. This accepts the defaults and uses Fasla’s colours (use <code>--theme brand</code> to keep your own):",
         "init": "1. Set up Fasla (once). It writes <code>components.json</code>, the theme and the helpers.",
         "registry": "2. Add the Pro registry to <code>components.json</code>, next to the other entries in <code>\"registries\"</code>. Do this after the first step: <code>init</code> rewrites <code>components.json</code>.",
         "token": "3. Add your registry token to <code>.env.local</code> and keep that file out of git.",
@@ -445,6 +446,22 @@
         "https": {
           "meaning": "The request used http",
           "action": "Use the https address; rotate the token if it went over http"
+        },
+        "inactive": {
+          "meaning": "The license is not active: it was refunded, or you were removed from the team",
+          "action": "See Billing in your dashboard, or write to {email}"
+        },
+        "notFound": {
+          "meaning": "The registry has no block with that name",
+          "action": "Check the spelling of the block name in your command"
+        },
+        "rateLimited": {
+          "meaning": "Too many requests",
+          "action": "Wait a minute, then run the command again"
+        },
+        "unavailable": {
+          "meaning": "The registry is unavailable right now",
+          "action": "Try again later"
         }
       },
       "limits": {
