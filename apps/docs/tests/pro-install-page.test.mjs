@@ -392,3 +392,62 @@ describe("Spelling: license", () => {
     expect(offenders).toEqual([])
   })
 })
+
+// The page renders its messages through i() or i.rich(). A message with <code>,
+// <bdi> or a {placeholder} sent through plain i() prints the tag as visible text.
+// This renders the real page component, in a fresh Bun process with the switch
+// on, for both languages; only the request-scoped next-intl server calls (backed
+// by real translators over the real messages) and the client CodeBlock are stood in.
+const RENDER_PAGE = `
+  const { mock } = await import("bun:test")
+  const { readFileSync } = await import("node:fs")
+  const { createElement } = await import("react")
+  const { renderToStaticMarkup } = await import("react-dom/server")
+  const { createTranslator } = await import("next-intl")
+  let current = "en"
+  mock.module("next-intl/server", () => ({
+    setRequestLocale: () => {},
+    getTranslations: async (namespace) =>
+      createTranslator({ locale: current, messages: JSON.parse(readFileSync("./messages/" + current + ".json", "utf8")), namespace }),
+  }))
+  mock.module("@/components/component-preview", () => ({ CodeBlock: ({ children }) => createElement("pre", null, children) }))
+  const { default: Page } = await import("./app/[locale]/docs/blocks/install/page.pro.tsx")
+  const out = {}
+  for (const locale of ["en", "ar"]) {
+    current = locale
+    out[locale] = renderToStaticMarkup(await Page({ params: Promise.resolve({ locale }) }))
+  }
+  console.log(JSON.stringify(out))
+`
+
+describe("Install blocks page: rendered text", () => {
+  const html = withSwitch("1", RENDER_PAGE)
+
+  for (const locale of ["en", "ar"]) {
+    test(`${locale}: no escaped tag or unfilled placeholder shows as visible text`, () => {
+      const page = html[locale]
+      expect(page.length).toBeGreaterThan(5000)
+      // Escaped markup: a message tag printed instead of rendered.
+      expect(page).not.toMatch(/&lt;\/?(code|bdi)\b/i)
+      expect(page).not.toMatch(/&lt;\/?[a-z][a-z0-9-]*[\s/&]/i)
+      // Visible text only: the command blocks (<pre>) legitimately hold braces such as {name}.
+      const visible = page.replace(/<pre[\s\S]*?<\/pre>/g, " ").replace(/<[^>]+>/g, " ")
+      expect(visible).not.toMatch(/[<>]/)
+      expect(visible).not.toMatch(/\{\w+\}/)
+    })
+
+    test(`${locale}: the messages' tags render as elements`, () => {
+      const page = html[locale]
+      expect(page).toContain("<code")
+      // new.body names init and components.json in code pills.
+      expect(page).toMatch(/<code[^>]*>init<\/code>/)
+      expect(page).toMatch(/<code[^>]*>components\.json<\/code>/)
+      // The support address is filled into the inactive row.
+      expect(page).toContain("support@smicolon.com")
+    })
+  }
+
+  test("ar: the Latin names in new.body sit in isolated left-to-right elements", () => {
+    expect(html.ar).toMatch(/<bdi dir="ltr">shadcn<\/bdi>/)
+  })
+})

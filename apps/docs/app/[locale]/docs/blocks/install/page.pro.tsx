@@ -93,7 +93,7 @@ export default async function InstallBlocksPage({
 
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">{i("new.title")}</h2>
-        <p className="text-muted-foreground">{i("new.body")}</p>
+        <p className="text-muted-foreground">{i.rich("new.body", code)}</p>
         <div className="space-y-4">
           <div>
             <p className="text-sm font-medium mb-2">{i.rich("new.init", code)}</p>
