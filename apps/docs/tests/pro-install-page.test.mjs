@@ -169,7 +169,7 @@ describe("Install blocks page: content", () => {
   test("shows every command in the shared code block with its copy button", () => {
     expect(page).toContain('import { CodeBlock } from "@/components/component-preview"')
     expect(page).not.toContain("<pre")
-    expect(page.match(/<CodeBlock language=/g)).toHaveLength(8)
+    expect(page.match(/<CodeBlock language=/g)).toHaveLength(9)
   })
 
   test("the Next.js 16 font note sits after the theme step, with the tested line", () => {
@@ -184,6 +184,48 @@ describe("Install blocks page: content", () => {
     expect(en.docs.blocksInstall.new).not.toHaveProperty("font")
     expect(page.indexOf('"existing.font"')).toBeGreaterThan(page.indexOf('"existing.theme"'))
     expect(page.indexOf('"existing.font"')).toBeLessThan(page.indexOf('"existing.registry"'))
+  })
+
+  test("init is described as asking questions in a terminal, with the non-interactive command shown", () => {
+    for (const messages of [en, ar]) {
+      const { body, initCi } = messages.docs.blocksInstall.new
+      expect(body).not.toMatch(/no questions|ولا تظهر أسئلة/)
+      expect(body).toContain("<code>init</code>")
+      for (const flag of ["--yes", "--path", "--style", "--theme"]) expect(initCi).toContain(`<code>${flag}</code>`)
+    }
+    expect(page).toContain('const INIT_CI = "npx @smicolon/fasla-ui@latest init --yes --theme fasla"')
+    expect(page).toContain('i.rich("new.initCi", code)')
+    expect(page.indexOf("{INIT_CI}")).toBeGreaterThan(page.indexOf("{INIT}</CodeBlock>"))
+    expect(page.indexOf("{INIT_CI}")).toBeLessThan(page.indexOf("{REGISTRY_ENTRY}"))
+  })
+
+  // The registry Worker's codes and statuses (apps/pro-registry/src/messages.ts in the private repo).
+  test("the error table lists every error a buyer can meet, with the Worker's codes and statuses", () => {
+    const rows = [
+      ["noEnv", "requires the following environment variables: FASLA_PRO_TOKEN"],
+      ["missing", "missing_token (401)"],
+      ["invalid", "invalid_token (401)"],
+      ["https", "https_required (400)"],
+      ["inactive", "inactive (403)"],
+      ["notFound", "not_found (404)"],
+      ["rateLimited", "rate_limited (429)"],
+      ["unavailable", "unavailable (503)"],
+    ]
+    for (const [key, message] of rows) {
+      expect(page).toContain(`{ key: "${key}", message: "${message}" }`)
+      for (const messages of [en, ar]) {
+        expect(messages.docs.blocksInstall.trouble[key].meaning.length).toBeGreaterThan(0)
+        expect(messages.docs.blocksInstall.trouble[key].action.length).toBeGreaterThan(0)
+      }
+    }
+    expect(page.match(/\{ key: "\w+", message: /g)).toHaveLength(rows.length)
+  })
+
+  test("Arabic error rows keep error codes out of the sentences and have no bracketed English word", () => {
+    const rows = Object.values(JSON.parse(read("messages/ar.json")).docs.blocksInstall.trouble).filter((row) => typeof row === "object")
+    const trouble = rows.map((row) => `${row.meaning} ${row.action}`).join(" ")
+    expect(trouble).not.toMatch(/\([A-Za-z]/)
+    expect(trouble).not.toMatch(/inactive|not_found|rate_limited|unavailable/)
   })
 
   test("has no template step until a Pro template has code (Mahaam is free), and the example is no free block", async () => {

@@ -227,3 +227,22 @@ describe("launch-day site links: the waitlist wording", () => {
     expect(item.match(/"soon\.itemLedeLaunch" : "soon\.itemLede"/g)).toHaveLength(2)
   })
 })
+
+// Every place that sends a Pro or Team buyer on goes through landingLinks.pro / .team, which carry the switch.
+describe("launch-day site links: every Pro and Team button uses the switched link", () => {
+  test("the pricing cards read landingLinks.pro and landingLinks.team, and the CLI's #pricing anchor lands on them", () => {
+    const pricing = read("app/[locale]/(home)/_components/pricing-section.tsx")
+    expect(pricing).toContain("href: landingLinks.pro(locale)")
+    expect(pricing).toContain("href: landingLinks.team(locale)")
+    expect(pricing).toContain('<section id="pricing"')
+    expect(read("../../packages/fasla-ui/src/cli/pro.ts")).toContain('"https://fasla.smicolon.com/en/#pricing"')
+  })
+
+  test("no component outside links.ts links to a coming-soon page for a plan", () => {
+    for (const file of ["pricing-section.tsx", "landing-footer.tsx", "landing-nav.tsx"]) {
+      expect(read(`app/[locale]/(home)/_components/${file}`), file).not.toMatch(/coming-soon|comingSoon/)
+    }
+    expect(siteHeader).not.toMatch(/coming-soon|comingSoon/)
+    expect(read("app/[locale]/docs/blocks/install/page.pro.tsx")).not.toMatch(/coming-soon|comingSoon/)
+  })
+})
