@@ -214,6 +214,61 @@ function Segmented<T extends string>({
   )
 }
 
+/** The "Open in a new tab" button: its arrow at the start of the label, mirrored in Arabic. */
+function NewTabButton({ href, label, className }: { href: string; label: string; className?: string }) {
+  return (
+    <Button asChild variant="outline" tone={secondaryButton.tone} size="sm" className={cn(secondaryButton.className, className)}>
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        <ExternalLink aria-hidden="true" className="rtl:-scale-x-100" />
+        {label}
+      </a>
+    </Button>
+  )
+}
+
+/**
+ * A Pro card's two buttons. In the header (from 640px) they sit in one row,
+ * "Open in a new tab" before Get Code, which stays last; under the preview on a
+ * phone (`stacked`) they are full width, one above the other, Get Code first.
+ * The row follows the page's direction, so it mirrors in Arabic. Pass the
+ * visibility class for the place it is used in.
+ */
+function ProActions({
+  getCode,
+  newTab,
+  labels,
+  stacked,
+  className,
+}: {
+  getCode: string
+  /** The frame's address; null where the preview host is not set. */
+  newTab: string | null
+  labels: GalleryLabels
+  stacked?: boolean
+  className?: string
+}) {
+  const getCodeButton = (
+    <Button asChild size="sm" className={stacked ? "w-full" : undefined}>
+      <Link href={getCode}>
+        <Lock aria-hidden="true" />
+        {labels.getCode}
+      </Link>
+    </Button>
+  )
+  const newTabButton = newTab ? <NewTabButton href={newTab} label={labels.newTab} className={stacked ? "w-full" : undefined} /> : null
+  return stacked ? (
+    <div className={cn("flex flex-col gap-2", className)}>
+      {getCodeButton}
+      {newTabButton}
+    </div>
+  ) : (
+    <div className={cn("items-center gap-2", className)}>
+      {newTabButton}
+      {getCodeButton}
+    </div>
+  )
+}
+
 /**
  * One Type, or one template: its name, its label, the three switchers and the
  * frame. A Pro one has Get Code; a free one (`free`, its registry name) has a
@@ -286,12 +341,12 @@ function TypeCard({
             ]}
           />
         ) : (
-          <Button asChild size="sm">
-            <Link href={getCodeHref(locale)}>
-              <Lock aria-hidden="true" />
-              {labels.getCode}
-            </Link>
-          </Button>
+          <ProActions
+            className="hidden sm:flex"
+            getCode={getCodeHref(locale)}
+            newTab={base ? frameSrc(base, frameLocale, address, theme) : null}
+            labels={labels}
+          />
         )}
       </div>
 
@@ -336,12 +391,7 @@ function TypeCard({
             { value: "ar", label: "العربية", lang: "ar" },
           ]}
         />
-        <Button asChild variant="outline" tone={secondaryButton.tone} size="sm" className={cn("ms-auto", secondaryButton.className)}>
-          <a href={frameSrc(base, frameLocale, address, theme)} target="_blank" rel="noopener noreferrer">
-            <ExternalLink aria-hidden="true" />
-            {labels.newTab}
-          </a>
-        </Button>
+        {free ? <NewTabButton href={frameSrc(base, frameLocale, address, theme)} label={labels.newTab} className="ms-auto" /> : null}
       </div>
 
       <PreviewFrame
@@ -353,6 +403,15 @@ function TypeCard({
         width={frameWidth(viewport, desktop)}
         title={labels.frameTitle.replace("{name}", name)}
       />
+      {!free ? (
+        <ProActions
+          stacked
+          className="sm:hidden"
+          getCode={getCodeHref(locale)}
+          newTab={frameSrc(base, frameLocale, address, theme)}
+          labels={labels}
+        />
+      ) : null}
       </>
       ) : null}
     </section>

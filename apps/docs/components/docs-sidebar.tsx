@@ -188,6 +188,7 @@ function DocsNav() {
       <div className="mt-8 border-t border-border/40 pt-6">
         <Link
           href="/components"
+          prefetch={false}
           className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         >
           <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
