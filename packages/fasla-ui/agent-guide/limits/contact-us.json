@@ -1,0 +1,449 @@
+{
+  "family": "Contact Us",
+  "unitNote": "Every row is a ceiling: a maximum in characters with a maximum in words beside it (\"up to N words · up to M characters\"). They are measured limits with about 25% headroom, not hard constraints. A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact, and the Arabic numbers equal the English ones.",
+  "footnote": "The Arabic figures are the English ones (they were measured on the English layouts); check an Arabic text against its limit and look at the result.",
+  "breakpointNames": {
+    "640": "Tablet",
+    "1024": "Desktop"
+  },
+  "arabicDiffersFromEnglish": false,
+  "slots": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "required": "optional",
+      "unit": "characters",
+      "propsByType": {
+        "contact-us-classic-centered": [
+          "eyebrow"
+        ],
+        "contact-us-map-split": [
+          "eyebrow"
+        ],
+        "contact-us-ruled-split-form": [
+          "eyebrow"
+        ]
+      },
+      "en": {
+        "wordsMax": 4,
+        "max": 26,
+        "ifLonger": "The chip widens. Keep it to one line or delete it."
+      },
+      "ar": {
+        "wordsMax": 4,
+        "max": 26,
+        "ifLonger": "The badge widens. Keep it to one line or delete it."
+      }
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "required": "required",
+      "unit": "characters",
+      "propsByType": {
+        "contact-us-classic-centered": [
+          "heading"
+        ],
+        "contact-us-named-owners": [
+          "heading"
+        ],
+        "contact-us-map-split": [
+          "heading"
+        ],
+        "contact-us-ruled-split-form": [
+          "heading"
+        ]
+      },
+      "en": {
+        "max": 46,
+        "ifLonger": "It wraps and pushes the form down. Keep one idea and move the rest into the intro."
+      },
+      "ar": {
+        "max": 46,
+        "ifLonger": "It wraps and pushes the form down. Keep one idea and move the rest into the intro."
+      },
+      "byType": {
+        "contact-us-classic-centered": {
+          "en": {
+            "max": 31
+          },
+          "ar": {
+            "max": 31
+          }
+        },
+        "contact-us-map-split": {
+          "en": {
+            "max": 28
+          },
+          "ar": {
+            "max": 28
+          }
+        },
+        "contact-us-named-owners": {
+          "en": {
+            "max": 46
+          },
+          "ar": {
+            "max": 46
+          }
+        },
+        "contact-us-ruled-split-form": {
+          "en": {
+            "max": 40
+          },
+          "ar": {
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "intro",
+      "label": "Intro",
+      "required": "optional",
+      "unit": "characters",
+      "propsByType": {
+        "contact-us-classic-centered": [
+          "description"
+        ],
+        "contact-us-map-split": [
+          "description"
+        ],
+        "contact-us-ruled-split-form": [
+          "description"
+        ]
+      },
+      "en": {
+        "wordsMax": 40,
+        "max": 203,
+        "ifLonger": "It wraps onto more lines. Cut it to two sentences."
+      },
+      "ar": {
+        "wordsMax": 40,
+        "max": 203,
+        "ifLonger": "It wraps onto more lines. Cut it to two sentences."
+      }
+    },
+    {
+      "id": "fieldLabel",
+      "label": "Field label",
+      "required": "required",
+      "unit": "characters",
+      "en": {
+        "wordsMax": 3,
+        "max": 20,
+        "ifLonger": "Shorten it. Labels are one line."
+      },
+      "ar": {
+        "wordsMax": 3,
+        "max": 20,
+        "ifLonger": "Shorten it. Labels are one line."
+      },
+      "appliedByName": {
+        "propsByType": {
+          "contact-us-classic-centered": [
+            "firstName",
+            "lastName",
+            "email",
+            "topic",
+            "message"
+          ],
+          "contact-us-named-owners": [
+            "fullName",
+            "email",
+            "company",
+            "enquiry",
+            "message"
+          ],
+          "contact-us-ruled-split-form": [
+            "name",
+            "email",
+            "message"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fieldPlaceholder",
+      "label": "Field placeholder",
+      "required": "optional",
+      "unit": "characters",
+      "en": {
+        "wordsMax": 8,
+        "max": 38,
+        "ifLonger": "Shorten it so the example fits on one line."
+      },
+      "ar": {
+        "wordsMax": 8,
+        "max": 38,
+        "ifLonger": "Shorten it so the example fits on one line."
+      },
+      "appliedByName": {
+        "propsByType": {
+          "contact-us-classic-centered": [
+            "firstNamePlaceholder",
+            "lastNamePlaceholder",
+            "emailPlaceholder",
+            "topicPlaceholder",
+            "messagePlaceholder"
+          ],
+          "contact-us-named-owners": [
+            "fullNamePlaceholder",
+            "emailPlaceholder",
+            "companyPlaceholder",
+            "enquiryPlaceholder",
+            "messagePlaceholder"
+          ],
+          "contact-us-ruled-split-form": [
+            "namePlaceholder",
+            "emailPlaceholder",
+            "messagePlaceholder"
+          ]
+        }
+      }
+    },
+    {
+      "id": "buttonLabel",
+      "label": "Button label",
+      "required": "required",
+      "unit": "characters",
+      "en": {
+        "wordsMax": 5,
+        "max": 25,
+        "ifLonger": "The button grows with its label. On Mobile, shorten it until it fits on one line."
+      },
+      "ar": {
+        "wordsMax": 5,
+        "max": 25,
+        "ifLonger": "The button grows with its label. On Mobile, shorten it until it fits on one line."
+      },
+      "appliedByName": {
+        "propsByType": {
+          "contact-us-classic-centered": [
+            "send"
+          ],
+          "contact-us-named-owners": [
+            "submit"
+          ],
+          "contact-us-map-split": [
+            "directionsLabel"
+          ],
+          "contact-us-ruled-split-form": [
+            "submit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "topicsItemCount",
+      "label": "Topics (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "topics"
+      ],
+      "propsByType": {
+        "contact-us-classic-centered": [
+          "topics"
+        ]
+      },
+      "en": {
+        "drawn": 4
+      },
+      "ar": {
+        "drawn": 4
+      },
+      "byType": {
+        "contact-us-classic-centered": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "socialLinksItemCount",
+      "label": "Social links (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "socialLinks"
+      ],
+      "propsByType": {
+        "contact-us-ruled-split-form": [
+          "socialLinks"
+        ]
+      },
+      "en": {
+        "drawn": 3
+      },
+      "ar": {
+        "drawn": 3
+      },
+      "byType": {
+        "contact-us-ruled-split-form": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "ownersItemCount",
+      "label": "Owners (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "owners"
+      ],
+      "propsByType": {
+        "contact-us-named-owners": [
+          "owners"
+        ]
+      },
+      "en": {
+        "drawn": 4
+      },
+      "ar": {
+        "drawn": 4
+      },
+      "byType": {
+        "contact-us-named-owners": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "findLinesItemCount",
+      "label": "Find lines (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "findLines"
+      ],
+      "propsByType": {
+        "contact-us-named-owners": [
+          "findLines"
+        ]
+      },
+      "en": {
+        "drawn": 2
+      },
+      "ar": {
+        "drawn": 2
+      },
+      "byType": {
+        "contact-us-named-owners": {
+          "en": {
+            "drawn": 2
+          },
+          "ar": {
+            "drawn": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "talkLinesItemCount",
+      "label": "Talk lines (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "talkLines"
+      ],
+      "propsByType": {
+        "contact-us-named-owners": [
+          "talkLines"
+        ]
+      },
+      "en": {
+        "drawn": 2
+      },
+      "ar": {
+        "drawn": 2
+      },
+      "byType": {
+        "contact-us-named-owners": {
+          "en": {
+            "drawn": 2
+          },
+          "ar": {
+            "drawn": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "enquiryOptionsItemCount",
+      "label": "Enquiry options (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "enquiryOptions"
+      ],
+      "propsByType": {
+        "contact-us-named-owners": [
+          "enquiryOptions"
+        ]
+      },
+      "en": {
+        "drawn": 4
+      },
+      "ar": {
+        "drawn": 4
+      },
+      "byType": {
+        "contact-us-named-owners": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "subjectsItemCount",
+      "label": "Subjects (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "subjects"
+      ],
+      "propsByType": {
+        "contact-us-ruled-split-form": [
+          "subjects"
+        ]
+      },
+      "en": {
+        "drawn": 4
+      },
+      "ar": {
+        "drawn": 4
+      },
+      "byType": {
+        "contact-us-ruled-split-form": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": []
+}

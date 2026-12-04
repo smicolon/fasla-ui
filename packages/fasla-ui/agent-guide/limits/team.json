@@ -1,0 +1,224 @@
+{
+  "family": "Team",
+  "unitNote": "Most rows are ceilings in words and characters (\"up to N words\"); the name is exactly two words; the eyebrow and heading give a minimum in words in English. Each layout is built for a set count of people. A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The same figures apply to English and Arabic together, because the Arabic copies were measured and came within them, except the role (up to 5 words and 38 characters), which carries its own Arabic figure.",
+  "breakpointNames": {
+    "640": "Tablet",
+    "1024": "Desktop"
+  },
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "peopleCount",
+      "label": "Number of people (or roles) the layout is built for",
+      "required": "required",
+      "unit": "people",
+      "props": [
+        "people"
+      ],
+      "en": {
+        "min": 3,
+        "max": 12,
+        "ifLonger": "As built, no more. Use a layout built for your count."
+      },
+      "ar": {
+        "min": 3,
+        "max": 12,
+        "ifLonger": "As built, no more. Use a layout built for your count."
+      },
+      "byType": {
+        "team-leadership-grid": {
+          "en": {
+            "min": 3,
+            "max": 3
+          },
+          "ar": {
+            "min": 3,
+            "max": 3
+          }
+        },
+        "team-portrait-wall": {
+          "en": {
+            "min": 12,
+            "max": 12
+          },
+          "ar": {
+            "min": 12,
+            "max": 12
+          }
+        }
+      }
+    },
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "eyebrow"
+      ],
+      "en": {
+        "max": 20,
+        "words": [
+          1,
+          5
+        ],
+        "ifLonger": "It wraps onto a second line and pushes the heading down. Shorten it."
+      },
+      "ar": {
+        "max": 20,
+        "wordsMax": 5,
+        "ifLonger": "It wraps onto a second line and pushes the heading down. Shorten it."
+      }
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "heading"
+      ],
+      "en": {
+        "max": 48,
+        "words": [
+          4,
+          10
+        ],
+        "ifLonger": "It wraps onto more lines, most at Mobile, and pushes the people down. Shorten it."
+      },
+      "ar": {
+        "max": 48,
+        "wordsMax": 10,
+        "ifLonger": "It wraps onto more lines, most on a phone, and pushes the people down. Shorten it."
+      }
+    },
+    {
+      "id": "intro",
+      "label": "Intro paragraph",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "description"
+      ],
+      "en": {
+        "max": 185,
+        "wordsMax": 32,
+        "ifLonger": "It grows taller and pushes the people down. Keep to the one thing a visitor needs."
+      },
+      "ar": {
+        "max": 185,
+        "wordsMax": 32,
+        "ifLonger": "It grows taller and pushes the people down. Keep to the one thing a visitor needs."
+      }
+    },
+    {
+      "id": "name",
+      "label": "Name",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "people[].name"
+      ],
+      "en": {
+        "max": 19,
+        "words": [
+          2,
+          2
+        ],
+        "ifLonger": "It wraps in the narrow layout Portrait Wall. Use first and last name only."
+      },
+      "ar": {
+        "max": 19,
+        "words": [
+          2,
+          2
+        ],
+        "ifLonger": "It wraps in the narrow layout Portrait Wall. Use first and last name only."
+      }
+    },
+    {
+      "id": "role",
+      "label": "Role",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "people[].role"
+      ],
+      "en": {
+        "max": 36,
+        "words": [
+          2,
+          5
+        ],
+        "ifLonger": "It wraps onto a second line in a narrow column. Use the shortest title that is still true."
+      },
+      "ar": {
+        "max": 38,
+        "wordsMax": 5,
+        "ifLonger": "It wraps onto a second line in a narrow column. Use the shortest title that is still true."
+      },
+      "byType": {
+        "team-portrait-wall": {
+          "en": {
+            "words": [
+              2,
+              5
+            ],
+            "max": 26
+          }
+        },
+        "team-leadership-grid": {
+          "en": {
+            "max": 36
+          },
+          "ar": {
+            "max": 38
+          }
+        }
+      }
+    },
+    {
+      "id": "biography",
+      "label": "Biography (Leadership Grid)",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "people[].bio"
+      ],
+      "en": {
+        "max": 190,
+        "wordsMax": 31,
+        "ifLonger": "The card grows taller than its neighbours. Cut it down."
+      },
+      "ar": {
+        "max": 190,
+        "wordsMax": 31,
+        "ifLonger": "The card grows taller than its neighbours. Cut it down."
+      }
+    },
+    {
+      "id": "buttonLabel",
+      "label": "Button label",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "readFullBio"
+      ],
+      "en": {
+        "max": 20,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "The button grows with its label. Keep it to an action, not a sentence."
+      },
+      "ar": {
+        "max": 20,
+        "wordsMax": 3,
+        "ifLonger": "The button grows with its label. Keep it to an action, not a sentence."
+      }
+    }
+  ],
+  "notCarried": []
+}

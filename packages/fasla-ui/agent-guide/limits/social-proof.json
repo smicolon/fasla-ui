@@ -1,0 +1,448 @@
+{
+  "family": "Social Proof",
+  "unitNote": "Every limit is a maximum in characters ('up to N'), with a words range beside it where one is given, and 'measured' is the range the shipped layouts use. The Wall quote is limited in lines, the two counts in cards and carousel items. A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The English figures cover the English variants only; Arabic runs longer in some slots and shorter in others, so the Arabic column carries its own measurements.",
+  "breakpointNames": {
+    "640": "Tablet",
+    "1024": "Desktop"
+  },
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "heading",
+      "label": "Heading",
+      "required": "in some layouts",
+      "unit": "characters",
+      "props": [
+        "heading"
+      ],
+      "en": {
+        "max": 46,
+        "words": [
+          3,
+          9
+        ],
+        "measured": [
+          14,
+          37
+        ],
+        "ifLonger": "It wraps and pushes the quotes down, which costs most on Mobile. Keep the promise and move the detail into the supporting text."
+      },
+      "ar": {
+        "max": 40,
+        "words": [
+          2,
+          9
+        ],
+        "measured": [
+          12,
+          32
+        ],
+        "ifLonger": "It wraps and pushes the quotes down, which costs most on the phone. Keep the promise and move the detail into the supporting text."
+      }
+    },
+    {
+      "id": "description",
+      "label": "Supporting text",
+      "required": "in some layouts",
+      "unit": "characters",
+      "props": [
+        "description"
+      ],
+      "en": {
+        "max": 128,
+        "words": [
+          5,
+          20
+        ],
+        "measured": [
+          35,
+          103
+        ],
+        "ifLonger": "Past 128 it takes an extra line at every breakpoint. Cut it to one sentence about where the quotes come from."
+      },
+      "ar": {
+        "max": 125,
+        "words": [
+          3,
+          20
+        ],
+        "measured": [
+          19,
+          100
+        ],
+        "ifLonger": "Past 125 it takes an extra line at every breakpoint. Cut it to one sentence about where the quotes come from."
+      }
+    },
+    {
+      "id": "cardQuote",
+      "label": "Quote in a card (repeats)",
+      "required": "required",
+      "unit": "characters",
+      "propsByType": {
+        "social-proof-classic-trio-grid": [
+          "items[].quote"
+        ],
+        "social-proof-app-review-row": [
+          "items[].quote"
+        ]
+      },
+      "props": [],
+      "en": {
+        "max": 154,
+        "words": [
+          9,
+          26
+        ],
+        "measured": [
+          56,
+          123
+        ],
+        "ifLonger": "A card grows with its quote, so one long quote leaves its row uneven. Keep the sentence that carries the result."
+      },
+      "ar": {
+        "max": 136,
+        "words": [
+          8,
+          21
+        ],
+        "measured": [
+          50,
+          109
+        ],
+        "ifLonger": "A card grows with its quote, so one long quote leaves its row uneven. Keep the sentence that carries the result."
+      }
+    },
+    {
+      "id": "spotlightQuote",
+      "label": "Spotlight quote",
+      "required": "in some layouts",
+      "unit": "characters",
+      "propsByType": {
+        "social-proof-dark-editorial-split": [
+          "quote"
+        ],
+        "social-proof-spotlight-carousel": [
+          "items[].quote"
+        ]
+      },
+      "props": [],
+      "en": {
+        "max": 164,
+        "words": [
+          16,
+          29
+        ],
+        "measured": [
+          88,
+          131
+        ],
+        "ifLonger": "Each extra line pushes the attribution down and costs most on Mobile. Keep one idea."
+      },
+      "ar": {
+        "max": 133,
+        "words": [
+          9,
+          21
+        ],
+        "measured": [
+          54,
+          106
+        ],
+        "ifLonger": "Each extra line pushes the attribution down and costs most on the phone. Keep one idea."
+      }
+    },
+    {
+      "id": "storyQuote",
+      "label": "Story quote",
+      "required": "in some layouts",
+      "unit": "characters",
+      "propsByType": {
+        "social-proof-progress-carousel": [
+          "items[].quote"
+        ]
+      },
+      "props": [],
+      "en": {
+        "max": 290,
+        "words": [
+          26,
+          51
+        ],
+        "measured": [
+          158,
+          231
+        ],
+        "ifLonger": "The panel grows from its minimum height, so a longer quote makes the block taller. Two sentences at most."
+      },
+      "ar": {
+        "max": 284,
+        "words": [
+          18,
+          50
+        ],
+        "measured": [
+          109,
+          227
+        ],
+        "ifLonger": "The panel grows from its minimum height, so a longer quote makes the block taller. Two sentences at most."
+      }
+    },
+    {
+      "id": "wallQuote",
+      "label": "Wall quote (repeats)",
+      "required": "Vertical Column Wall",
+      "unit": "lines",
+      "propsByType": {
+        "social-proof-vertical-column-wall": [
+          "items[].quote"
+        ]
+      },
+      "props": [],
+      "en": {
+        "min": 1,
+        "max": 2,
+        "measured": [
+          45,
+          63
+        ],
+        "ifLonger": "Measured 45 to 63 characters. The stage crops cards at its top and bottom edge by design, so a third line only pushes more cards out of view. Keep each to one claim."
+      },
+      "ar": {
+        "min": 1,
+        "max": 2,
+        "measured": [
+          35,
+          68
+        ],
+        "ifLonger": "Measured 35 to 68 characters. The stage crops cards at its top and bottom edge by design, so a third line only pushes more cards out of view. Keep each to one claim."
+      }
+    },
+    {
+      "id": "authorName",
+      "label": "Author name (repeats)",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "author.name",
+        "items[].author.name"
+      ],
+      "en": {
+        "max": 19,
+        "words": [
+          2,
+          3
+        ],
+        "measured": [
+          9,
+          15
+        ],
+        "ifLonger": "A longer name wraps under the avatar and pushes the role down. Use first and last name only."
+      },
+      "ar": {
+        "max": 19,
+        "words": [
+          2,
+          3
+        ],
+        "measured": [
+          8,
+          15
+        ],
+        "ifLonger": "A longer name wraps under the avatar and pushes the role down. Use first and last name only."
+      }
+    },
+    {
+      "id": "authorRole",
+      "label": "Role and company (repeats)",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "author.role",
+        "items[].author.role"
+      ],
+      "en": {
+        "max": 48,
+        "words": [
+          2,
+          8
+        ],
+        "measured": [
+          15,
+          38
+        ],
+        "ifLonger": "Past 48 it wraps onto a second line in the narrower cards. Shorten the title before the company."
+      },
+      "ar": {
+        "max": 50,
+        "words": [
+          3,
+          6
+        ],
+        "measured": [
+          20,
+          40
+        ],
+        "ifLonger": "Past 50 it wraps onto a second line in the narrower cards. Shorten the title before the company."
+      }
+    },
+    {
+      "id": "companyLabel",
+      "label": "Company label",
+      "required": "in some layouts",
+      "unit": "characters",
+      "props": [
+        "items[].company"
+      ],
+      "en": {
+        "max": 20,
+        "words": [
+          1,
+          3
+        ],
+        "measured": [
+          8,
+          16
+        ],
+        "ifLonger": "Set in capitals; it stays on one line, so use the short company name."
+      },
+      "ar": {
+        "max": 20,
+        "words": [
+          1,
+          3
+        ],
+        "measured": [
+          7,
+          16
+        ],
+        "ifLonger": "It stays on one line, so use the short company name."
+      }
+    },
+    {
+      "id": "buttonLabel",
+      "label": "Button and link label",
+      "required": "in some layouts",
+      "unit": "characters",
+      "props": [],
+      "en": {
+        "max": 25,
+        "words": [
+          2,
+          5
+        ],
+        "measured": [
+          9,
+          20
+        ],
+        "ifLonger": "Labels do not wrap, so a longer one runs out of room on Mobile. Lead with the verb."
+      },
+      "ar": {
+        "max": 26,
+        "words": [
+          2,
+          5
+        ],
+        "measured": [
+          8,
+          21
+        ],
+        "ifLonger": "Labels do not wrap, so a longer one runs out of room on the phone. Lead with the verb."
+      },
+      "appliedByName": {
+        "props": [
+          "items[].link.label"
+        ]
+      }
+    },
+    {
+      "id": "wallCount",
+      "label": "Item count, wall",
+      "required": "Vertical Column Wall",
+      "unit": "cards",
+      "propsByType": {
+        "social-proof-vertical-column-wall": [
+          "items"
+        ]
+      },
+      "props": [],
+      "en": {
+        "min": 12,
+        "max": 12,
+        "ifLonger": "Fixed in the component. Write into the existing items rather than adding or hiding any; the wall's crop is set for 12 cards."
+      },
+      "ar": {
+        "min": 12,
+        "max": 12,
+        "ifLonger": "Fixed in the component. Write into the existing items rather than adding or hiding any; the wall's crop is set for 12 cards."
+      }
+    },
+    {
+      "id": "carouselCount",
+      "label": "Item count, carousels",
+      "required": "Spotlight Carousel and Progress Carousel",
+      "unit": "carousel items",
+      "propsByType": {
+        "social-proof-spotlight-carousel": [
+          "items"
+        ],
+        "social-proof-progress-carousel": [
+          "items"
+        ]
+      },
+      "props": [],
+      "en": {
+        "min": 4,
+        "max": 4,
+        "ifLonger": "Fixed in the component. Write into the existing items rather than adding or hiding any; the dots and the 01 / 04 counter are set for 4 items."
+      },
+      "ar": {
+        "min": 4,
+        "max": 4,
+        "ifLonger": "Fixed in the component. Write into the existing items rather than adding or hiding any; the dots and the 01 / 04 counter are set for 4 items."
+      }
+    },
+    {
+      "id": "itemsItemCount",
+      "label": "Items (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "items"
+      ],
+      "propsByType": {
+        "social-proof-app-review-row": [
+          "items"
+        ],
+        "social-proof-classic-trio-grid": [
+          "items"
+        ]
+      },
+      "en": {
+        "drawn": 3
+      },
+      "ar": {
+        "drawn": 3
+      },
+      "byType": {
+        "social-proof-app-review-row": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        },
+        "social-proof-classic-trio-grid": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": []
+}

@@ -1,0 +1,249 @@
+{
+  "family": "Features",
+  "unitNote": "Every row is a ceiling (\"up to N words and M characters\", no minimum); a row that gives both words and characters carries two ceilings in one cell, printed together; the chip, button and list-line rows are ceilings in characters only. A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The English figures cover the English variants only; the Arabic variants were measured on their own and their numbers differ in nine of the ten rows (mostly lower, the panel headline higher), so the Arabic column carries its own ceilings.",
+  "breakpointNames": {
+    "768": "Tablet",
+    "1152": "Desktop"
+  },
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "eyebrow"
+      ],
+      "en": {
+        "wordsMax": 5,
+        "max": 30,
+        "ifLonger": "Cut it to a category word. If it needs a sentence, delete the eyebrow and put the sentence in the intro."
+      },
+      "ar": {
+        "wordsMax": 5,
+        "max": 30,
+        "ifLonger": "Cut it to a category word. If it needs a sentence, delete the eyebrow and put the sentence in the intro."
+      }
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "heading"
+      ],
+      "en": {
+        "wordsMax": 17,
+        "max": 90,
+        "ifLonger": "Keep one claim. Move the second claim into the intro paragraph."
+      },
+      "ar": {
+        "wordsMax": 15,
+        "max": 85,
+        "ifLonger": "Keep one claim. Move the second claim into the intro paragraph."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "introParagraph",
+      "label": "Intro paragraph",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "description"
+      ],
+      "en": {
+        "wordsMax": 42,
+        "max": 225,
+        "ifLonger": "Cut to two sentences, or move detail into the item descriptions."
+      },
+      "ar": {
+        "wordsMax": 34,
+        "max": 185,
+        "ifLonger": "Cut to two sentences, or move detail into the item descriptions."
+      },
+      "appliedByName": {
+        "props": [
+          "note"
+        ]
+      }
+    },
+    {
+      "id": "itemTitle",
+      "label": "Item title",
+      "required": "required for every item",
+      "unit": "characters",
+      "props": [
+        "items[].title",
+        "cards[].title",
+        "tiles[].title",
+        "cards[].title"
+      ],
+      "en": {
+        "max": 40,
+        "ifLonger": "Name the feature, not the explanation. Put the explanation in the description."
+      },
+      "ar": {
+        "wordsMax": 8,
+        "max": 40,
+        "ifLonger": "Name the feature, not the explanation. Put the explanation in the description."
+      },
+      "byType": {
+        "features-icon-card-grid": {
+          "en": {
+            "max": 24
+          }
+        },
+        "features-split-photo-icon-list": {
+          "en": {
+            "max": 40
+          }
+        },
+        "features-media-rail": {
+          "en": {
+            "max": 20
+          }
+        }
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "itemDescription",
+      "label": "Item description",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "items[].description",
+        "cards[].description",
+        "tiles[].description"
+      ],
+      "en": {
+        "max": 110,
+        "ifLonger": "Keep the first sentence and drop the rest, or choose a layout with larger cards."
+      },
+      "ar": {
+        "wordsMax": 28,
+        "max": 170,
+        "ifLonger": "Keep the first sentence and drop the rest, or choose a layout with larger cards."
+      },
+      "byType": {
+        "features-icon-card-grid": {
+          "en": {
+            "max": 110
+          }
+        },
+        "features-split-photo-icon-list": {
+          "en": {
+            "max": 110
+          }
+        },
+        "features-media-rail": {
+          "en": {
+            "max": 70
+          }
+        }
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "itemsItemCount",
+      "label": "Items (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "items"
+      ],
+      "propsByType": {
+        "features-split-photo-icon-list": [
+          "items"
+        ]
+      },
+      "en": {
+        "drawn": 3
+      },
+      "ar": {
+        "drawn": 3
+      },
+      "byType": {
+        "features-split-photo-icon-list": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "cardsItemCount",
+      "label": "Cards (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "cards"
+      ],
+      "propsByType": {
+        "features-icon-card-grid": [
+          "cards"
+        ]
+      },
+      "en": {
+        "drawn": 6
+      },
+      "ar": {
+        "drawn": 6
+      },
+      "byType": {
+        "features-icon-card-grid": {
+          "en": {
+            "drawn": 6
+          },
+          "ar": {
+            "drawn": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "tilesItemCount",
+      "label": "Tiles (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "tiles"
+      ],
+      "propsByType": {
+        "features-media-rail": [
+          "tiles"
+        ]
+      },
+      "en": {
+        "drawn": 4
+      },
+      "ar": {
+        "drawn": 4
+      },
+      "byType": {
+        "features-media-rail": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": []
+}

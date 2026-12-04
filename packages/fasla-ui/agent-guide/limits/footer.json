@@ -1,0 +1,662 @@
+{
+  "family": "Footer",
+  "unitNote": "Every limit is a range with a lower and an upper end: 'min' to 'max' characters, and a words range beside it. They are comfortable ranges, not hard caps, and a limit is not enforced in code. 'Number of links' is three ranges (links per column, columns, legal links), counted in links and columns, not characters. The Legal entity line has a ceiling only (up to 18 words and 125 characters in English, 24 words and 131 characters in Arabic). The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The limits are ranges measured from the built layouts, not hard caps.",
+  "breakpointNames": {
+    "640": "Tablet",
+    "1024": "Desktop"
+  },
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "linkLabel",
+      "label": "Link label",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "columns[].links[].label",
+        "legal[].label"
+      ],
+      "en": {
+        "min": 4,
+        "max": 35,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "Wraps in the column and unbalances it. Use the key word."
+      },
+      "ar": {
+        "min": 5,
+        "max": 38,
+        "words": [
+          1,
+          6
+        ],
+        "ifLonger": "Breaks in the column and unbalances it. Use the key word."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "columnTitle",
+      "label": "Column title",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "columns[].title"
+      ],
+      "en": {
+        "min": 4,
+        "max": 16,
+        "words": [
+          1,
+          2
+        ],
+        "ifLonger": "Wraps over the links. Shorten it."
+      },
+      "ar": {
+        "min": 5,
+        "max": 15,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "Breaks over the links. Shorten it."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "required": "optional",
+      "unit": "characters",
+      "props": [],
+      "en": {
+        "min": 4,
+        "max": 25,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "Wraps and pushes the heading down."
+      },
+      "ar": {
+        "min": 6,
+        "max": 20,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "Breaks and pushes the heading down."
+      },
+      "appliedByName": {
+        "props": [
+          "label"
+        ]
+      }
+    },
+    {
+      "id": "headline",
+      "label": "Headline",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "headline"
+      ],
+      "en": {
+        "min": 15,
+        "max": 60,
+        "words": [
+          3,
+          10
+        ],
+        "ifLonger": "Adds a line. Cut words rather than shrink the type."
+      },
+      "ar": {
+        "min": 11,
+        "max": 51,
+        "words": [
+          2,
+          9
+        ],
+        "ifLonger": "Adds a line. Cut words rather than shrink the type."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "supportingSentence",
+      "label": "Supporting sentence",
+      "required": "optional",
+      "unit": "characters",
+      "props": [],
+      "en": {
+        "min": 55,
+        "max": 170,
+        "words": [
+          8,
+          29
+        ],
+        "ifLonger": "Wraps and pushes the content below further down."
+      },
+      "ar": {
+        "min": 56,
+        "max": 135,
+        "words": [
+          8,
+          23
+        ],
+        "ifLonger": "Breaks and pushes the content below further down."
+      },
+      "appliedByName": {
+        "props": [
+          "sub"
+        ]
+      }
+    },
+    {
+      "id": "brandBlurb",
+      "label": "Brand blurb",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "blurb"
+      ],
+      "en": {
+        "min": 30,
+        "max": 145,
+        "words": [
+          4,
+          22
+        ],
+        "ifLonger": "Runs past the logo column. Cut it to one sentence."
+      },
+      "ar": {
+        "min": 21,
+        "max": 133,
+        "words": [
+          3,
+          20
+        ],
+        "ifLonger": "Runs past the logo column. Cut it to one sentence."
+      },
+      "appliedByName": {
+        "props": [
+          "tagline"
+        ]
+      }
+    },
+    {
+      "id": "cardTitle",
+      "label": "Card or tile title",
+      "required": "required in card layouts",
+      "unit": "characters",
+      "props": [],
+      "en": {
+        "min": 6,
+        "max": 38,
+        "words": [
+          1,
+          6
+        ],
+        "ifLonger": "Wraps to a second line inside the card."
+      },
+      "ar": {
+        "min": 6,
+        "max": 33,
+        "words": [
+          1,
+          6
+        ],
+        "ifLonger": "Wraps to a second line inside the card."
+      },
+      "appliedByName": {
+        "props": [
+          "offices[].city"
+        ]
+      }
+    },
+    {
+      "id": "contactLine",
+      "label": "Contact line",
+      "required": "optional",
+      "unit": "characters",
+      "props": [],
+      "en": {
+        "min": 12,
+        "max": 40,
+        "words": [
+          1,
+          6
+        ],
+        "ifLonger": "Wraps. Split an address over two lines."
+      },
+      "ar": {
+        "min": 10,
+        "max": 39,
+        "words": [
+          1,
+          6
+        ],
+        "ifLonger": "Breaks. Split an address over two lines."
+      },
+      "appliedByName": {
+        "props": [
+          "email",
+          "offices[].email",
+          "offices[].address"
+        ]
+      }
+    },
+    {
+      "id": "buttonLabel",
+      "label": "Button label",
+      "required": "optional",
+      "unit": "characters",
+      "props": [],
+      "en": {
+        "min": 2,
+        "max": 28,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "The button grows and pushes its neighbour along the row."
+      },
+      "ar": {
+        "min": 2,
+        "max": 35,
+        "words": [
+          1,
+          5
+        ],
+        "ifLonger": "The button widens and pushes its neighbour along the row."
+      },
+      "appliedByName": {
+        "props": [
+          "submitLabel"
+        ]
+      }
+    },
+    {
+      "id": "inputPlaceholder",
+      "label": "Input placeholder",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "placeholder"
+      ],
+      "en": {
+        "min": 15,
+        "max": 58,
+        "words": [
+          1,
+          8
+        ],
+        "ifLonger": "Truncates inside the field."
+      },
+      "ar": {
+        "min": 15,
+        "max": 56,
+        "words": [
+          1,
+          10
+        ],
+        "ifLonger": "Is cut inside the field."
+      }
+    },
+    {
+      "id": "selectorValue",
+      "label": "Selector value",
+      "required": "optional",
+      "unit": "characters",
+      "props": [],
+      "en": {
+        "min": 6,
+        "max": 15,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "The selector widens and crowds its neighbour."
+      },
+      "ar": {
+        "min": 6,
+        "max": 13,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "The selector widens and crowds its neighbour."
+      },
+      "appliedByName": {
+        "props": [
+          "languages"
+        ],
+        "propsByType": {
+          "footer-wide-sitemap-mega": [
+            "regions"
+          ]
+        }
+      }
+    },
+    {
+      "id": "copyright",
+      "label": "Copyright line",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "copyright"
+      ],
+      "en": {
+        "min": 12,
+        "max": 52,
+        "words": [
+          3,
+          8
+        ],
+        "ifLonger": "Wraps. Keep it to the year and name."
+      },
+      "ar": {
+        "min": 12,
+        "max": 51,
+        "words": [
+          3,
+          9
+        ],
+        "ifLonger": "Breaks. Keep it to the year and name."
+      }
+    },
+    {
+      "id": "linksPerColumn",
+      "label": "Links per column",
+      "required": "required",
+      "unit": "links",
+      "props": [
+        "columns[].links"
+      ],
+      "en": {
+        "ifLonger": "As built, no more. Pick a wider layout.",
+        "drawn": 5,
+        "drawnMax": 7
+      },
+      "ar": {
+        "ifLonger": "As built, no more. Pick a wider layout.",
+        "drawn": 5,
+        "drawnMax": 7
+      },
+      "byType": {
+        "footer-four-column-directory": {
+          "en": {
+            "drawn": 6
+          },
+          "ar": {
+            "drawn": 6
+          }
+        },
+        "footer-newsletter-split": {
+          "en": {
+            "drawn": 5
+          },
+          "ar": {
+            "drawn": 5
+          }
+        },
+        "footer-wide-sitemap-mega": {
+          "en": {
+            "drawn": 7
+          },
+          "ar": {
+            "drawn": 7
+          }
+        }
+      }
+    },
+    {
+      "id": "columnCount",
+      "label": "Columns",
+      "required": "required",
+      "unit": "columns",
+      "props": [
+        "columns"
+      ],
+      "en": {
+        "ifLonger": "As built, no more. Pick a wider layout.",
+        "drawn": 3,
+        "drawnMax": 6
+      },
+      "ar": {
+        "ifLonger": "As built, no more. Pick a wider layout.",
+        "drawn": 3,
+        "drawnMax": 6
+      },
+      "byType": {
+        "footer-four-column-directory": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        },
+        "footer-newsletter-split": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        },
+        "footer-wide-sitemap-mega": {
+          "en": {
+            "drawn": 6
+          },
+          "ar": {
+            "drawn": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "legalLinkCount",
+      "label": "Legal links",
+      "required": "required",
+      "unit": "legal links",
+      "props": [
+        "legal"
+      ],
+      "en": {
+        "ifLonger": "As built, no more. Pick a wider layout.",
+        "drawn": 3,
+        "drawnMax": 4
+      },
+      "ar": {
+        "ifLonger": "As built, no more. Pick a wider layout.",
+        "drawn": 3,
+        "drawnMax": 4
+      },
+      "byType": {
+        "footer-contact-first": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        },
+        "footer-four-column-directory": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        },
+        "footer-newsletter-split": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        },
+        "footer-wide-sitemap-mega": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "socialsItemCount",
+      "label": "Socials (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "socials"
+      ],
+      "propsByType": {
+        "footer-contact-first": [
+          "socials"
+        ],
+        "footer-four-column-directory": [
+          "socials"
+        ],
+        "footer-newsletter-split": [
+          "socials"
+        ]
+      },
+      "en": {
+        "drawn": 5
+      },
+      "ar": {
+        "drawn": 5
+      },
+      "byType": {
+        "footer-contact-first": {
+          "en": {
+            "drawn": 5
+          },
+          "ar": {
+            "drawn": 5
+          }
+        },
+        "footer-four-column-directory": {
+          "en": {
+            "drawn": 5
+          },
+          "ar": {
+            "drawn": 5
+          }
+        },
+        "footer-newsletter-split": {
+          "en": {
+            "drawn": 5
+          },
+          "ar": {
+            "drawn": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "officesItemCount",
+      "label": "Offices (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "offices"
+      ],
+      "propsByType": {
+        "footer-contact-first": [
+          "offices"
+        ]
+      },
+      "en": {
+        "drawn": 2
+      },
+      "ar": {
+        "drawn": 2
+      },
+      "byType": {
+        "footer-contact-first": {
+          "en": {
+            "drawn": 2
+          },
+          "ar": {
+            "drawn": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "regionsItemCount",
+      "label": "Regions (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "regions"
+      ],
+      "propsByType": {
+        "footer-wide-sitemap-mega": [
+          "regions"
+        ]
+      },
+      "en": {
+        "drawn": 4
+      },
+      "ar": {
+        "drawn": 4
+      },
+      "byType": {
+        "footer-wide-sitemap-mega": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "languagesItemCount",
+      "label": "Languages (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "languages"
+      ],
+      "propsByType": {
+        "footer-wide-sitemap-mega": [
+          "languages"
+        ]
+      },
+      "en": {
+        "drawn": 2
+      },
+      "ar": {
+        "drawn": 2
+      },
+      "byType": {
+        "footer-wide-sitemap-mega": {
+          "en": {
+            "drawn": 2
+          },
+          "ar": {
+            "drawn": 2
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": []
+}

@@ -1,0 +1,267 @@
+{
+  "family": "Hero",
+  "unitNote": "Every limit is a maximum in characters, with a words range beside it. 'measured' is the range the shipped layouts actually use. A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The English figures were measured on desktop.",
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "eyebrow"
+      ],
+      "en": {
+        "max": 54,
+        "words": [
+          1,
+          8
+        ],
+        "measured": [
+          12,
+          43
+        ],
+        "ifLonger": "Past 54 it wraps to a second line and starts competing with the headline. Cut it to the name or the moment."
+      },
+      "ar": {
+        "max": 49,
+        "words": [
+          1,
+          7
+        ],
+        "measured": [
+          9,
+          39
+        ],
+        "ifLonger": "Past 49 it moves to a second line and starts competing with the headline. Cut it to the name or the moment."
+      },
+      "alsoApplied": {
+        "props": [
+          "label",
+          "badge"
+        ]
+      }
+    },
+    {
+      "id": "headline",
+      "label": "Headline",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "headline"
+      ],
+      "exceptTypes": [
+        "hero-masked-type-reveal"
+      ],
+      "en": {
+        "max": 68,
+        "words": [
+          2,
+          14
+        ],
+        "measured": [
+          9,
+          55
+        ],
+        "ifLonger": "It wraps and pushes the paragraph and buttons down, which costs most on Mobile. Keep the claim and move the detail into the paragraph."
+      },
+      "ar": {
+        "max": 59,
+        "words": [
+          2,
+          10
+        ],
+        "measured": [
+          7,
+          47
+        ],
+        "ifLonger": "It wraps and pushes the paragraph and buttons down, which costs most on mobile. Keep the main idea and move the detail into the paragraph."
+      },
+      "alsoApplied": {
+        "propsByType": {}
+      }
+    },
+    {
+      "id": "displayWord",
+      "label": "Display word",
+      "required": "required in 2 layouts",
+      "unit": "characters",
+      "propsByType": {
+        "hero-masked-type-reveal": [
+          "headline"
+        ],
+        "hero-split-band-headline": [
+          "word"
+        ]
+      },
+      "en": {
+        "max": 18,
+        "words": [
+          1,
+          3
+        ],
+        "measured": [
+          9,
+          14
+        ],
+        "ifLonger": "Past 18 it no longer fits across the frame. Choose a shorter word."
+      },
+      "ar": {
+        "max": 15,
+        "words": [
+          1,
+          3
+        ],
+        "measured": [
+          4,
+          12
+        ],
+        "ifLonger": "Past 15 it does not fit the frame width. Choose a shorter word."
+      },
+      "checkedTypes": [
+        "hero-masked-type-reveal"
+      ]
+    },
+    {
+      "id": "description",
+      "label": "Supporting paragraph",
+      "required": "in some layouts",
+      "unit": "characters",
+      "props": [
+        "description"
+      ],
+      "en": {
+        "max": 162,
+        "words": [
+          12,
+          28
+        ],
+        "measured": [
+          67,
+          130
+        ],
+        "ifLonger": "Past 162 it takes an extra line at every breakpoint and pushes the buttons down. Split the thought or cut the second sentence."
+      },
+      "ar": {
+        "max": 135,
+        "words": [
+          8,
+          24
+        ],
+        "measured": [
+          40,
+          108
+        ],
+        "ifLonger": "Past 135 it adds a line at every size and pushes the buttons down. Split the thought or drop the second sentence."
+      },
+      "alsoApplied": {
+        "propsByType": {}
+      }
+    },
+    {
+      "id": "buttonLabel",
+      "label": "Button label",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "primaryAction.label",
+        "secondaryAction.label"
+      ],
+      "en": {
+        "max": 31,
+        "words": [
+          1,
+          6
+        ],
+        "measured": [
+          7,
+          25
+        ],
+        "ifLonger": "The label does not wrap, so a longer one widens the button and crowds the button beside it. Lead with the verb and cut the rest."
+      },
+      "ar": {
+        "max": 28,
+        "words": [
+          1,
+          5
+        ],
+        "measured": [
+          7,
+          22
+        ],
+        "ifLonger": "The label does not wrap, so a longer one widens the button and crowds the button beside it. Start with the verb and drop the rest."
+      },
+      "alsoApplied": {
+        "patterns": [
+          "*Action.label"
+        ],
+        "propsByType": {}
+      }
+    },
+    {
+      "id": "statValue",
+      "label": "Stat value (repeats)",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "statValue"
+      ],
+      "en": {
+        "max": 8,
+        "words": null,
+        "measured": [
+          1,
+          6
+        ],
+        "ifLonger": "Stats sit side by side at display size, so a longer figure outgrows its column. Round it: 12k+, not 12,480."
+      },
+      "ar": {
+        "max": 8,
+        "words": null,
+        "measured": [
+          1,
+          6
+        ],
+        "ifLonger": "Stats sit side by side at display size, so a longer figure outgrows its column. Round it: write 'over 12 thousand', not 12,480."
+      }
+    },
+    {
+      "id": "clientsItemCount",
+      "label": "Clients (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "clients"
+      ],
+      "propsByType": {
+        "hero-framed-studio-card": [
+          "clients"
+        ]
+      },
+      "en": {
+        "drawn": 5
+      },
+      "ar": {
+        "drawn": 5
+      },
+      "byType": {
+        "hero-framed-studio-card": {
+          "en": {
+            "drawn": 5
+          },
+          "ar": {
+            "drawn": 5
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": [
+    {
+      "id": "navLink",
+      "label": "Navigation link (repeats)",
+      "note": "No Hero Type in code carries navigation, so this limit is not joined to any Type. The agent always keeps the site header."
+    }
+  ]
+}
