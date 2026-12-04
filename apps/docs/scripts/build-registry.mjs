@@ -10,6 +10,7 @@ import path from "path"
 import { fileURLToPath } from "url"
 
 import { buildThemeItems } from "../../../packages/fasla-ui/theme/theme-items.mjs"
+import { buildGuideItem } from "../../../packages/fasla-ui/guide/guide-items.mjs"
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT_DIR = path.resolve(__dirname, "../../..")
@@ -160,6 +161,12 @@ async function main() {
     console.log(`  Processing ${item.name}...`)
     await fs.writeFile(path.join(OUTPUT_DIR, `${item.name}.json`), JSON.stringify(item, null, 2))
   }
+
+  // The agent guide: one registry:file item, published beside the components so `@fasla/agent-guide` resolves, and
+  // kept out of the index like the theme items. It carries its text already, so it is not read from a source path.
+  const guide = buildGuideItem()
+  console.log(`  Processing ${guide.name} (${guide.files.length} files)...`)
+  await fs.writeFile(path.join(OUTPUT_DIR, `${guide.name}.json`), JSON.stringify(guide, null, 2))
 
   // Write main registry index
   const indexJson = {
