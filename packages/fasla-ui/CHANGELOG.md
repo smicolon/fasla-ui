@@ -1,5 +1,12 @@
 # @smicolon/fasla-ui
 
+## [0.11.0](https://github.com/smicolon/fasla-ui/compare/fasla-ui-v0.10.0...fasla-ui-v0.11.0) (2026-12-04)
+
+
+### Features
+
+* **cli:** install Pro items and registry:file targets ([#126](https://github.com/smicolon/fasla-ui/issues/126)) ([006b415](https://github.com/smicolon/fasla-ui/commit/006b415ef68efa6d5acba604c54ec5a268c9315e))
+
 ## [0.10.0](https://github.com/smicolon/fasla-ui/compare/fasla-ui-v0.9.0...fasla-ui-v0.10.0) (2026-12-02)
 
 
