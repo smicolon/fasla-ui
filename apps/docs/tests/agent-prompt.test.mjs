@@ -8,7 +8,45 @@ const docsRoot = path.resolve(import.meta.dir, "..")
 const repoRoot = path.resolve(docsRoot, "../..")
 const read = (file) => readFileSync(path.join(repoRoot, file), "utf8")
 
-const commands = [...agentPrompt.matchAll(/`([^`]+)`/g)].map((m) => m[1]).filter((c) => c.startsWith("npx "))
+const allCommands = [...agentPrompt.matchAll(/`([^`]+)`/g)].map((m) => m[1]).filter((c) => c.startsWith("npx "))
+// The command filter below applies to the @smicolon/fasla-ui commands only; the shadcn line has its own test.
+const commands = allCommands.filter((c) => c.startsWith("npx @smicolon/fasla-ui@"))
+const guideCommand = "npx shadcn@latest add https://fasla.smicolon.com/r/agent-guide.json --yes"
+
+describe("The agent prompt: the guide step", () => {
+  const step = (n) => agentPrompt.split("\n").find((line) => line.startsWith(`${n}. `)) ?? ""
+
+  test("step 3 installs the free guide with the one shadcn command with the full URL, and the steps are numbered 1 to 7 in order", () => {
+    expect(allCommands.filter((c) => !c.startsWith("npx @smicolon/fasla-ui@"))).toEqual([guideCommand])
+    expect(step(3)).toContain(`\`${guideCommand}\``)
+    expect([1, 2, 3, 4, 5, 6, 7].every((n) => step(n) !== "")).toBe(true)
+    expect(step(8)).toBe("")
+    expect(step(4)).toContain("list")
+    expect(agentPrompt.indexOf(`\`${guideCommand}\``)).toBeGreaterThan(agentPrompt.indexOf("init --yes"))
+    expect(agentPrompt.indexOf(`\`${guideCommand}\``)).toBeLessThan(agentPrompt.indexOf("@latest list"))
+  })
+
+  test("tells the agent to read agent-guide/AGENTS.md before it adds, changes or fills a component, and to go on if the command fails", () => {
+    expect(step(3)).toContain("Read agent-guide/AGENTS.md before you add, change or fill any Fasla component")
+    expect(step(3)).toMatch(/If the command fails, continue without it/)
+  })
+
+  test("the URL is the free registry host the @fasla entry points at, and agent-guide is the item the build publishes", () => {
+    expect(read("packages/fasla-ui/src/cli/registry.ts")).toContain('DEFAULT_REGISTRY_URL = "https://fasla.smicolon.com/r"')
+    expect(guideCommand).toContain("https://fasla.smicolon.com/r/agent-guide.json")
+    expect(read("packages/fasla-ui/guide/guide-items.mjs")).toContain('name: "agent-guide"')
+    expect(read("apps/docs/scripts/build-registry.mjs")).toContain("buildGuideItem")
+    expect(read("packages/fasla-ui/agent-guide/AGENTS.md")).toBeTruthy()
+  })
+
+  test("the installation page shows the same install with the full registry URL (the @fasla name works only after init)", () => {
+    expect(read("apps/docs/app/[locale]/docs/installation/page.tsx")).toContain(guideCommand)
+    for (const locale of ["en", "ar"]) {
+      const m = JSON.parse(read(`apps/docs/messages/${locale}.json`))
+      expect(m.docs.installation.guideTitle, locale).toBeTruthy()
+    }
+  })
+})
 
 describe("The agent prompt", () => {
   test("holds the install command exactly as the landing page and the CLI print it", () => {
@@ -83,7 +121,8 @@ describe("The agent prompt", () => {
     expect(agentPrompt).not.toMatch(/\b[A-Fa-f0-9]{32,}\b|[A-Za-z0-9+/]{40,}={0,2}/)
     expect(agentPrompt).not.toMatch(/localhost|127\.0\.0\.1|\b192\.168\.|\.internal\b|@[a-z0-9.-]+\.[a-z]{2,}\b(?!\/fasla-ui)/i)
     const urls = agentPrompt.match(/https?:\/\/[^\s)]+/g) ?? []
-    expect(urls).toEqual(["https://fasla.smicolon.com"])
+    // The docs host, and the guide item on the same public registry host (step 3).
+    expect(urls).toEqual(["https://fasla.smicolon.com", "https://fasla.smicolon.com/r/agent-guide.json"])
   })
 
   test("stays short, and is English in both locales (one constant, not in the messages)", () => {
