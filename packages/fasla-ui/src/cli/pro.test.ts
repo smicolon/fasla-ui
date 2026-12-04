@@ -22,6 +22,14 @@ describe("Fasla Pro names", () => {
     }
   })
 
+  it("needs no name for the private agent guide: it is asked for in the Pro namespace, and the bare name stays the free guide's", () => {
+    // `add` sends every explicit Pro-namespace name to the private side's registry without asking this list
+    // (commands/add.ts), and the private side's own test installs the private guide that way. A bare "agent-guide" is the
+    // free guide, so listing it here would send that name to the private side (or print the Pro notice) instead.
+    expect(isProName("agent-guide")).toBe(false)
+    expect(isProName("agent-guide-pro")).toBe(false)
+  })
+
   it("lists in free-blocks.json exactly the registry's blocks", () => {
     const items: { name: string; type: string }[] = JSON.parse(readFileSync(REGISTRY, "utf8")).items
     const list = JSON.parse(readFileSync(resolve(dirname(REGISTRY), "free-blocks.json"), "utf8")).items
