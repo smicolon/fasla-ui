@@ -15,6 +15,7 @@ import { installComponentPackages, writeCnHelper } from "./init.js"
 import { aliasRootOrExit, repairIfNeededOrExit, safeOrExit } from "./shared.js"
 import { isFaslaFile } from "../marker.js"
 import { isProName, proNotice } from "../pro.js"
+import { FREE_NAMESPACE, PRO_NAMESPACE, RegistryConfigError, fetchFromSource, fileTargetPath, namespacedDependency, parseRef, resolveSource, type RegistrySource } from "../registries.js"
 
 /**
  * `add`: copies registry components, and what they import, into the project,
@@ -95,25 +96,49 @@ export function addCommand() {
         components = selected
       }
 
-      // Validate components exist
-      const validComponents = components.filter((c) =>
-        registry.items.some((item) => item.name === c)
-      )
-
-      const notInRegistry = components.filter(
-        (c) => !registry.items.some((item) => item.name === c)
-      )
+      // Which registry each name is asked from. A free name is its bare name,
+      // as ever; a Pro item is "@fasla-pro/<name>", so the two registries can
+      // each have an item of the same name. A bare name the free registry
+      // doesn't have goes to @fasla-pro only when components.json has that
+      // entry and the name is a Pro one; otherwise it gets the Pro notice.
+      const freeNames = new Set(registry.items.map((item) => item.name))
+      const hasProEntry = Boolean((config.registries as Record<string, unknown> | undefined)?.[PRO_NAMESPACE])
+      const validComponents: string[] = []
+      const notInRegistry: string[] = []
+      const otherNamespaces: string[] = []
+      for (const arg of components) {
+        const ref = parseRef(arg)
+        let id: string | undefined
+        if (!ref || (ref.namespace !== undefined && ref.namespace !== FREE_NAMESPACE && ref.namespace !== PRO_NAMESPACE)) {
+          otherNamespaces.push(arg)
+          continue
+        }
+        if (ref.namespace === PRO_NAMESPACE) id = `${PRO_NAMESPACE}/${ref.name}`
+        else if (freeNames.has(ref.name)) id = ref.name
+        else if (ref.namespace === undefined && hasProEntry && isProName(ref.name)) id = `${PRO_NAMESPACE}/${ref.name}`
+        if (id === undefined) notInRegistry.push(ref.namespace === FREE_NAMESPACE ? ref.name : arg)
+        else if (!validComponents.includes(id)) validComponents.push(id)
+      }
       // Names the registry does not have but Fasla Pro does get a notice, not an error.
       const proComponents = notInRegistry.filter(isProName)
-      const invalidComponents = notInRegistry.filter((c) => !isProName(c))
+      const invalidComponents = [...notInRegistry.filter((c) => !isProName(c)), ...otherNamespaces]
+
+      if (otherNamespaces.length > 0) {
+        console.log(
+          chalk.yellow(
+            `${otherNamespaces.join(", ")}: this command installs from @fasla and @fasla-pro. For another registry, use: npx shadcn@latest add ${otherNamespaces.join(" ")}`
+          )
+        )
+      }
 
       if (proComponents.length > 0) {
         console.log(chalk.cyan(proNotice(proComponents)))
       }
 
-      if (invalidComponents.length > 0) {
+      const unknown = invalidComponents.filter((c) => !otherNamespaces.includes(c))
+      if (unknown.length > 0) {
         console.log(
-          chalk.yellow(`Unknown components: ${invalidComponents.join(", ")}`)
+          chalk.yellow(`Unknown components: ${unknown.join(", ")}`)
         )
       }
 
@@ -122,6 +147,21 @@ export function addCommand() {
         if (invalidComponents.length === 0 && proComponents.length > 0) process.exit(0)
         console.log(chalk.red("No valid components to add."))
         process.exit(1)
+      }
+
+      // The Pro entry is read, and its ${VARS} expanded, before anything is asked
+      // or fetched, so a missing token or a plain-http address stops the run
+      // with nothing written. Free-only runs never read it.
+      let proSource: RegistrySource | undefined
+      if (validComponents.some((id) => id.startsWith(`${PRO_NAMESPACE}/`))) {
+        try {
+          proSource = await resolveSource(config, PRO_NAMESPACE, cwd)
+        } catch (error) {
+          if (!(error instanceof RegistryConfigError)) throw error
+          console.log(chalk.red(`Error: ${error.message}`))
+          console.log("Nothing was written.")
+          process.exit(1)
+        }
       }
 
       // Confirm
@@ -178,10 +218,24 @@ export function addCommand() {
       // old host, where older registries pointed.
       const known = new Set(registry.items.map((item) => item.name))
       const bases = [REGISTRY_URL, DEFAULT_REGISTRY_URL, LEGACY_REGISTRY_URL]
-      const nameOf = (dep: string) => registryItemName(dep, known, bases)
+      // A dependency is a free item (by URL, as the registries write it, or as
+      // @fasla/<name>) or a Pro one (@fasla-pro/<name>, or a URL under the Pro
+      // registry): Pro items may need free ones, never the other way round.
+      const nameOf = (dep: string) => {
+        const free = registryItemName(dep, known, bases)
+        if (free) return free
+        const id = namespacedDependency(dep, proSource)
+        return id !== undefined && (id.startsWith("@") || known.has(id)) ? id : undefined
+      }
+      const fetchItem = async (id: string): Promise<RegistryItem> => {
+        if (!id.startsWith("@")) return fetchComponent(id)
+        const item = await fetchFromSource(proSource!, id.slice(PRO_NAMESPACE.length + 1))
+        // Named by its id from here on, so it can't be mistaken for a free item of the same name.
+        return { ...item, name: id }
+      }
       let resolved
       try {
-        resolved = await resolveWithDependencies(validComponents, nameOf, fetchComponent)
+        resolved = await resolveWithDependencies(validComponents, nameOf, fetchItem)
       } catch (error) {
         addSpinner.fail("Failed to resolve components")
         console.error(chalk.red((error as Error).message))
@@ -196,6 +250,8 @@ export function addCommand() {
       // theme items: any other URL the index doesn't list is a dependency this
       // registry can't resolve, and is reported as one.
       const themeItemOf = (dep: string) => {
+        const ref = dep.startsWith("@") ? parseRef(dep) : undefined
+        if (ref?.namespace === FREE_NAMESPACE) return THEME_ITEMS.includes(ref.name) ? ref.name : undefined
         const name = ownItemName(dep, bases)
         return name !== undefined && THEME_ITEMS.includes(name) ? name : undefined
       }
@@ -207,12 +263,29 @@ export function addCommand() {
 
       // Where each registry component lands, for rewriting imports between them.
       const targetDirOf = (name: string) => {
-        const item = registry.items.find((i) => i.name === name)
+        const item = registry.items.find((i) => i.name === name) ?? resolved.items.find((i) => i.name === name)
         return item ? getTargetDirectory(item.type, baseDir) : undefined
       }
 
+      // A registry:file goes where its own target says: ~/x at the project
+      // root. Everything else lands in its type's folder, as it always has.
+      const isRootFile = (file: RegistryFile, component: RegistryItem) => file.type === "registry:file" || component.type === "registry:file"
       const targetPathOf = (file: RegistryFile, component: RegistryItem) =>
-        path.join(getFileDirectory(file, component.type, baseDir), path.basename(file.target || file.path))
+        isRootFile(file, component)
+          ? path.join(cwd, fileTargetPath(file.target, component.name))
+          : path.join(getFileDirectory(file, component.type, baseDir), path.basename(file.target || file.path))
+
+      // Every target is worked out, and refused if it leaves the project or is
+      // missing, before anything is written.
+      try {
+        for (const component of resolved.items) for (const file of component.files ?? []) targetPathOf(file, component)
+      } catch (error) {
+        if (!(error instanceof RegistryConfigError)) throw error
+        addSpinner.stop()
+        console.log(chalk.red(`Error: ${error.message}`))
+        console.log("Nothing was written.")
+        process.exit(1)
+      }
 
       // Check every destination before writing any, so a path that leads out of
       // the project, or a destination that is itself a symlink, stops the whole
@@ -274,6 +347,8 @@ export function addCommand() {
       // `add dialog` after `add button` finds button.tsx there, as it should.
       const present = new Set<string>()
       const keptTargets = new Set(kept.map((k) => path.join(cwd, k.file)))
+      // The files each item wrote, for the ones whose summary is a list of files.
+      const writtenFiles = new Map<string, string[]>()
       // Why each component wrote nothing, as it happened, so the summary names
       // the real cause: a file already there, a registry entry with no files
       // or no content, or an error.
@@ -311,19 +386,21 @@ export function addCommand() {
             const filename = path.basename(targetPath)
             await fs.ensureDir(targetDir)
 
-            // Transform the content - fix imports
+            // Transform the content - fix imports. A registry:file is written as it is.
             let content = file.content
-            // Replace relative imports to utils with the configured path
-            const utilsPath = config.aliases?.utils || "@/lib/utils"
-            content = content.replace(
-              /from ["']\.\.\/.*?lib\/utils["']/g,
-              `from "${utilsPath}"`
-            )
-            content = content.replace(
-              /from ["']@\/lib\/utils["']/g,
-              `from "${utilsPath}"`
-            )
-            content = rewriteComponentImports(content, targetDir, targetDirOf)
+            if (!isRootFile(file, component)) {
+              // Replace relative imports to utils with the configured path
+              const utilsPath = config.aliases?.utils || "@/lib/utils"
+              content = content.replace(
+                /from ["']\.\.\/.*?lib\/utils["']/g,
+                `from "${utilsPath}"`
+              )
+              content = content.replace(
+                /from ["']@\/lib\/utils["']/g,
+                `from "${utilsPath}"`
+              )
+              content = rewriteComponentImports(content, targetDir, targetDirOf)
+            }
 
             // Whether the file may be written is decided as it is written, so
             // one created after the check above is skipped, not truncated.
@@ -331,7 +408,10 @@ export function addCommand() {
               overwrite: Boolean(options.overwrite) || replace.has(targetPath),
               writtenBy,
             })
-            if (outcome.result === "written") added.add(componentName)
+            if (outcome.result === "written") {
+              added.add(componentName)
+              writtenFiles.set(componentName, [...(writtenFiles.get(componentName) ?? []), path.relative(cwd, targetPath)])
+            }
             else if (outcome.result === "exists") {
               if (!validComponents.includes(componentName) && !keptTargets.has(targetPath)) {
                 present.add(componentName)
@@ -373,10 +453,18 @@ export function addCommand() {
         }
       }
 
-      // Show import examples, for what was added.
-      const importable = validComponents.filter((name) => added.has(name))
+      // Show import examples, for what was added. Pro items and registry:file
+      // items have no import line to show: they are listed with their files.
+      const isFileList = (name: string) => name.startsWith("@") || registry.items.find((i) => i.name === name)?.type === "registry:file"
+      const importable = validComponents.filter((name) => added.has(name) && !isFileList(name))
+      // Every item that wrote files and has no import line, the ones pulled in as dependencies too.
+      const listed = resolved.items.map((item) => item.name).filter((name) => added.has(name) && isFileList(name))
+      if (importable.length + listed.length > 0) console.log(chalk.green(`\n${notAdded.length === 0 ? "Components added successfully!" : "Added:"}`))
+      if (listed.length > 0) {
+        console.log("\nFiles written:")
+        for (const name of listed) console.log(`  ${name}: ${(writtenFiles.get(name) ?? []).join(", ")}`)
+      }
       if (importable.length > 0) {
-        console.log(chalk.green(`\n${notAdded.length === 0 ? "Components added successfully!" : "Added:"}`))
         console.log("\nImport them in your code:")
         for (const componentName of importable) {
           const item = registry.items.find((i) => i.name === componentName)
@@ -417,11 +505,17 @@ export function addCommand() {
       // install` in a pnpm project fails, and in a bun or yarn one leaves a
       // second lockfile. A failed install keeps the files written and ends the
       // run with an error.
+      // Items that are only registry:files (a guide, a rules file) import
+      // nothing, so they don't bring clsx and tailwind-merge along.
+      const hasCode = resolved.items.some((item) => item.files?.some((file) => !isRootFile(file, item)))
       const { tailwindMajor } = await detectProjectStyle(cwd, aliasRoot.root)
-      const installed = await installComponentPackages(cwd, pm, [...allDependencies], {
-        enabled: options.install !== false,
-        tailwindMajor,
-      })
+      const installed =
+        hasCode || allDependencies.size > 0
+          ? await installComponentPackages(cwd, pm, [...allDependencies], {
+              enabled: options.install !== false,
+              tailwindMajor,
+            })
+          : true
       if (!installed || !themed) process.exit(1)
     })
 }
