@@ -65,7 +65,9 @@
     "dist",
     "tailwind-preset.ts",
     "registry",
-    "registry.json"
+    "registry.json",
+    "NOTICE",
+    "LICENSE"
   ],
   "bin": {
     "fasla-ui": "dist/cli/index.js"
@@ -76,7 +78,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "prepack": "node scripts/pack-notice.mjs copy",
+    "postpack": "node scripts/pack-notice.mjs remove"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.1.0",

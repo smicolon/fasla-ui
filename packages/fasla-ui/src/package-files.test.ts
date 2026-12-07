@@ -26,6 +26,32 @@ function filesUnder(dir: string): string[] {
 }
 
 describe("the npm package", () => {
+  it("ships the repository's NOTICE and LICENSE, copied in at pack time so there is only one of each", () => {
+    expect(packed).toContain("NOTICE")
+    expect(packed).toContain("LICENSE")
+    expect(pkg.files).toEqual(expect.arrayContaining(["NOTICE", "LICENSE"]))
+    expect(pkg.scripts.prepack).toBe("node scripts/pack-notice.mjs copy")
+    expect(pkg.scripts.postpack).toBe("node scripts/pack-notice.mjs remove")
+    // Packing leaves no second copy in the package folder to drift.
+    for (const name of ["NOTICE", "LICENSE"]) expect(existsSync(path.join(PKG, name))).toBe(false)
+    try {
+      execFileSync("node", ["scripts/pack-notice.mjs", "copy"], { cwd: PKG })
+      for (const name of ["NOTICE", "LICENSE"]) {
+        expect(readFileSync(path.join(PKG, name), "utf8")).toBe(readFileSync(path.resolve(PKG, "../..", name), "utf8"))
+      }
+    } finally {
+      execFileSync("node", ["scripts/pack-notice.mjs", "remove"], { cwd: PKG })
+    }
+    for (const name of ["NOTICE", "LICENSE"]) expect(existsSync(path.join(PKG, name))).toBe(false)
+  })
+
+  it("has a NOTICE that keeps the names and logos out of the MIT License, Arabic name included", () => {
+    const notice = readFileSync(path.resolve(PKG, "../../NOTICE"), "utf8")
+    expect(notice).toContain("Fasla, فاصلة and Smicolon names, logos and brand marks")
+    expect(notice).toContain("They are not licensed as a product name")
+    expect(notice).toContain("the MIT License covers the code only")
+  })
+
   it("has no test files", () => {
     expect(packed.filter((file) => /\.test\.tsx?$/.test(file))).toEqual([])
     // They are still in the repository, where the tests run.
