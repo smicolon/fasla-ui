@@ -4,10 +4,10 @@ Copyright (c) 2025-2026 Smicolon GmbH
 The source code in this repository is licensed under the MIT License (see
 LICENSE). The Fasla and Smicolon names, logos and brand marks, the landing
 film, the Fasla Pro preview pictures, and the Wall of Love customer marks
-are not; see below. This file
-lists the fonts, icons, brand marks and images the repository uses or
-contains, and where each comes from. Third-party npm packages are listed
-with their own licences in each package.json and in bun.lock.
+are not; see below. This file lists the fonts, icons, brand marks and
+images the repository uses or contains, and where each comes from.
+Third-party npm packages are listed with their own licences in each
+package.json and in bun.lock.
 
 FONTS
 
@@ -47,13 +47,16 @@ ICONS
 
 BRAND MARKS
 
-  Fasla and Smicolon names, logos and brand marks
+  Fasla, فاصلة and Smicolon names, logos and brand marks
     apps/docs/public/brand/*, packages/fasla-ui/registry/ui/fasla-logo/,
     favicon.ico, smicolon-icon.png, Logo-dark.svg, Logo-light.svg, and the
-    Fasla and Smicolon names wherever they appear.
-    All rights reserved by Smicolon GmbH. They are NOT licensed under the MIT
-    License: the MIT License covers the code, not the names, logos or brand
-    marks, and does not permit using them to identify another product.
+    names Fasla, فاصلة and Smicolon wherever they appear.
+    "Fasla", "فاصلة" and "Smicolon", and the logos and brand marks above, are
+    the property of Smicolon GmbH. All rights reserved. They are NOT licensed
+    under the MIT License: the MIT License covers the code only, not the
+    names, logos or brand marks. They are not licensed as a product name: you
+    may not use them as the name of your own product, package, company or
+    domain, or in a way that suggests Smicolon GmbH made or endorses it.
 
 PHOTOS
 

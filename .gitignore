@@ -59,3 +59,7 @@ node_modules
 # Per-session dev-server launcher for the Browser pane. Ports and which apps
 # you run are a local choice, and each worktree wants its own.
 .claude/launch.json
+
+# Copied in at pack time from the root files (packages/fasla-ui/scripts/pack-notice.mjs)
+packages/fasla-ui/NOTICE
+packages/fasla-ui/LICENSE
