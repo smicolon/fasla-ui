@@ -1,0 +1,489 @@
+{
+  "family": "About",
+  "unitNote": "Rows with a range give a minimum and a maximum in words and in characters; \"up to\" rows are ceilings. They are comfortable ranges measured from the built layouts, not hard caps. A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The English figures are for English text only; Arabic does not run to the same lengths in every slot (shorter story paragraph, long statement and value description; longer button label and photo caption), so the Arabic column carries its own ranges.",
+  "breakpointNames": {
+    "640": "Tablet",
+    "1024": "Desktop"
+  },
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow (small label above the heading)",
+      "required": "optional",
+      "unit": "characters",
+      "props": [],
+      "en": {
+        "min": 5,
+        "max": 24,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "Wraps to a second line and pushes the heading down."
+      },
+      "ar": {
+        "min": 5,
+        "max": 25,
+        "words": [
+          1,
+          5
+        ],
+        "ifLonger": "Wraps to a second line and pushes the heading down."
+      },
+      "appliedByName": {
+        "props": [
+          "since",
+          "hiring"
+        ]
+      }
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "heading"
+      ],
+      "en": {
+        "min": 5,
+        "max": 64,
+        "words": [
+          1,
+          14
+        ],
+        "ifLonger": "Wraps to more lines and pushes everything below it down."
+      },
+      "ar": {
+        "min": 5,
+        "max": 64,
+        "words": [
+          1,
+          11
+        ],
+        "ifLonger": "Wraps to more lines and pushes everything below it down."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "displayStatement",
+      "label": "Display statement (the large sentence in statement-led layouts)",
+      "required": "required",
+      "unit": "characters",
+      "propsByType": {
+        "about-mission-statement-hero": [
+          "headline"
+        ]
+      },
+      "en": {
+        "min": 35,
+        "max": 104,
+        "words": [
+          7,
+          20
+        ],
+        "ifLonger": "Adds a line at display size. Cut words rather than shrink the type."
+      },
+      "ar": {
+        "min": 31,
+        "max": 104,
+        "words": [
+          5,
+          19
+        ],
+        "ifLonger": "Adds a line at display size. Cut words rather than shrink the type."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "supportingParagraph",
+      "label": "Supporting paragraph",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "description"
+      ],
+      "en": {
+        "min": 45,
+        "max": 248,
+        "words": [
+          8,
+          42
+        ],
+        "ifLonger": "Wraps and pushes the content group further down."
+      },
+      "ar": {
+        "min": 43,
+        "max": 203,
+        "words": [
+          8,
+          33
+        ],
+        "ifLonger": "Wraps and pushes the content group further down."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "buttonLabel",
+      "label": "Button label",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "primaryAction.label",
+        "secondaryAction.label"
+      ],
+      "en": {
+        "min": 8,
+        "max": 18,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "The button grows and pushes its neighbour along the row."
+      },
+      "ar": {
+        "min": 6,
+        "max": 20,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "The button grows and pushes its neighbour along the row."
+      }
+    },
+    {
+      "id": "tagOrValueLabel",
+      "label": "Tag or value label",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "capabilities",
+        "values[].label"
+      ],
+      "en": {
+        "min": 4,
+        "max": 22,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "A tag grows past its row. Shorten it to the key word."
+      },
+      "ar": {
+        "min": 5,
+        "max": 19,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "A tag grows past its row. Shorten it to the key word."
+      },
+      "appliedByName": {
+        "props": [
+          "socials[].label"
+        ]
+      }
+    },
+    {
+      "id": "valueOrRowDescription",
+      "label": "Value or row description",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "values[].statement",
+        "cards[].description"
+      ],
+      "en": {
+        "min": 45,
+        "max": 183,
+        "words": [
+          7,
+          34
+        ],
+        "ifLonger": "Wraps to more lines and pushes the next row down."
+      },
+      "ar": {
+        "min": 32,
+        "max": 165,
+        "words": [
+          5,
+          29
+        ],
+        "ifLonger": "Wraps to more lines and pushes the next row down."
+      },
+      "appliedByName": {
+        "props": [
+          "cards[].title"
+        ]
+      }
+    },
+    {
+      "id": "figure",
+      "label": "Figure (the number)",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "metrics[].value"
+      ],
+      "en": {
+        "max": 7,
+        "ifLonger": "A longer figure pushes its label down. Round it, for example 8.2k+."
+      },
+      "ar": {
+        "max": 7,
+        "ifLonger": "A longer figure pushes its label down. Round it, for example 8.2k+."
+      }
+    },
+    {
+      "id": "figureLabel",
+      "label": "Figure label",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "metrics[].label"
+      ],
+      "en": {
+        "words": [
+          1,
+          6
+        ],
+        "max": 31,
+        "ifLonger": "A longer figure pushes its label down. Round the figure, shorten the label."
+      },
+      "ar": {
+        "words": [
+          1,
+          5
+        ],
+        "max": 30,
+        "ifLonger": "A longer figure pushes its label down. Round the figure, shorten the label."
+      }
+    },
+    {
+      "id": "photoCount",
+      "label": "Number of photographs",
+      "required": "required",
+      "unit": "photos",
+      "props": [
+        "photos"
+      ],
+      "en": {
+        "min": 1,
+        "max": 3,
+        "ifLonger": "As built, no more."
+      },
+      "ar": {
+        "min": 1,
+        "max": 3,
+        "ifLonger": "As built, no more."
+      },
+      "byType": {
+        "about-mission-statement-hero": {
+          "en": {
+            "min": 3,
+            "max": 3
+          },
+          "ar": {
+            "min": 3,
+            "max": 3
+          }
+        },
+        "about-approach-stack-cards": {
+          "en": {
+            "min": 1,
+            "max": 1
+          },
+          "ar": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        "about-bento": {
+          "en": {
+            "min": 1,
+            "max": 1
+          },
+          "ar": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        "about-values-spotlight": {
+          "en": {
+            "min": 1,
+            "max": 1
+          },
+          "ar": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "itemCount",
+      "label": "Number of values, rows, tags or figures",
+      "required": "required",
+      "unit": "items",
+      "props": [
+        "values",
+        "metrics"
+      ],
+      "en": {
+        "ifLonger": "As built, no more.",
+        "drawn": 3
+      },
+      "ar": {
+        "ifLonger": "As built, no more.",
+        "drawn": 3
+      },
+      "byType": {
+        "about-bento": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        },
+        "about-values-spotlight": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "cardsItemCount",
+      "label": "Cards (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "cards"
+      ],
+      "propsByType": {
+        "about-approach-stack-cards": [
+          "cards"
+        ]
+      },
+      "en": {
+        "drawn": 3
+      },
+      "ar": {
+        "drawn": 3
+      },
+      "byType": {
+        "about-approach-stack-cards": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "socialsItemCount",
+      "label": "Socials (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "socials"
+      ],
+      "propsByType": {
+        "about-approach-stack-cards": [
+          "socials"
+        ]
+      },
+      "en": {
+        "drawn": 3
+      },
+      "ar": {
+        "drawn": 3
+      },
+      "byType": {
+        "about-approach-stack-cards": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "capabilitiesItemCount",
+      "label": "Capabilities (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "capabilities"
+      ],
+      "propsByType": {
+        "about-bento": [
+          "capabilities"
+        ]
+      },
+      "en": {
+        "drawn": 6
+      },
+      "ar": {
+        "drawn": 6
+      },
+      "byType": {
+        "about-bento": {
+          "en": {
+            "drawn": 6
+          },
+          "ar": {
+            "drawn": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "headlineItemCount",
+      "label": "Headline (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "headline"
+      ],
+      "propsByType": {
+        "about-mission-statement-hero": [
+          "headline"
+        ]
+      },
+      "en": {
+        "drawn": 4
+      },
+      "ar": {
+        "drawn": 4
+      },
+      "byType": {
+        "about-mission-statement-hero": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": []
+}

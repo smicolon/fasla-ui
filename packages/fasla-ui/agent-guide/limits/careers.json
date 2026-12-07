@@ -1,0 +1,464 @@
+{
+  "family": "Careers",
+  "unitNote": "Rows give a minimum and a maximum in words and in characters; the pay row is a ceiling in characters. They are comfortable ranges measured from the built layouts, not hard caps. A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The English figures are for English text only; Arabic does not run to the same lengths in every slot (shorter supporting paragraph, role summary and role description; longer heading, meta item and pay), so the Arabic column carries its own ranges.",
+  "breakpointNames": {
+    "640": "Tablet",
+    "1024": "Desktop"
+  },
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow (small label above the heading)",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "eyebrow"
+      ],
+      "en": {
+        "min": 13,
+        "max": 20,
+        "words": [
+          2,
+          4
+        ],
+        "ifLonger": "Wraps to a second line and pushes the heading down."
+      },
+      "ar": {
+        "min": 10,
+        "max": 20,
+        "words": [
+          2,
+          4
+        ],
+        "ifLonger": "Wraps to a second line and pushes the heading down."
+      }
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "heading"
+      ],
+      "en": {
+        "min": 10,
+        "max": 29,
+        "words": [
+          2,
+          6
+        ],
+        "ifLonger": "Wraps to a second line on Mobile and pushes everything below it down."
+      },
+      "ar": {
+        "min": 15,
+        "max": 33,
+        "words": [
+          2,
+          6
+        ],
+        "ifLonger": "Wraps to a second line on a phone and pushes everything below it down."
+      }
+    },
+    {
+      "id": "supportingParagraph",
+      "label": "Supporting paragraph under the heading",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "description"
+      ],
+      "en": {
+        "min": 63,
+        "max": 186,
+        "words": [
+          12,
+          38
+        ],
+        "ifLonger": "Wraps to more lines and pushes the content down."
+      },
+      "ar": {
+        "min": 50,
+        "max": 149,
+        "words": [
+          8,
+          27
+        ],
+        "ifLonger": "Wraps to more lines and pushes the content down."
+      },
+      "appliedByName": {
+        "props": [
+          "teamLine"
+        ]
+      }
+    },
+    {
+      "id": "roleTitle",
+      "label": "Role title (beside the New badge)",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "roles[].title",
+        "others[].title"
+      ],
+      "en": {
+        "min": 12,
+        "max": 27,
+        "words": [
+          2,
+          4
+        ],
+        "ifLonger": "Past 27 characters the New badge is pushed out of its row in the hairline list on Tablet and Mobile. Shorten the title or drop the badge."
+      },
+      "ar": {
+        "min": 11,
+        "max": 27,
+        "words": [
+          2,
+          4
+        ],
+        "ifLonger": "Past 27 characters the New badge is pushed out of its row in the hairline list on a tablet and a phone. Shorten the title or drop the badge."
+      }
+    },
+    {
+      "id": "roleSummary",
+      "label": "Role summary (one line under the title)",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "roles[].summary"
+      ],
+      "en": {
+        "min": 84,
+        "max": 149,
+        "words": [
+          13,
+          24
+        ],
+        "ifLonger": "Wraps to more lines and makes the row taller."
+      },
+      "ar": {
+        "min": 60,
+        "max": 159,
+        "words": [
+          10,
+          24
+        ],
+        "ifLonger": "Wraps to more lines and makes the row taller."
+      }
+    },
+    {
+      "id": "metaItem",
+      "label": "Meta item (location, department or commitment)",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "roles[].location",
+        "roles[].commitment",
+        "roles[].department"
+      ],
+      "en": {
+        "min": 5,
+        "max": 28,
+        "words": [
+          1,
+          5
+        ],
+        "ifLonger": "Wraps to a second line and makes the row taller."
+      },
+      "ar": {
+        "min": 3,
+        "max": 35,
+        "words": [
+          1,
+          9
+        ],
+        "ifLonger": "Wraps to a second line and makes the row taller."
+      },
+      "appliedByName": {
+        "props": [
+          "factLabels"
+        ]
+      }
+    },
+    {
+      "id": "pay",
+      "label": "Pay (salary or range)",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "roles[].pay",
+        "others[].pay"
+      ],
+      "en": {
+        "max": 32,
+        "ifLonger": "Wraps to two lines and makes the row or tile taller. Write thousands as K."
+      },
+      "ar": {
+        "max": 38,
+        "ifLonger": "Wraps to two lines and makes the row or tile taller. Shorten the figure."
+      },
+      "byType": {
+        "careers-featured-role-spotlight": {
+          "en": {
+            "max": 14
+          },
+          "ar": {
+            "max": 19
+          }
+        },
+        "careers-open-roles-hairline-list": {
+          "en": {
+            "max": 32
+          },
+          "ar": {
+            "max": 38
+          }
+        }
+      }
+    },
+    {
+      "id": "buttonLabel",
+      "label": "Button label",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "viewRole",
+        "apply",
+        "share",
+        "seeRoles"
+      ],
+      "en": {
+        "min": 4,
+        "max": 24,
+        "words": [
+          1,
+          5
+        ],
+        "ifLonger": "The button grows wider and narrows the text beside it."
+      },
+      "ar": {
+        "min": 3,
+        "max": 25,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "The button grows wider and narrows the text beside it."
+      }
+    },
+    {
+      "id": "badgeLabel",
+      "label": "Badge label",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "newLabel"
+      ],
+      "en": {
+        "min": 3,
+        "max": 16,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "The badge grows wider and takes room from the title beside it."
+      },
+      "ar": {
+        "min": 4,
+        "max": 13,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "The badge grows wider and takes room from the title beside it."
+      }
+    },
+    {
+      "id": "chipLabel",
+      "label": "Chip label (filter or interest)",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "allRoles"
+      ],
+      "en": {
+        "min": 6,
+        "max": 15,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "The chip grows wider and the row of chips wraps to a second line."
+      },
+      "ar": {
+        "min": 6,
+        "max": 19,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "The chip grows wider and the row of chips wraps to a second line."
+      }
+    },
+    {
+      "id": "benefitTitle",
+      "label": "Benefit tile title",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "perks[].title"
+      ],
+      "en": {
+        "min": 13,
+        "max": 29,
+        "words": [
+          2,
+          5
+        ],
+        "ifLonger": "Wraps to more lines."
+      },
+      "ar": {
+        "min": 16,
+        "max": 33,
+        "words": [
+          3,
+          7
+        ],
+        "ifLonger": "Wraps to more lines."
+      }
+    },
+    {
+      "id": "benefitDescription",
+      "label": "Benefit tile description",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "perks[].description"
+      ],
+      "en": {
+        "min": 65,
+        "max": 98,
+        "words": [
+          10,
+          20
+        ],
+        "ifLonger": "Wraps to more lines."
+      },
+      "ar": {
+        "min": 50,
+        "max": 102,
+        "words": [
+          10,
+          22
+        ],
+        "ifLonger": "Wraps to more lines."
+      }
+    },
+    {
+      "id": "roleCount",
+      "label": "Number of roles shown",
+      "required": "required",
+      "unit": "roles",
+      "props": [
+        "roles",
+        "others"
+      ],
+      "en": {
+        "ifLonger": "As built, no more.",
+        "drawn": 2,
+        "drawnMax": 6
+      },
+      "ar": {
+        "ifLonger": "As built, no more.",
+        "drawn": 2,
+        "drawnMax": 6
+      },
+      "byType": {
+        "careers-featured-role-spotlight": {
+          "en": {
+            "drawn": 2
+          },
+          "ar": {
+            "drawn": 2
+          }
+        },
+        "careers-open-roles-hairline-list": {
+          "en": {
+            "drawn": 6
+          },
+          "ar": {
+            "drawn": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "factLabelsItemCount",
+      "label": "Fact labels (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "factLabels"
+      ],
+      "propsByType": {
+        "careers-featured-role-spotlight": [
+          "factLabels"
+        ]
+      },
+      "en": {
+        "min": 4,
+        "max": 4
+      },
+      "ar": {
+        "min": 4,
+        "max": 4
+      },
+      "byType": {
+        "careers-featured-role-spotlight": {
+          "en": {
+            "min": 4,
+            "max": 4
+          },
+          "ar": {
+            "min": 4,
+            "max": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "perksItemCount",
+      "label": "Perks (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "perks"
+      ],
+      "propsByType": {
+        "careers-perks-benefits": [
+          "perks"
+        ]
+      },
+      "en": {
+        "drawn": 6
+      },
+      "ar": {
+        "drawn": 6
+      },
+      "byType": {
+        "careers-perks-benefits": {
+          "en": {
+            "drawn": 6
+          },
+          "ar": {
+            "drawn": 6
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": []
+}

@@ -128,6 +128,21 @@ export default async function InstallationPage({
         </div>
       </div>
 
+      {/* The free agent guide: step 3 of the landing page's agent prompt, with the full URL: the @fasla name works only after our init wrote the registry entry, and the page is read by projects that never ran it. */}
+      <div className="space-y-4">
+        <h2 id="agent-guide" className="scroll-mt-24 text-2xl font-semibold">
+          {i("guideTitle")}
+        </h2>
+        <p className="text-muted-foreground">{i.rich("guideBody", rich)}</p>
+        <pre
+          dir="ltr"
+          tabIndex={0}
+          className="overflow-x-auto whitespace-pre rounded-lg bg-terminal p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fasla-red"
+        >
+          <code className="font-mono text-sm text-green-400">{"npx shadcn@latest add https://fasla.smicolon.com/r/agent-guide.json --yes"}</code>
+        </pre>
+      </div>
+
       <div className="space-y-4">
         <h2 className="text-2xl font-semibold">{i("themeTitle")}</h2>
         <p className="text-muted-foreground">{i.rich("themeBody", rich)}</p>

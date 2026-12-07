@@ -16,14 +16,19 @@
  *      `<Family>…` component that no free file declares;
  *   3. no tracked text file carries the premium marker or a Figma link;
  *   4. with --built, the built registry in apps/docs/public/r and the npm
- *      tarball hold only free items (run it after `bun run build`).
+ *      tarball hold only free items (run it after `bun run build`);
+ *   5. the free agent guide (packages/fasla-ui/agent-guide) names no private side:
+ *      no private path, no Pro registry and no token, and every relative link
+ *      in it resolves inside it (--guide runs this section alone).
  *
- *   node scripts/check-free-only.mjs [--built]
+ *   node scripts/check-free-only.mjs [--built | --guide]
  */
 import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { brokenLinks } from "./check-guide-links.mjs"
+import { guideItemProblems, guideNeedles, isGuideItem, GUIDE_ITEM } from "./free-guide-item.mjs"
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const PKG = path.join(ROOT, "packages/fasla-ui")
@@ -33,9 +38,52 @@ const failures = []
 const fail = (message) => failures.push(message)
 const ok = (message) => console.log(`ok    ${message}`)
 
+// ── 5. The free agent guide ─────────────────────────────────────────────────
+// Always searched: the strings that name the private side. They are written in parts, so this file does not name what it
+// forbids. The names of the Pro blocks cannot be listed here without naming them; the build that writes the guide
+// searches for them before it writes a file.
+const GUIDE = path.join(PKG, "agent-guide")
+function* guideFiles(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) yield* guideFiles(full)
+    else yield full
+  }
+}
+if (existsSync(GUIDE)) {
+  const FIXED = guideNeedles()
+  const hits = []
+  let files = 0
+  for (const file of guideFiles(GUIDE)) {
+    files += 1
+    const text = readFileSync(file, "utf8")
+    const rel = path.relative(GUIDE, file)
+    text.split("\n").forEach((line, i) => {
+      for (const needle of FIXED) if (line.includes(needle)) hits.push(`${rel}:${i + 1}: ${needle}`)
+    })
+  }
+  if (hits.length) fail(`the free guide names the private side (${hits.length}): ${hits.slice(0, 8).join("; ")}`)
+  else ok(`the free guide's ${files} files name no private path, Pro registry or token`)
+  const broken = brokenLinks(GUIDE)
+  if (broken.length) fail(`the free guide has ${broken.length} link(s) that do not resolve inside it: ${broken.slice(0, 5).map((b) => `${b.file}:${b.line} ${b.target}`).join("; ")}`)
+  else ok("every relative link in the free guide resolves inside it")
+} else fail("packages/fasla-ui/agent-guide is missing: the free guide is part of the package")
+
+if (process.argv.includes("--guide")) {
+  if (failures.length) {
+    for (const message of failures) console.error(`FAIL  ${message}`)
+    process.exit(1)
+  }
+  console.log("The free guide check passed.")
+  process.exit(0)
+}
+
 // ── 1. The registry ─────────────────────────────────────────────────────────
 const registry = JSON.parse(readFileSync(path.join(PKG, "registry.json"), "utf8"))
-const items = registry.items
+// The free agent guide may be listed beside the components: it is held to its own rule (free-guide-item.mjs) and left out of the counts below.
+const guideListed = registry.items.filter(isGuideItem)
+for (const item of guideListed) for (const problem of guideItemProblems(item, { fileExists: (file) => existsSync(path.join(PKG, file)) })) fail(problem)
+const items = registry.items.filter((item) => !isGuideItem(item))
 // The free blocks: the list is the decision, registry.json must match it exactly.
 const FREE_BLOCKS = JSON.parse(readFileSync(path.join(PKG, "free-blocks.json"), "utf8")).items
 const freeBlockNames = new Set(FREE_BLOCKS)
@@ -197,6 +245,15 @@ if (process.argv.includes("--built")) {
     const notFree = builtBlocks.filter((file) => !freeBlockNames.has(file.replace(/\.json$/, "")))
     if (notFree.length || builtBlocks.length !== FREE_BLOCKS.length) fail(`the built registry has ${builtBlocks.length} block items, not the ${FREE_BLOCKS.length} free ones; not free: ${notFree.slice(0, 5).join(", ")}`)
     else ok(`the built registry has exactly the ${builtBlocks.length} free blocks`)
+  }
+  const builtGuide = path.join(out, `${GUIDE_ITEM}.json`)
+  if (!existsSync(builtGuide)) fail(`the built registry has no ${GUIDE_ITEM}.json`)
+  else {
+    const problems = guideItemProblems(JSON.parse(readFileSync(builtGuide, "utf8")))
+    for (const problem of problems) fail(problem)
+    if (!problems.length) ok(`the built ${GUIDE_ITEM} item: every target is under ~/agent-guide/, no text of the private side`)
+    const indexed = JSON.parse(readFileSync(path.join(out, "index.json"), "utf8")).items.some((item) => item.name === GUIDE_ITEM)
+    if (indexed) fail(`${GUIDE_ITEM} is in the built index: it is published beside the components, not listed`)
   }
   const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--silent"], { cwd: PKG, encoding: "utf8" }))[0].files.map((file) => file.path)
   const proFiles = packed.filter((file) => /registry\/templates\//.test(file) || (/registry\/blocks\//.test(file) && !isFreeBlockFile(`packages/fasla-ui/${file}`)))

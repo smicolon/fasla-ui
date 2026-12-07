@@ -364,6 +364,8 @@
       "cliFlagNoInstall": "<code>--no-install</code> prints the install commands instead of running them.",
       "cliFlagsExample": "For example:",
       "cliFlagsEnd": "When it finishes, <code>init</code> lists each file it created or changed and the command to run next. <code>add</code> also needs <code>--yes</code> when there is no terminal.",
+      "guideTitle": "Agent guide",
+      "guideBody": "Install the free guide so your coding agent knows how to place and fill Fasla blocks and atoms. It adds an <code>agent-guide</code> folder at the project root. The agent reads <code>agent-guide/AGENTS.md</code> before it adds, changes or fills any Fasla component, and carries on without it if the command fails.",
       "themeTitle": "Theme",
       "themeBody": "Components take every colour from your theme. <code>init</code> asks which of two layers you want and installs it. The shadcn CLI commands below install a layer too, or switch a project to the other one later. Both give you the base layer.",
       "themeSetupFirst": "The shadcn commands need a project that is already set up, with a <code>components.json</code>. In a new project, run <code>npx @smicolon/fasla-ui@latest init</code> first, or <code>npx shadcn@latest init</code>. Run in a project without one, the shadcn CLI sets the project up itself, and the colours of the preset it picks replace Fasla’s.",

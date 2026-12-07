@@ -1,0 +1,105 @@
+{
+  "family": "Logo Cloud",
+  "unitNote": "Every row gives a minimum and a maximum in words and in characters; the number of marks is a range. They are comfortable ranges measured from the built variants, not hard caps. A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The English figures are for English text only; Arabic does not run to the same lengths (a longer heading and a shorter supporting sentence), so the Arabic column carries its own ranges.",
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "heading",
+      "label": "Heading",
+      "required": "required (in all 2 layouts)",
+      "unit": "characters",
+      "props": [
+        "heading"
+      ],
+      "en": {
+        "min": 4,
+        "max": 64,
+        "words": [
+          1,
+          11
+        ],
+        "ifLonger": "Wraps to a second line. Past that, trim it."
+      },
+      "ar": {
+        "min": 7,
+        "max": 68,
+        "words": [
+          1,
+          9
+        ],
+        "ifLonger": "Wraps to a second line. Past that, trim it."
+      },
+      "appliedByName": {
+        "props": [
+          "caption"
+        ]
+      }
+    },
+    {
+      "id": "supportingSentence",
+      "label": "Supporting sentence",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "description"
+      ],
+      "en": {
+        "min": 45,
+        "max": 200,
+        "words": [
+          6,
+          27
+        ],
+        "ifLonger": "Wraps freely. Long is allowed, but it competes with the marks below it."
+      },
+      "ar": {
+        "min": 37,
+        "max": 148,
+        "words": [
+          7,
+          20
+        ],
+        "ifLonger": "Wraps freely. Long is allowed, but it competes with the marks below it."
+      }
+    },
+    {
+      "id": "markCount",
+      "label": "Number of marks",
+      "required": "required",
+      "unit": "marks",
+      "props": [
+        "logos"
+      ],
+      "en": {
+        "ifLonger": "Split it into two blocks.",
+        "drawn": 6,
+        "drawnMax": 8
+      },
+      "ar": {
+        "ifLonger": "Split it into two blocks.",
+        "drawn": 6,
+        "drawnMax": 8
+      },
+      "byType": {
+        "logo-cloud-centered-caption-row": {
+          "en": {
+            "drawn": 6
+          },
+          "ar": {
+            "drawn": 6
+          }
+        },
+        "logo-cloud-heading-grid": {
+          "en": {
+            "drawn": 8
+          },
+          "ar": {
+            "drawn": 8
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": []
+}

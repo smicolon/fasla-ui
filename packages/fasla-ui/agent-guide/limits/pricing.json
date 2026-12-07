@@ -1,0 +1,378 @@
+{
+  "family": "Pricing",
+  "unitNote": "Every limit is a maximum in characters, with a words range beside it where one is given (the Price row has no words range). 'measured' is the range the shipped layouts actually use. A limit is not enforced in code. Every row holds one range. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The English figures cover the English variants only; Arabic runs longer in some slots and shorter in others, so the Arabic column carries its own measurements.",
+  "breakpointNames": {
+    "640": "Tablet",
+    "1024": "Desktop"
+  },
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "heading",
+      "label": "Heading",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "heading"
+      ],
+      "en": {
+        "max": 48,
+        "words": [
+          3,
+          8
+        ],
+        "measured": [
+          13,
+          38
+        ],
+        "ifLonger": "It wraps and pushes the plans down, which costs most on Mobile, where the heading already takes two lines. Keep the promise and move the detail into the paragraph."
+      },
+      "ar": {
+        "max": 55,
+        "words": [
+          2,
+          9
+        ],
+        "measured": [
+          8,
+          44
+        ],
+        "ifLonger": "It wraps and pushes the plans down, which costs most on Mobile, where the heading already takes two lines. Keep the promise and move the detail into the paragraph."
+      }
+    },
+    {
+      "id": "description",
+      "label": "Supporting paragraph",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "description"
+      ],
+      "en": {
+        "max": 138,
+        "words": [
+          7,
+          22
+        ],
+        "measured": [
+          32,
+          110
+        ],
+        "ifLonger": "Past 138 it takes an extra line at every breakpoint and pushes the plans further down. Cut it to one sentence about billing or what every plan includes."
+      },
+      "ar": {
+        "max": 130,
+        "words": [
+          5,
+          24
+        ],
+        "measured": [
+          24,
+          104
+        ],
+        "ifLonger": "Past 130 it takes an extra line at every breakpoint and pushes the plans further down. Cut it to one sentence about billing or what every plan includes."
+      }
+    },
+    {
+      "id": "planName",
+      "label": "Plan name (repeats)",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "plans[].name"
+      ],
+      "en": {
+        "max": 13,
+        "words": [
+          1,
+          2
+        ],
+        "measured": [
+          4,
+          10
+        ],
+        "ifLonger": "The name shares its row with the recommendation badge, so a longer one pushes the badge onto a second line. Use one word."
+      },
+      "ar": {
+        "max": 10,
+        "words": [
+          1,
+          2
+        ],
+        "measured": [
+          5,
+          8
+        ],
+        "ifLonger": "The name shares its row with the recommendation badge, so a longer one pushes the badge onto a second line. Use one word."
+      }
+    },
+    {
+      "id": "planDescription",
+      "label": "Plan description (repeats)",
+      "required": "in its only layout",
+      "unit": "characters",
+      "props": [
+        "plans[].description"
+      ],
+      "en": {
+        "max": 104,
+        "words": [
+          4,
+          15
+        ],
+        "measured": [
+          29,
+          83
+        ],
+        "ifLonger": "Cards in a row grow to the tallest description, so one long line puts every price below it out of line. Keep it to who the plan is for."
+      },
+      "ar": {
+        "max": 90,
+        "words": [
+          3,
+          16
+        ],
+        "measured": [
+          26,
+          72
+        ],
+        "ifLonger": "Cards in a row grow to the tallest description, so one long line puts every price below it out of line. Keep it to who the plan is for."
+      }
+    },
+    {
+      "id": "price",
+      "label": "Price (repeats)",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "plans[].price"
+      ],
+      "en": {
+        "max": 6,
+        "measured": [
+          2,
+          3
+        ],
+        "ifLonger": "A four-digit price fits Pricing Tiers. Drop the cents."
+      },
+      "ar": {
+        "max": 6,
+        "measured": [
+          2,
+          3
+        ],
+        "ifLonger": "A four-digit price fits Pricing Tiers. Drop the decimals."
+      },
+      "exceptTypes": []
+    },
+    {
+      "id": "billingNote",
+      "label": "Billing note",
+      "required": "in its only layout",
+      "unit": "characters",
+      "props": [
+        "plans[].note"
+      ],
+      "en": {
+        "max": 45,
+        "words": [
+          2,
+          6
+        ],
+        "measured": [
+          14,
+          36
+        ],
+        "ifLonger": "It sits under the price in small type and wraps past 45, which makes neighbouring cards uneven. Say only how and how often the plan is billed."
+      },
+      "ar": {
+        "max": 33,
+        "words": [
+          4,
+          7
+        ],
+        "measured": [
+          17,
+          26
+        ],
+        "ifLonger": "It sits under the price in small type and wraps past 33, which makes neighbouring cards uneven. Say only how and how often the plan is billed."
+      }
+    },
+    {
+      "id": "featureLine",
+      "label": "Feature line (repeats)",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "plans[].features"
+      ],
+      "en": {
+        "max": 35,
+        "words": [
+          1,
+          6
+        ],
+        "measured": [
+          7,
+          28
+        ],
+        "ifLonger": "The free layout draws 5 lines per plan. Each line sits beside a check; past 35 it wraps and the lists in neighbouring cards stop lining up. Lead with the noun: 50 GB file storage."
+      },
+      "ar": {
+        "max": 36,
+        "words": [
+          1,
+          6
+        ],
+        "measured": [
+          5,
+          29
+        ],
+        "ifLonger": "The free layout draws 5 lines per plan. Each line sits beside a check; past 36 it wraps and the lists in neighbouring cards stop lining up. Lead with the noun."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "featureLineCount",
+      "label": "Feature lines per plan",
+      "required": "required",
+      "unit": "lines",
+      "props": [
+        "plans[].features"
+      ],
+      "en": {
+        "ifLonger": "The free layout draws 5 lines per plan, and the code caps none.",
+        "drawn": 5
+      },
+      "ar": {
+        "ifLonger": "The free layout draws 5 lines per plan, and the code caps none.",
+        "drawn": 5
+      },
+      "byType": {
+        "pricing-tiers": {
+          "en": {
+            "drawn": 5
+          },
+          "ar": {
+            "drawn": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "buttonLabel",
+      "label": "Button label",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "plans[].action.label"
+      ],
+      "en": {
+        "max": 25,
+        "words": [
+          1,
+          4
+        ],
+        "measured": [
+          5,
+          20
+        ],
+        "ifLonger": "The label does not wrap, so on Mobile a longer one runs out of room in the card-width button. Lead with the verb and cut the rest."
+      },
+      "ar": {
+        "max": 29,
+        "words": [
+          1,
+          4
+        ],
+        "measured": [
+          5,
+          23
+        ],
+        "ifLonger": "The label does not wrap, so on Mobile a longer one runs out of room in the card-width button. Lead with the verb and cut the rest."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "badgeLabel",
+      "label": "Badge label",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "plans[].badge"
+      ],
+      "en": {
+        "max": 21,
+        "words": [
+          1,
+          4
+        ],
+        "measured": [
+          7,
+          17
+        ],
+        "ifLonger": "A badge stays on one line, so a longer one crowds the plan name or the toggle beside it. Keep it to a short status: Most popular, Save 17%."
+      },
+      "ar": {
+        "max": 26,
+        "words": [
+          1,
+          5
+        ],
+        "measured": [
+          7,
+          21
+        ],
+        "ifLonger": "A badge stays on one line, so a longer one crowds the plan name or the toggle beside it. Keep it to a short status."
+      },
+      "appliedByName": {
+        "props": [
+          "saving",
+          "eyebrow"
+        ]
+      }
+    },
+    {
+      "id": "plansItemCount",
+      "label": "Plans (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "plans"
+      ],
+      "propsByType": {
+        "pricing-tiers": [
+          "plans"
+        ]
+      },
+      "en": {
+        "drawn": 3
+      },
+      "ar": {
+        "drawn": 3
+      },
+      "byType": {
+        "pricing-tiers": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "note": "The optional Eyebrow has no limit row of its own. In Pricing Tiers it takes the Badge label limit by name."
+    }
+  ]
+}

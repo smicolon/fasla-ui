@@ -1,0 +1,255 @@
+{
+  "family": "How it Works",
+  "unitNote": "Rows with a range give a minimum and a maximum in words and in characters; they are comfortable ranges measured from the built layouts, not hard caps. A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The English figures are for English text only; Arabic does not run to the same lengths (shorter intro, step description and heading maximum; longer step title), so the Arabic column carries its own ranges.",
+  "breakpointNames": {
+    "640": "Tablet",
+    "1024": "Desktop"
+  },
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow (small label above the heading)",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "eyebrow"
+      ],
+      "en": {
+        "min": 8,
+        "max": 26,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "Leave it out. It is optional and the heading moves up."
+      },
+      "ar": {
+        "min": 8,
+        "max": 26,
+        "words": [
+          2,
+          4
+        ],
+        "ifLonger": "Leave it out. It is optional and the heading moves up."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "heading"
+      ],
+      "en": {
+        "min": 11,
+        "max": 56,
+        "ifLonger": "Wraps onto a second line and pushes the steps down. Keep it to two lines."
+      },
+      "ar": {
+        "min": 8,
+        "max": 52,
+        "words": [
+          1,
+          11
+        ],
+        "ifLonger": "Wraps onto a second line and pushes the steps down. Keep it to two lines."
+      },
+      "byType": {
+        "how-it-works-center-spine-timeline": {
+          "en": {
+            "max": 56
+          }
+        },
+        "how-it-works-numbered-photo-steps": {
+          "en": {
+            "max": 56
+          }
+        },
+        "how-it-works-overlay-numeral-cards": {
+          "en": {
+            "max": 52
+          }
+        },
+        "how-it-works-photo-rail-progress": {
+          "en": {
+            "max": 46
+          }
+        }
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "intro",
+      "label": "Intro",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "description"
+      ],
+      "en": {
+        "min": 58,
+        "max": 170,
+        "words": [
+          10,
+          32
+        ],
+        "ifLonger": "Wraps. Long is allowed, but it pushes the steps further down."
+      },
+      "ar": {
+        "min": 45,
+        "max": 150,
+        "words": [
+          8,
+          28
+        ],
+        "ifLonger": "Wraps. Long is allowed, but it pushes the steps further down."
+      }
+    },
+    {
+      "id": "stepTitle",
+      "label": "Step title",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "steps[].title",
+        "cards[].title"
+      ],
+      "en": {
+        "min": 5,
+        "max": 30,
+        "words": [
+          1,
+          5
+        ],
+        "ifLonger": "Wraps to a second line. Shorten it: titles exist to be scanned."
+      },
+      "ar": {
+        "min": 5,
+        "max": 40,
+        "words": [
+          1,
+          6
+        ],
+        "ifLonger": "Wraps to a second line. Shorten it: titles exist to be scanned."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "stepDescription",
+      "label": "Step description",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "steps[].description",
+        "cards[].description",
+        "steps[].body"
+      ],
+      "en": {
+        "min": 19,
+        "max": 120,
+        "ifLonger": "Wraps freely."
+      },
+      "ar": {
+        "min": 18,
+        "max": 140,
+        "words": [
+          3,
+          20
+        ],
+        "ifLonger": "Wraps freely."
+      },
+      "byType": {
+        "how-it-works-center-spine-timeline": {
+          "en": {
+            "max": 120
+          }
+        },
+        "how-it-works-numbered-photo-steps": {
+          "en": {
+            "max": 110
+          }
+        },
+        "how-it-works-overlay-numeral-cards": {
+          "en": {
+            "max": 28
+          }
+        },
+        "how-it-works-photo-rail-progress": {
+          "en": {
+            "max": 56
+          }
+        }
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "stepCount",
+      "label": "Number of steps",
+      "required": "required",
+      "unit": "steps",
+      "props": [
+        "steps",
+        "cards"
+      ],
+      "en": {
+        "min": 2,
+        "max": 6,
+        "ifLonger": "Switch to a layout built for your count; do not add or delete cards by hand."
+      },
+      "ar": {
+        "min": 2,
+        "max": 6,
+        "ifLonger": "Switch to a layout built for your count; do not add or delete cards by hand."
+      },
+      "byType": {
+        "how-it-works-center-spine-timeline": {
+          "en": {
+            "min": 2,
+            "max": 6
+          },
+          "ar": {
+            "min": 2,
+            "max": 6
+          }
+        },
+        "how-it-works-numbered-photo-steps": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        },
+        "how-it-works-overlay-numeral-cards": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        },
+        "how-it-works-photo-rail-progress": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": []
+}

@@ -1,0 +1,272 @@
+{
+  "family": "Navbar",
+  "unitNote": "Every limit is a maximum in characters, with a words range where one is given (the Length cell holds words and characters together). 'Links per bar' and 'Categories' count links and categories, not characters. There is no minimum in characters. A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The Arabic numbers are measured on the Arabic Desktop variants; the English figures are English-only.",
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "linkLabel",
+      "label": "Link label (repeats)",
+      "required": "in some layouts",
+      "unit": "characters",
+      "props": [
+        "links[].label"
+      ],
+      "en": {
+        "max": 10,
+        "words": [
+          1,
+          2
+        ],
+        "ifLonger": "Links collapse into the menu sooner. Shorten the label."
+      },
+      "ar": {
+        "max": 10,
+        "words": [
+          1,
+          2
+        ],
+        "ifLonger": "Links collapse into the menu sooner. Shorten the text."
+      },
+      "appliedByName": {
+        "props": [
+          "links[].items[].label"
+        ]
+      }
+    },
+    {
+      "id": "linksPerBar",
+      "label": "Links per bar",
+      "required": "in some layouts",
+      "unit": "links",
+      "props": [
+        "links"
+      ],
+      "en": {
+        "min": 3,
+        "max": 4,
+        "ifLonger": "A fifth link crowds the Tablet row in layouts with a button. Group extras under a dropdown, as With Dropdown does."
+      },
+      "ar": {
+        "min": 3,
+        "max": 4,
+        "ifLonger": "Tablet fits five Arabic links; the sixth crowds the row in layouts with a button. Group extras under a dropdown, as With Dropdown does."
+      }
+    },
+    {
+      "id": "categoryLabel",
+      "label": "Category label (repeats)",
+      "required": "E-commerce only",
+      "unit": "characters",
+      "props": [
+        "categories[].label"
+      ],
+      "en": {
+        "max": 17,
+        "words": [
+          1,
+          2
+        ],
+        "ifLonger": "The Desktop category row has about 90px to spare. Drop a category rather than lengthen one."
+      },
+      "ar": {
+        "max": 15,
+        "words": [
+          1,
+          2
+        ],
+        "ifLonger": "The Desktop category row has about 120px to spare. Drop a category rather than lengthen one."
+      }
+    },
+    {
+      "id": "categoryCount",
+      "label": "Categories",
+      "required": "E-commerce only",
+      "unit": "categories",
+      "props": [
+        "categories"
+      ],
+      "en": {
+        "min": 8,
+        "max": 8,
+        "ifLonger": "The row is drawn for eight categories with eight glyphs. Drop a category rather than lengthen one."
+      },
+      "ar": {
+        "min": 8,
+        "max": 8,
+        "ifLonger": "The row is drawn for eight categories with eight glyphs. Drop a category rather than lengthen one."
+      }
+    },
+    {
+      "id": "buttonLabel",
+      "label": "Button label",
+      "required": "8 layouts",
+      "unit": "characters",
+      "props": [
+        "ctaLabel"
+      ],
+      "en": {
+        "max": 13,
+        "words": [
+          1,
+          2
+        ],
+        "ifLonger": "On Mobile the button moves into the Sheet in layouts where it now just fits."
+      },
+      "ar": {
+        "max": 12,
+        "words": [
+          1,
+          2
+        ],
+        "ifLonger": "On Mobile the button moves into the Sheet in layouts where it now just fits."
+      },
+      "appliedByName": {
+        "props": [
+          "logInLabel",
+          "signUpLabel"
+        ]
+      }
+    },
+    {
+      "id": "accountName",
+      "label": "Account name",
+      "required": "Multiple Icon only",
+      "unit": "characters",
+      "propsByType": {
+        "navbar-multiple-icon": [
+          "accountName"
+        ]
+      },
+      "props": [],
+      "en": {
+        "max": 16,
+        "words": [
+          2,
+          2
+        ],
+        "ifLonger": "Use the first name only. Mobile shows the avatar alone."
+      },
+      "ar": {
+        "max": 14,
+        "words": [
+          2,
+          2
+        ],
+        "ifLonger": "Use the first name only. Mobile shows the avatar alone."
+      }
+    },
+    {
+      "id": "contactEmail",
+      "label": "Contact email",
+      "required": "Extended at Top only",
+      "unit": "characters",
+      "props": [
+        "email"
+      ],
+      "en": {
+        "max": 20,
+        "ifLonger": "On Mobile it runs into the social icons. Use a shorter address. One address."
+      },
+      "ar": {
+        "max": 20,
+        "ifLonger": "On Mobile it runs into the social icons. Use a shorter address. One address."
+      }
+    },
+    {
+      "id": "searchPlaceholder",
+      "label": "Search placeholder",
+      "required": "3 layouts",
+      "unit": "characters",
+      "en": {
+        "max": 24,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "It is cut off at Tablet, where the input is 288 wide."
+      },
+      "ar": {
+        "max": 24,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "It is cut off at Tablet, where the input is 288 wide."
+      },
+      "propsByType": {
+        "navbar-with-search-input": [
+          "labels.searchPlaceholder"
+        ],
+        "navbar-with-submenu": [
+          "labels.searchPlaceholder"
+        ],
+        "navbar-e-commerce": [
+          "labels.searchPlaceholder"
+        ]
+      },
+      "props": []
+    },
+    {
+      "id": "socialsItemCount",
+      "label": "Socials (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "socials"
+      ],
+      "propsByType": {
+        "navbar-extended-at-top": [
+          "socials"
+        ]
+      },
+      "en": {
+        "drawn": 4
+      },
+      "ar": {
+        "drawn": 4
+      },
+      "byType": {
+        "navbar-extended-at-top": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "accountItemsItemCount",
+      "label": "Account items (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "accountItems"
+      ],
+      "propsByType": {
+        "navbar-multiple-icon": [
+          "accountItems"
+        ]
+      },
+      "en": {
+        "drawn": 3
+      },
+      "ar": {
+        "drawn": 3
+      },
+      "byType": {
+        "navbar-multiple-icon": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": []
+}

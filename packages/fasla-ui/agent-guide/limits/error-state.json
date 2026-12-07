@@ -1,0 +1,176 @@
+{
+  "family": "Error State",
+  "unitNote": "Every row is a ceiling: a maximum in characters, with a maximum in words beside it (\"up to N words\"); the error code is three characters. They are house limits, not hard constraints: the block renders more text and only gets taller. A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The English figures cover the English variants only; Arabic does not run to the same lengths in every slot (shorter body and row description, longer eyebrow, button label, row title and placeholder), so the Arabic column carries its own ceilings.",
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow or status pill",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "eyebrow"
+      ],
+      "en": {
+        "wordsMax": 4,
+        "max": 26,
+        "ifLonger": "It wraps to a second line and pushes the heading down. Shorten it rather than let it wrap."
+      },
+      "ar": {
+        "wordsMax": 5,
+        "max": 29,
+        "ifLonger": "It wraps to a second line and pushes the heading down. Shorten it rather than let it wrap."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "errorCode",
+      "label": "Error code",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "code"
+      ],
+      "en": {
+        "max": 3,
+        "ifLonger": "Anything longer stops reading as a status code: put it in the heading instead."
+      },
+      "ar": {
+        "max": 3,
+        "ifLonger": "Anything longer stops reading as a status code: put it in the heading instead."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "heading"
+      ],
+      "en": {
+        "wordsMax": 11,
+        "max": 58,
+        "ifLonger": "It runs to a third line at Mobile and the block grows taller. Cut it, or accept the height."
+      },
+      "ar": {
+        "wordsMax": 11,
+        "max": 60,
+        "ifLonger": "It reaches a third line at Mobile and the block grows taller. Cut it, or accept the height."
+      }
+    },
+    {
+      "id": "body",
+      "label": "Body",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "description"
+      ],
+      "en": {
+        "wordsMax": 32,
+        "max": 170,
+        "ifLonger": "It keeps wrapping and the block gets tall. Move the detail behind a help-centre link."
+      },
+      "ar": {
+        "wordsMax": 28,
+        "max": 150,
+        "ifLonger": "It keeps wrapping and the block gets tall. Move the detail to a help-centre link."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "buttonLabel",
+      "label": "Button label",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "primaryAction.label",
+        "secondaryAction.label",
+        "retryLabel"
+      ],
+      "en": {
+        "wordsMax": 3,
+        "max": 28,
+        "ifLonger": "The pair stops fitting on one row at Tablet. Shorten to a verb plus a noun."
+      },
+      "ar": {
+        "wordsMax": 5,
+        "max": 28,
+        "ifLonger": "The two buttons stop fitting on one row at Tablet. Shorten to a verb and an object."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "placeholder",
+      "label": "Input placeholder",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "placeholder"
+      ],
+      "en": {
+        "wordsMax": 3,
+        "max": 25,
+        "ifLonger": "It truncates rather than wraps, so the end of the hint is lost."
+      },
+      "ar": {
+        "wordsMax": 4,
+        "max": 28,
+        "ifLonger": "It is cut off rather than wrapped, so the end of the hint is lost."
+      }
+    },
+    {
+      "id": "linksItemCount",
+      "label": "Links (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "links"
+      ],
+      "propsByType": {
+        "error-state-light-editorial": [
+          "links"
+        ],
+        "error-state-search-recovery": [
+          "links"
+        ]
+      },
+      "en": {
+        "drawn": 5
+      },
+      "ar": {
+        "drawn": 5
+      },
+      "byType": {
+        "error-state-light-editorial": {
+          "en": {
+            "drawn": 5
+          },
+          "ar": {
+            "drawn": 5
+          }
+        },
+        "error-state-search-recovery": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": []
+}

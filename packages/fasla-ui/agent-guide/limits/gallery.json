@@ -1,0 +1,304 @@
+{
+  "family": "Gallery",
+  "unitNote": "Every limit is a range with a lower and an upper end: 'min' to 'max' characters, and a words range beside it (the 'Number of photographs' row counts photos, by layout). They are comfortable ranges, not hard caps, and a limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The English figures are for English text only; Arabic does not run to the same lengths, so the Arabic column carries its own ranges.",
+  "breakpointNames": {
+    "640": "Tablet",
+    "1024": "Desktop"
+  },
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "eyebrow"
+      ],
+      "en": {
+        "min": 4,
+        "max": 22,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "Leave it out. It is optional and the heading moves up."
+      },
+      "ar": {
+        "min": 4,
+        "max": 24,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "Leave it out. It is optional and the heading moves up."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "heading"
+      ],
+      "en": {
+        "min": 14,
+        "max": 60,
+        "words": [
+          2,
+          8
+        ],
+        "ifLonger": "Wraps to a second line, then pushes the photographs down."
+      },
+      "ar": {
+        "min": 10,
+        "max": 54,
+        "words": [
+          2,
+          7
+        ],
+        "ifLonger": "Wraps to a second line, then pushes the photographs down."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "description",
+      "label": "Supporting line",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "description"
+      ],
+      "en": {
+        "min": 50,
+        "max": 160,
+        "words": [
+          8,
+          26
+        ],
+        "ifLonger": "Wraps. Long is allowed, but it delays the photographs."
+      },
+      "ar": {
+        "min": 40,
+        "max": 115,
+        "words": [
+          6,
+          18
+        ],
+        "ifLonger": "Wraps. Long is allowed, but it delays the photographs."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "cardCaption",
+      "label": "Card caption",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "items[].title"
+      ],
+      "en": {
+        "min": 6,
+        "max": 40,
+        "words": [
+          1,
+          6
+        ],
+        "ifLonger": "Trims after one line. Shorten it: a caption is a label, not a sentence."
+      },
+      "ar": {
+        "min": 8,
+        "max": 38,
+        "words": [
+          2,
+          7
+        ],
+        "ifLonger": "Trims after one line. Shorten it: a caption is a label, not a sentence."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "captionMeta",
+      "label": "Caption meta (date, count or place)",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "items[].meta"
+      ],
+      "en": {
+        "min": 6,
+        "max": 28,
+        "words": [
+          2,
+          5
+        ],
+        "ifLonger": "Drops to a second line and breaks the caption row's alignment."
+      },
+      "ar": {
+        "min": 6,
+        "max": 34,
+        "words": [
+          1,
+          7
+        ],
+        "ifLonger": "Drops to a second line and breaks the caption row's alignment."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "actionLabel",
+      "label": "Action label",
+      "required": "optional",
+      "unit": "characters",
+      "props": [],
+      "en": {
+        "min": 4,
+        "max": 24,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "The button grows and steals width from the heading."
+      },
+      "ar": {
+        "min": 3,
+        "max": 36,
+        "words": [
+          1,
+          5
+        ],
+        "ifLonger": "The button grows and steals width from the heading."
+      },
+      "appliedByName": {
+        "props": [
+          "followAction.label"
+        ]
+      }
+    },
+    {
+      "id": "photoCount",
+      "label": "Number of photographs",
+      "required": "required",
+      "unit": "photos",
+      "props": [
+        "photos"
+      ],
+      "en": {
+        "ifLonger": "Match the layout instead of forcing the count.",
+        "drawn": 6,
+        "drawnMax": 8
+      },
+      "ar": {
+        "ifLonger": "Match the layout instead of forcing the count.",
+        "drawn": 6,
+        "drawnMax": 8
+      },
+      "byType": {
+        "gallery-culture-photo-grid": {
+          "en": {
+            "drawn": 6
+          },
+          "ar": {
+            "drawn": 6
+          }
+        },
+        "gallery-filter-tabs-grid": {
+          "en": {
+            "drawn": 8
+          },
+          "ar": {
+            "drawn": 8
+          }
+        },
+        "gallery-social-feed-strip": {
+          "en": {
+            "drawn": 6
+          },
+          "ar": {
+            "drawn": 6
+          }
+        }
+      },
+      "appliedByName": {
+        "props": [
+          "items",
+          "posts"
+        ]
+      }
+    },
+    {
+      "id": "categoriesItemCount",
+      "label": "Categories (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "categories"
+      ],
+      "propsByType": {
+        "gallery-filter-tabs-grid": [
+          "categories"
+        ]
+      },
+      "en": {
+        "drawn": 4
+      },
+      "ar": {
+        "drawn": 4
+      },
+      "byType": {
+        "gallery-filter-tabs-grid": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "statsItemCount",
+      "label": "Stats (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "stats"
+      ],
+      "propsByType": {
+        "gallery-social-feed-strip": [
+          "stats"
+        ]
+      },
+      "en": {
+        "drawn": 2
+      },
+      "ar": {
+        "drawn": 2
+      },
+      "byType": {
+        "gallery-social-feed-strip": {
+          "en": {
+            "drawn": 2
+          },
+          "ar": {
+            "drawn": 2
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": []
+}

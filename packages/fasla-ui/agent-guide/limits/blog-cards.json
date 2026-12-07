@@ -1,0 +1,323 @@
+{
+  "family": "Blog Cards",
+  "unitNote": "Every row is a words range with a ceiling in characters beside it (\"1–10 words · up to 50 characters\"), measured from the shipped layouts plus about 25% headroom; the date and the read time are ceilings in characters only. A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The English figures cover the English variants only; Arabic runs longer in some slots and shorter in others, so the Arabic column carries its own measurements.",
+  "breakpointNames": {
+    "640": "Tablet",
+    "1024": "Desktop"
+  },
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "sectionTitle",
+      "label": "Section title",
+      "required": "in all 3 layouts",
+      "unit": "characters",
+      "props": [
+        "heading"
+      ],
+      "en": {
+        "max": 50,
+        "words": [
+          1,
+          10
+        ],
+        "ifLonger": "On Mobile it wraps and pushes the posts down. Name the section, not the post."
+      },
+      "ar": {
+        "max": 43,
+        "words": [
+          1,
+          8
+        ],
+        "ifLonger": "On Mobile it wraps and pushes the posts down. Name the section, not the post."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "required": "in all 3 layouts",
+      "unit": "characters",
+      "props": [
+        "eyebrow"
+      ],
+      "en": {
+        "max": 32,
+        "words": [
+          1,
+          6
+        ],
+        "ifLonger": "Past the ceiling it wraps and competes with the section title. Name the section or the moment, not the post."
+      },
+      "ar": {
+        "max": 26,
+        "words": [
+          1,
+          6
+        ],
+        "ifLonger": "Past the ceiling it wraps and competes with the section title. Name the section or the moment, not the post."
+      }
+    },
+    {
+      "id": "sectionDescription",
+      "label": "Section description",
+      "required": "in some layouts",
+      "unit": "characters",
+      "en": {
+        "max": 115,
+        "words": [
+          8,
+          18
+        ],
+        "ifLonger": "It takes an extra line and pushes the posts down. Keep it to one sentence."
+      },
+      "ar": {
+        "max": 94,
+        "words": [
+          7,
+          14
+        ],
+        "ifLonger": "It takes an extra line and pushes the posts down. Keep it to one sentence."
+      },
+      "appliedByName": {
+        "props": [
+          "description"
+        ]
+      }
+    },
+    {
+      "id": "postTitle",
+      "label": "Post title",
+      "required": "required, in all 3 layouts",
+      "unit": "characters",
+      "props": [
+        "posts[].title"
+      ],
+      "en": {
+        "max": 65,
+        "words": [
+          3,
+          11
+        ],
+        "ifLonger": "It wraps and pushes the summary and author line down; cards in a row stay level, so one long title lengthens the row. Lead with the subject."
+      },
+      "ar": {
+        "max": 59,
+        "words": [
+          3,
+          11
+        ],
+        "ifLonger": "It wraps and pushes the summary and author line down; cards in a row stay level, so one long title lengthens the row. Lead with the subject."
+      }
+    },
+    {
+      "id": "postSummary",
+      "label": "Post summary",
+      "required": "in all 3 layouts",
+      "unit": "characters",
+      "props": [
+        "posts[].summary"
+      ],
+      "en": {
+        "max": 160,
+        "words": [
+          10,
+          34
+        ],
+        "ifLonger": "Past the ceiling it takes an extra line at every breakpoint and pushes the author line down."
+      },
+      "ar": {
+        "max": 144,
+        "words": [
+          8,
+          26
+        ],
+        "ifLonger": "Past the ceiling it takes an extra line at every breakpoint and pushes the author line down."
+      }
+    },
+    {
+      "id": "categoryLabel",
+      "label": "Category label",
+      "required": "in all 3 layouts",
+      "unit": "characters",
+      "props": [
+        "posts[].category"
+      ],
+      "en": {
+        "max": 18,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "A Badge grows to fit its label, so a longer one crowds the read time beside it."
+      },
+      "ar": {
+        "max": 19,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "A Badge grows to fit its label, so a longer one crowds the read time beside it."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "authorName",
+      "label": "Author name",
+      "required": "in some layouts",
+      "unit": "characters",
+      "props": [
+        "posts[].author"
+      ],
+      "en": {
+        "words": [
+          2,
+          2
+        ],
+        "max": 16,
+        "ifLonger": "It shares one row with the avatar and the date, so a longer name crowds them. Use the name readers know."
+      },
+      "ar": {
+        "words": [
+          2,
+          2
+        ],
+        "max": 15,
+        "ifLonger": "It shares one row with the avatar and the date, so a longer name crowds them. Use the name readers know."
+      },
+      "appliedByName": {
+        "props": []
+      }
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "required": "in some layouts",
+      "unit": "characters",
+      "props": [
+        "posts[].date"
+      ],
+      "en": {
+        "max": 14,
+        "ifLonger": "The date and the read time share one small line, so a long date pushes the read time off it."
+      },
+      "ar": {
+        "max": 18,
+        "ifLonger": "The date and the read time share one small line, so a long date pushes the read time off it."
+      }
+    },
+    {
+      "id": "readTime",
+      "label": "Read time",
+      "required": "in all 3 layouts",
+      "unit": "characters",
+      "props": [
+        "posts[].readTime"
+      ],
+      "en": {
+        "max": 14,
+        "ifLonger": "The date and the read time share one small line, so a long read time pushes the date off it."
+      },
+      "ar": {
+        "max": 18,
+        "ifLonger": "The date and the read time share one small line, so a long read time pushes the date off it."
+      }
+    },
+    {
+      "id": "buttonLabel",
+      "label": "Button label",
+      "required": "in some layouts",
+      "unit": "characters",
+      "props": [
+        "action.label"
+      ],
+      "en": {
+        "max": 24,
+        "words": [
+          1,
+          5
+        ],
+        "ifLonger": "The label does not wrap, so a longer one widens the button and crowds what sits beside it. Lead with the verb."
+      },
+      "ar": {
+        "max": 25,
+        "words": [
+          1,
+          5
+        ],
+        "ifLonger": "The label does not wrap, so a longer one widens the button and crowds what sits beside it. Lead with the verb."
+      }
+    },
+    {
+      "id": "postsItemCount",
+      "label": "Posts (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "posts"
+      ],
+      "propsByType": {
+        "blog-cards-classic-3-up-grid": [
+          "posts"
+        ],
+        "blog-cards-featured-two-up": [
+          "posts"
+        ],
+        "blog-cards-overlay-photo-trio": [
+          "posts"
+        ]
+      },
+      "en": {
+        "drawn": 3
+      },
+      "ar": {
+        "drawn": 3
+      },
+      "byType": {
+        "blog-cards-classic-3-up-grid": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        },
+        "blog-cards-featured-two-up": {
+          "en": {
+            "min": 1,
+            "drawn": 3
+          },
+          "ar": {
+            "min": 1,
+            "drawn": 3
+          }
+        },
+        "blog-cards-overlay-photo-trio": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": [
+    {
+      "id": "avatarInitials",
+      "label": "Avatar initials",
+      "note": "Two letters in English, one or two in Arabic. No prop holds initials: the Avatar derives them from the author's name."
+    },
+    {
+      "id": "metaLine",
+      "label": "Meta line",
+      "note": "It runs 4 to 14 words and 58 characters (Arabic 4 to 13 and 56), for example 'Design Systems · Aug 18, 2026 · 9 min read'. No Type has one prop for the combined line: category, date and read time are separate props."
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+# Fasla UI block guide
+
+> How an agent places and fills Fasla UI blocks in a project: one file per block Type, with slots, content limits, install command, sub-parts, atoms and breakpoints. Start with AGENTS.md, then rules.md.
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): the router
+- [rules.md](rules.md): the rules an agent follows in the user's project
+- [index.md](index.md): every Type with its install command
+
+## Hero
+
+- [Hero family guide](families/hero.md): when to use the family, how to choose a Type, item counts, composition
+- [Hero Framed Full-Bleed](types/hero-framed-full-bleed.md): One large photo in a rounded frame with the pitch laid over it and a frosted proof card; pass your own photo and faces.
+- [Hero Split Band Headline](types/hero-split-band-headline.md): A split band, part colour and part photo, with an inset photo and a huge word across the split, above a badge, headline and paragraph; pass your own photos.
+- [Hero Framed Studio Card](types/hero-framed-studio-card.md): A framed studio card with a client testimonial, two calls to action, a photo and a strip of client wordmarks; pass your own photos.
+- [Hero Masked Type Reveal](types/hero-masked-type-reveal.md): A huge two-line word with a photo sweeping into its letters, a film-still card with a play link, and one button; pass your own photos.
+- [Hero Video Spotlight](types/hero-video-spotlight.md): A centred headline over a large film card that plays with native controls; pass your own video and poster.
+- [Hero Scramble Decode](types/hero-scramble-decode.md): A dark type-led hero whose headline decodes from scrambled glyphs once in view, beside a still glyph field and decode meter; no photos needed.
+
+## FAQ
+
+- [FAQ family guide](families/faq.md): when to use the family, how to choose a Type, item counts, composition
+- [FAQ Classic Centered](types/faq-classic-centered.md): A centred header over one column of questions that open and close.
+- [FAQ Split Sticky](types/faq-split-sticky.md): An intro with a contact button that stays in view beside the questions on wide screens.
+- [FAQ Grouped Sections](types/faq-grouped-sections.md): Questions in labelled groups, each label beside its questions, with a plus that turns into a cross.
+- [FAQ Newsletter Close](types/faq-newsletter-close.md): Questions before a trial, then a sign-up band for the monthly release note with pending, success and error states.
+- [FAQ Media Split](types/faq-media-split.md): A photo with a caption beside the heading and questions; pass your own photo.
+
+## Footer
+
+- [Footer family guide](families/footer.md): when to use the family, how to choose a Type, item counts, composition
+- [Footer Four-Column Directory](types/footer-four-column-directory.md): The brand block with five social marks beside four link columns, a hairline and the legal bar.
+- [Footer Wide Sitemap Mega](types/footer-wide-sitemap-mega.md): A wide sitemap of up to six link columns with language and region pickers, a status line and the legal bar.
+- [Footer Newsletter Split](types/footer-newsletter-split.md): A newsletter form beside the link grid, with sending, sent, error and invalid states.
+- [Footer Contact-First](types/footer-contact-first.md): A large email link and two offices with photos and addresses, over the legal bar.
+
+## Pricing
+
+- [Pricing family guide](families/pricing.md): when to use the family, how to choose a Type, item counts, composition
+- [Pricing Pricing Tiers](types/pricing-tiers.md): Three plan cards under a Monthly and Yearly toggle that swaps every price, with the recommended plan tinted.
+
+## Authentications
+
+- [Authentications family guide](families/authentications.md): when to use the family, how to choose a Type, item counts, composition
+- [Authentications Centered Card Sign In](types/auth-centered-card-sign-in.md): A sign-in card in the middle of the page, with email and password, remember me, and provider buttons under it.
+- [Authentications Social-First Sign In](types/auth-social-first-sign-in.md): Provider buttons first, then one email field, for a single screen that signs people in or up.
+- [Authentications Minimal Centered Sign In](types/auth-minimal-centered-sign-in.md): A quiet sign-in column with no card: a large heading, two pill fields and one large button.
+- [Authentications Tabbed Sign In / Sign Up](types/auth-tabbed-sign-in-sign-up.md): One card that switches between signing in and creating an account, with provider icon buttons below.
+- [Authentications Forgot Password](types/auth-forgot-password.md): An email field that sends a reset link, with a way back to sign in and two ways to get help.
+- [Authentications Photo Background Sign In](types/auth-photo-background-sign-in.md): A sign-in card over a full-bleed photo; pass your own photo.
+- [Authentications Waitlist Early Access](types/auth-waitlist-early-access.md): A waitlist sign-up beside an art panel, with the queue and what members get on day one.
+
+## Navbar
+
+- [Navbar family guide](families/navbar.md): when to use the family, how to choose a Type, item counts, composition
+- [Navbar Default](types/navbar-default.md): The logo and the links, the current one on a fill. On phones the links move into a Sheet.
+- [Navbar With Dropdown](types/navbar-with-dropdown.md): Default's bar, with a link that opens a menu of its pages.
+- [Navbar With Icon Indicator & Avatar](types/navbar-with-icon-indicator-avatar.md): The logo, a bell with its notification dot, and the account's avatar.
+- [Navbar With Centered Logo](types/navbar-with-centered-logo.md): The logo in the middle, the menu button at the start, search and the avatar at the end.
+- [Navbar With CTA Button](types/navbar-with-cta-button.md): The logo, the links in the middle and a button that stays on phones.
+- [Navbar With Submenu](types/navbar-with-submenu.md): Search and the avatar over a second row of links. On phones the search field takes a row of its own.
+- [Navbar Rounded](types/navbar-rounded.md): The bar as a full-width pill, with a dot under the current link and a button.
+- [Navbar With Search Input](types/navbar-with-search-input.md): The logo, a search field and the avatar. On phones the search field takes a row of its own.
+- [Navbar Multiple Icon](types/navbar-multiple-icon.md): Notifications, messages, search and an account menu beside the logo.
+- [Navbar Multiple Action](types/navbar-multiple-action.md): The links with a line under the current one, and Log in and Sign up buttons.
+- [Navbar Extended at Top](types/navbar-extended-at-top.md): A primary band with the contact email and social links over the bar.
+- [Navbar Small](types/navbar-small.md): A compact card panel hanging from the top of the page, in the middle.
+- [Navbar Rounded Small](types/navbar-rounded-small.md): A compact pill in the middle of the page, with muted links.
+- [Navbar Centered Floating](types/navbar-centered-floating.md): A slim pill in the middle of the page, with a round button.
+- [Navbar Active Action with Border](types/navbar-active-action-with-border.md): Muted links in the middle, a line under the current one, and a Log in button.
+- [Navbar Active Action with Round](types/navbar-active-action-with-round.md): Muted links at the end, a dot under the current one, and a Log in button.
+- [Navbar E-commerce](types/navbar-e-commerce.md): A shop's header: search, home, wishlist, cart and the account, over a row of categories.
+
+## Gallery
+
+- [Gallery family guide](families/gallery.md): when to use the family, how to choose a Type, item counts, composition
+- [Gallery Culture Photo Grid](types/gallery-culture-photo-grid.md): A grid of captioned photos, a title and a date under each, three across on desktop; pass your own photos.
+- [Gallery Filter Tabs + Grid](types/gallery-filter-tabs-grid.md): A portfolio grid of project cards under tabs that filter it by category, with a live result count; pass your own photos.
+- [Gallery Social Feed Strip](types/gallery-social-feed-strip.md): A social profile row (avatar, handle, follower count, Follow) over a strip of six post tiles that show likes and comments on hover; pass your own photos.
+
+## Social Proof
+
+- [Social Proof family guide](families/social-proof.md): when to use the family, how to choose a Type, item counts, composition
+- [Social Proof Classic Trio Grid](types/social-proof-classic-trio-grid.md): Three testimonial cards under a centred header, each with five stars, the quote and its author.
+- [Social Proof Dark Editorial Split](types/social-proof-dark-editorial-split.md): One quote on the inverse band beside a portrait of the author.
+- [Social Proof Spotlight Carousel](types/social-proof-spotlight-carousel.md): One quote at a time with its author, stepped by arrows, dots, the arrow keys and a swipe on phones.
+- [Social Proof Progress Carousel](types/social-proof-progress-carousel.md): One customer story at a time on a card, with arrows, a counter and a progress bar that steps with the reader.
+- [Social Proof Vertical Column Wall](types/social-proof-vertical-column-wall.md): Twelve short quotes in offset columns inside a cropped stage, revealed once as the wall enters the view.
+- [Social Proof App Review Row](types/social-proof-app-review-row.md): App store reviews three to a set, with previous and next arrows that page through further sets.
+
+## Error State
+
+- [Error State family guide](families/error-state.md): when to use the family, how to choose a Type, item counts, composition
+- [Error State Centered Minimal](types/error-state-centered-minimal.md): A centred 404 page: an icon badge, the error code in display type, a heading, a line of help and two ways out.
+- [Error State Search Recovery](types/error-state-search-recovery.md): A centred message over a search field and quick links, so the way out is a search.
+- [Error State Light Editorial](types/error-state-light-editorial.md): A quiet centred page in light weights, with the code as a small label and underlined links in place of buttons.
+- [Error State Layered Badge Centered](types/error-state-layered-badge-centered.md): A centred message under an icon badge resting on two fanned cards, with a retry, a way back and a support line.
+
+## Contact Us
+
+- [Contact Us family guide](families/contact-us.md): when to use the family, how to choose a Type, item counts, composition
+- [Contact Us Classic Centered](types/contact-us-classic-centered.md): A centred header over a bordered card: first and last name, work email, a topic select, the message and a privacy checkbox, with a reply promise beside the Send message button and the email address underneath.
+- [Contact Us Named Owners](types/contact-us-named-owners.md): A directory of named owners with their emails, where to find and call the studio, and a dark form card.
+- [Contact Us Map Split](types/contact-us-map-split.md): A photo slot with a pin card on top, beside the address rows, a Get directions link and an Email the studio link.
+- [Contact Us Ruled Split Form](types/contact-us-ruled-split-form.md): Two columns divided by a vertical rule: the heading, contact rows and social marks beside a form with a message counter.
+
+## Blog Cards
+
+- [Blog Cards family guide](families/blog-cards.md): when to use the family, how to choose a Type, item counts, composition
+- [Blog Cards Classic 3-Up Grid](types/blog-cards-classic-3-up-grid.md): A heading with an action button over three article cards: a cover, a category badge, the read time, a title, a summary and the author.
+- [Blog Cards Featured + Two-Up](types/blog-cards-featured-two-up.md): A heading on a muted band over one large featured article and two smaller ones beside it, each with a cover, a category badge and an author.
+- [Blog Cards Overlay Photo Trio](types/blog-cards-overlay-photo-trio.md): Three tall photo cards with the category, title and summary in white on a dark scrim along the bottom edge.
+
+## Features
+
+- [Features family guide](families/features.md): when to use the family, how to choose a Type, item counts, composition
+- [Features Split Photo + Icon List](types/features-split-photo-icon-list.md): Copy beside a square photo: a heading and a line over three items, each an icon chip, a title and a line.
+- [Features Icon Card Grid](types/features-icon-card-grid.md): A heading and a line over six bordered cards, each with an icon chip, a title and a line, three across on desktop.
+- [Features Media Rail](types/features-media-rail.md): A heading with a note over four tall photo tiles with a title and a line, a sideways rail on mobile.
+
+## How it Works
+
+- [How it Works family guide](families/how-it-works.md): when to use the family, how to choose a Type, item counts, composition
+- [How it Works Numbered Photo Steps](types/how-it-works-numbered-photo-steps.md): A header over four step cards, each a photo with a number badge, a title and a line, four across on Desktop and two by two on Tablet.
+- [How it Works Center Spine Timeline](types/how-it-works-center-spine-timeline.md): Four weeks along a centre spine, copy on one side and a photo on the other, alternating; the spine draws once and each node pops as it reaches it, and on Tablet and Mobile it moves to a rail at the start.
+- [How it Works Overlay Numeral Cards](types/how-it-works-overlay-numeral-cards.md): Four photo cards with a large numeral, a title and a line over a dark scrim that stays the same in Light and Dark.
+- [How it Works Photo Rail + Progress](types/how-it-works-photo-rail-progress.md): A header with arrows over a rail of four photo cards that scrolls and snaps, with a progress bar and a counter that follow the rail.
+
+## About
+
+- [About family guide](families/about.md): when to use the family, how to choose a Type, item counts, composition
+- [About Mission Statement Hero](types/about-mission-statement-hero.md): A centred mission statement whose headline carries three small photo chips between its words, with a supporting line and two buttons.
+- [About Values Spotlight](types/about-values-spotlight.md): A framed photo with plus-tick corners beside a list of three values, one highlighted as it reaches the middle of the screen.
+- [About Approach Stack Cards](types/about-approach-stack-cards.md): Three numbered cards for a company's story, approach and philosophy, beside a tall photo and a rail of social links.
+- [About Bento](types/about-bento.md): A bento of five tiles: a statement with a hiring line, three counting figures, the team's capabilities as tags, a culture photo and a rated testimonial.
+
+## Careers
+
+- [Careers family guide](families/careers.md): when to use the family, how to choose a Type, item counts, composition
+- [Careers Open Roles — Hairline List](types/careers-open-roles-hairline-list.md): Team chips that filter a list of roles ruled by hairlines, each row with its place, pay and a View role button.
+- [Careers Featured Role Spotlight](types/careers-featured-role-spotlight.md): One role given the room: its title, team and summary, four fact tiles, Apply and Share buttons beside a photo, and the team's other roles as linked cards.
+- [Careers Perks & Benefits](types/careers-perks-benefits.md): A photo beside six perks, each a mark, a title and a line, with a note and a See open roles button underneath.
+
+## Team
+
+- [Team family guide](families/team.md): when to use the family, how to choose a Type, item counts, composition
+- [Team Leadership Grid](types/team-leadership-grid.md): Three leadership cards under a heading, each with a portrait, name, role, a short bio and a Read full bio button. Three across on Desktop, two on Tablet with the third alone at half width, stacked on phones.
+- [Team Portrait Wall](types/team-portrait-wall.md): Twelve portraits with a name and role under each: six across on Desktop, four on Tablet, two on phones. They fade in on a diagonal wave; on hover devices, pointing at one dims the rest.
+
+## Logo Cloud
+
+- [Logo Cloud family guide](families/logo-cloud.md): when to use the family, how to choose a Type, item counts, composition
+- [Logo Cloud Centered Caption Row](types/logo-cloud-centered-caption-row.md): A short caption over one row of marks, wrapping to rows of three and then two on smaller screens.
+- [Logo Cloud Heading Grid](types/logo-cloud-heading-grid.md): A centred heading and supporting line over an even grid of marks, four, three or two to a row.
+
+## Templates
+
+- [templates/mahaam.md](templates/mahaam.md): the template, with what to change and what to keep
+
+## Atoms
+
+- [accordion](atoms/accordion.md): Stacked headings that each show or hide a section of content: default, split, outline and table styles, a chevron or plus-and-minus indicator, one or many items open, mirrored for RTL.
+- [alert](atoms/alert.md): A message box for information, success, warnings and errors: outline, solid and soft types, an icon or avatar, a title, a description, an action and a close button, mirrored for RTL.
+- [alert-dialog](atoms/alert-dialog.md): A modal dialog on Base UI that asks the user to confirm or cancel an action: edge or centred layout, a destructive main action, an optional alert icon and a slot for extra content, mirrored for RTL.
+- [avatar](atoms/avatar.md): A user's photo, initials or icon, in three sizes and two radii, with an optional border and presence dot. Falls back from photo to initials to icon on its own.
+- [badge](atoms/badge.md): A compact inline label for status, category or metadata: solid, soft and outline types in six semantic tones, with an optional icon, avatar and close button.
+- [breadcrumb](atoms/breadcrumb.md): A composable trail of links to the current page: chevron or custom separators, optional icons, an ellipsis for collapsed steps, mirrored for RTL.
+- [button](atoms/button.md): A button in five types (solid, soft, outline, ghost, link) and three tones, four sizes and the matching icon-button sizes, two radii, and a loading state.
+- [calendar](atoms/calendar.md): A month calendar on react-day-picker: one day or a range, one to three months, a month and year caption menu, two radii, Arabic months and a Saturday week start in RTL.
+- [card](atoms/card.md): A card component with header, content, and footer sections.
+- [carousel](atoms/carousel.md): A scroll-snap carousel with a dot stepper: one dot per slide, the active one stretched into a pill, in either direction.
+- [checkbox](atoms/checkbox.md): An accessible checkbox for binary selections with controlled state.
+- [combobox](atoms/combobox.md): A searchable combobox with single or multiple selection.
+- [content-carousel](atoms/content-carousel.md): A horizontal card browser with previous and next arrows, showing one, two or three content slots per view.
+- [date-picker](atoms/date-picker.md): A date field on Base UI's Popover: Select's trigger opening a Calendar, for one day or a range, with a label and helper text, four sizes, mirrored for RTL.
+- [dialog](atoms/dialog.md): A modal dialog on Base UI for focused tasks and forms: three widths, a header with an optional back and close button, content that scrolls between a pinned header and footer, and horizontal or stacked actions, mirrored for RTL.
+- [dropdown-menu](atoms/dropdown-menu.md): A menu of actions on Base UI, opened from a button: labels, groups, separators, icons, shortcuts, destructive and disabled items, checkbox items with a check or a switch, radio groups and submenus, mirrored for RTL.
+- [fasla-logo](atoms/fasla-logo.md): The Fasla logo: the English and Arabic lockups and the icon on its own. The lockup follows the page's direction by default; the wordmark follows the theme.
+- [input](atoms/input.md): A text field with a label, helper labels, start and end icons, success and invalid states, four sizes and two radii.
+- [input-number](atoms/input-number.md): A number field with step buttons in five layouts, Input's success, invalid and disabled states, min and max limits, and Western digits in every language, mirrored for RTL.
+- [input-otp](atoms/input-otp.md): A one-time code field on input-otp, with a slot per character in groups, separators or spaced slots. SMS autofill, paste, an invalid state through aria-invalid, Western digits in every language, mirrored for RTL.
+- [pagination](atoms/pagination.md): A composable row of page links built on Button: Previous and Next with a label or icon only, an ellipsis for skipped pages, three variants, two shapes and four sizes, mirrored for RTL.
+- [progress](atoms/progress.md): A determinate progress bar in three sizes, with an optional percentage label, that fills from the inline start and mirrors for RTL.
+- [radio](atoms/radio.md): An accessible radio for choosing one option from a set, with a plain and a bordered layout variant.
+- [select](atoms/select.md): A select field on Base UI: single or multiple choice, chosen values as badges or text, a label, helper labels and a prefix icon, four sizes and two radii, mirrored for RTL.
+- [sheet](atoms/sheet.md): A panel on Base UI that slides in from an edge of the screen: top, bottom, or the logical start and end, which follow the reading direction. A header with a close button, a scrolling body and a footer that stays at the bottom, mirrored for RTL.
+- [sidebar](atoms/sidebar.md): App navigation that collapses to icons: titled groups of items with sub-items, a selected state, notification dots, an optional plan card and a profile footer, with tooltips when collapsed and mirrored for RTL.
+- [skeleton](atoms/skeleton.md): Loading placeholders that replace shadcn's Skeleton: a plain block plus text, avatar, list item and card shapes that stay still under reduced motion.
+- [slider](atoms/slider.md): A slider on Base UI for one value or a range, in three track sizes with a 16px thumb. The thumbs stay inside the track's ends, and the fill and the arrow keys follow the reading direction, mirrored for RTL.
+- [social-icons](atoms/social-icons.md): Brand marks for 32 platforms, from Google and Apple to Slack and Zoom, in their own colours, one quiet muted colour, or the text colour around them. Decorative unless given a title; never mirrored.
+- [status-indicator](atoms/status-indicator.md): A presence dot — online, away, busy or offline — with an accessible name in the page's language, so colour never carries the status alone.
+- [steps](atoms/steps.md): A display-only stepper for multi-step flows: numbered or checked bullets, labels and optional descriptions, done, current and upcoming steps, and tails between them. Horizontal or vertical, square or round, aria-current on the current step, mirrored for RTL.
+- [switch](atoms/switch.md): An accessible switch for on-off settings: solid and outline styles in three sizes, with the track before or after its label.
+- [tabs](atoms/tabs.md): Accessible, keyboard-navigable tabs (also called pills): boxed, bordered and lifted styles in three sizes, with optional icons.
+- [textarea](atoms/textarea.md): A multi-line text field that grows with its text, with a label, helper text, a character counter, and success and invalid states.
+- [tooltip](atoms/tooltip.md): A short hint on hover or keyboard focus: six styles, two radii, an optional arrow, description, icon and avatar, placed on any side and flipped for RTL.

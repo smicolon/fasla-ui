@@ -1,0 +1,377 @@
+{
+  "family": "Authentications",
+  "unitNote": "Every limit is a maximum in characters ('up to N'), with a words range beside it where one is given. There is no minimum in characters. The closing link pair is a limit on the two texts together (the code holds them in two props). A limit is not enforced in code. The Arabic ifLonger texts are English wording of the same advice; the numbers are exact.",
+  "footnote": "The limits are measured from the shipped copy with room to spare: past them the card grows rather than breaks, but stops reading as one glance. The Arabic numbers are Arabic-only.",
+  "arabicDiffersFromEnglish": true,
+  "slots": [
+    {
+      "id": "heading",
+      "label": "Heading",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "heading"
+      ],
+      "en": {
+        "max": 34,
+        "words": [
+          2,
+          5
+        ],
+        "ifLonger": "Wraps to a second line and pushes the card taller. Past 28 characters it takes three lines at Mobile."
+      },
+      "ar": {
+        "max": 34,
+        "words": [
+          2,
+          5
+        ],
+        "ifLonger": "Wraps to a second line and lengthens the card. Past 28 characters it takes three lines on the phone."
+      },
+      "appliedByName": {
+        "props": [
+          "successHeading"
+        ]
+      }
+    },
+    {
+      "id": "description",
+      "label": "Supporting line",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "description"
+      ],
+      "en": {
+        "max": 120,
+        "words": [
+          8,
+          16
+        ],
+        "ifLonger": "Runs to three lines on desktop and four on a phone. Cut it, or move the detail into a field hint."
+      },
+      "ar": {
+        "max": 95,
+        "words": [
+          3,
+          15
+        ],
+        "ifLonger": "Runs to three lines on desktop and four on a phone. Shorten it or move the detail into a field hint."
+      }
+    },
+    {
+      "id": "fieldLabel",
+      "label": "Field label (per field)",
+      "required": "required per field",
+      "unit": "characters",
+      "propsByType": {
+        "auth-centered-card-sign-in": [
+          "emailLabel",
+          "passwordLabel"
+        ],
+        "auth-forgot-password": [
+          "emailLabel"
+        ],
+        "auth-minimal-centered-sign-in": [
+          "emailLabel",
+          "passwordLabel"
+        ],
+        "auth-photo-background-sign-in": [
+          "emailLabel",
+          "passwordLabel"
+        ],
+        "auth-social-first-sign-in": [
+          "emailLabel"
+        ],
+        "auth-tabbed-sign-in-sign-up": [
+          "emailLabel",
+          "passwordLabel",
+          "nameLabel"
+        ],
+        "auth-waitlist-early-access": [
+          "emailLabel",
+          "referralLabel"
+        ]
+      },
+      "props": [],
+      "en": {
+        "max": 24,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "Wraps above its input and breaks the rhythm of the stack."
+      },
+      "ar": {
+        "max": 26,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "Moves to a line above the field and breaks the rhythm of the form."
+      }
+    },
+    {
+      "id": "primaryButton",
+      "label": "Primary button label",
+      "required": "required",
+      "unit": "characters",
+      "props": [
+        "submitLabel"
+      ],
+      "en": {
+        "max": 28,
+        "words": [
+          1,
+          4
+        ],
+        "ifLonger": "Use a single action phrase, such as \"Sign in\" or \"Create account\"."
+      },
+      "ar": {
+        "max": 32,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "Use one verb phrase, such as \"Sign in\" or \"Create account\"."
+      },
+      "appliedByName": {
+        "props": [
+          "signInLabel",
+          "signUpLabel"
+        ]
+      }
+    },
+    {
+      "id": "providerButton",
+      "label": "Provider button label",
+      "required": "optional",
+      "unit": "characters",
+      "props": [
+        "providers[].label"
+      ],
+      "en": {
+        "max": 22,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "Name the provider only. Up to three providers fit one row; beyond that, use two per row or stack them."
+      },
+      "ar": {
+        "max": 26,
+        "words": [
+          1,
+          3
+        ],
+        "ifLonger": "Name the provider only. A row holds three providers; more go on two rows or stack vertically."
+      }
+    },
+    {
+      "id": "closingLink",
+      "label": "Closing link pair (the two together)",
+      "required": "optional",
+      "unit": "characters together",
+      "props": [
+        "footerLink.label"
+      ],
+      "en": {
+        "max": 40,
+        "ifLonger": "The question and the action wrap apart and stop reading as one sentence."
+      },
+      "ar": {
+        "max": 44,
+        "ifLonger": "The question and the action split onto two lines and stop reading as one sentence."
+      },
+      "appliedByName": {
+        "props": [
+          "footerText"
+        ]
+      }
+    },
+    {
+      "id": "providersItemCount",
+      "label": "Providers (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "providers"
+      ],
+      "propsByType": {
+        "auth-centered-card-sign-in": [
+          "providers"
+        ],
+        "auth-photo-background-sign-in": [
+          "providers"
+        ],
+        "auth-social-first-sign-in": [
+          "providers"
+        ],
+        "auth-tabbed-sign-in-sign-up": [
+          "providers"
+        ]
+      },
+      "en": {
+        "drawn": 4
+      },
+      "ar": {
+        "drawn": 4
+      },
+      "byType": {
+        "auth-centered-card-sign-in": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        },
+        "auth-photo-background-sign-in": {
+          "en": {
+            "drawn": 2
+          },
+          "ar": {
+            "drawn": 2
+          }
+        },
+        "auth-social-first-sign-in": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        },
+        "auth-tabbed-sign-in-sign-up": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "helpLinksItemCount",
+      "label": "Help links (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "helpLinks"
+      ],
+      "propsByType": {
+        "auth-forgot-password": [
+          "helpLinks"
+        ]
+      },
+      "en": {
+        "drawn": 2
+      },
+      "ar": {
+        "drawn": 2
+      },
+      "byType": {
+        "auth-forgot-password": {
+          "en": {
+            "drawn": 2
+          },
+          "ar": {
+            "drawn": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "membersItemCount",
+      "label": "Members (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "members"
+      ],
+      "propsByType": {
+        "auth-waitlist-early-access": [
+          "members"
+        ]
+      },
+      "en": {
+        "drawn": 4
+      },
+      "ar": {
+        "drawn": 4
+      },
+      "byType": {
+        "auth-waitlist-early-access": {
+          "en": {
+            "drawn": 4
+          },
+          "ar": {
+            "drawn": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "legalLinksItemCount",
+      "label": "Legal links (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "legalLinks"
+      ],
+      "propsByType": {
+        "auth-social-first-sign-in": [
+          "legalLinks"
+        ]
+      },
+      "en": {
+        "drawn": 2
+      },
+      "ar": {
+        "drawn": 2
+      },
+      "byType": {
+        "auth-social-first-sign-in": {
+          "en": {
+            "drawn": 2
+          },
+          "ar": {
+            "drawn": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "perksItemCount",
+      "label": "Perks (items)",
+      "required": "optional",
+      "unit": "items",
+      "props": [
+        "perks"
+      ],
+      "propsByType": {
+        "auth-waitlist-early-access": [
+          "perks"
+        ]
+      },
+      "en": {
+        "drawn": 3
+      },
+      "ar": {
+        "drawn": 3
+      },
+      "byType": {
+        "auth-waitlist-early-access": {
+          "en": {
+            "drawn": 3
+          },
+          "ar": {
+            "drawn": 3
+          }
+        }
+      }
+    }
+  ],
+  "notCarried": []
+}
