@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { locales, defaultLocale, type Locale } from "@/i18n/routing"
 import { registryCounts } from "@/lib/registry"
-import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
+import { AGENT_GUIDE_PATH, AGENT_GUIDE_PRO_PATH, INSTALL_FREE_PAGE_PATH, PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 import { FREE_BLOCKS_PATH, freeCount } from "@/lib/free-blocks"
 import { FIGMA_FAMILIES, FREE_FAMILY_PAGES, GALLERY_FAMILIES, GALLERY_TEMPLATES, NAVBAR_PATH, familyKey } from "@/lib/pro-gallery"
 
@@ -16,7 +16,7 @@ type CoreRoute = {
   description: string
   h1: string
   /** Arabic title and description, for routes whose page body is Arabic on /ar. */
-  ar?: { title: string; description: string }
+  ar?: { title: string; description: string; h1?: string }
 }
 
 /** Arabic counted noun, matching the plural forms of home.eyebrow in ar.json. */
@@ -66,6 +66,16 @@ type TemplatesRoute = {
   ar: { title: string; description: string; h1: string }
 }
 
+/** A page of the Docs section after Installation. Its body is Arabic on /ar. */
+type DocsRoute = {
+  kind: "docs"
+  path: typeof INSTALL_FREE_PAGE_PATH | typeof PRO_INSTALL_PATH | typeof AGENT_GUIDE_PATH | typeof AGENT_GUIDE_PRO_PATH
+  title: string
+  description: string
+  h1: string
+  ar: { title: string; description: string; h1: string }
+}
+
 /** The Free blocks page. Its body is Arabic on /ar. */
 type FreeRoute = {
   kind: "free"
@@ -89,7 +99,7 @@ type FreeFamilyRoute = {
   ar: { title: string; description: string; h1: string }
 }
 
-export type SeoRoute = CoreRoute | ComponentRoute | BlocksRoute | TemplatesRoute | FreeRoute | FreeFamilyRoute
+export type SeoRoute = CoreRoute | ComponentRoute | DocsRoute | BlocksRoute | TemplatesRoute | FreeRoute | FreeFamilyRoute
 
 /** Every route the site can have; `routes` below is the ones this build publishes. */
 const catalogue = [
@@ -123,11 +133,12 @@ const catalogue = [
     title: "Install Fasla for React and Tailwind CSS",
     description:
       "Install Fasla with the CLI or manually, then configure React, TypeScript, Tailwind CSS, and the shared component utilities.",
-    h1: "Installation",
+    h1: "Install free components",
     ar: {
       title: "ثبّت فاصلة في مشروع React مع Tailwind CSS",
       description:
         "ثبّت فاصلة بأداة الأوامر (CLI) أو يدويًا، ثم اضبط إعدادات Tailwind CSS والدالة المساعدة cn في مشروعك.",
+      h1: "تثبيت المكوّنات المجانية",
     },
   },
   {
@@ -747,23 +758,67 @@ const catalogue = [
   },
 ] as const satisfies readonly SeoRoute[]
 
+/**
+ * The Docs section's own pages after Installation (kind "docs"): Install free
+ * blocks (Free blocks switch), Install Pro blocks (Pro switch), Agent guide
+ * (Free, always built) and Agent guide (Pro, Pro switch). The sidebar takes
+ * their names from here, so a page behind a switch has no name in the browser
+ * while its switch is off. The page's heading is its sidebar name.
+ */
+const installFreeBlocksRoute = {
+  kind: "docs",
+  path: INSTALL_FREE_PAGE_PATH,
+  title: "Install free Fasla blocks in your project | Fasla",
+  description: "Set Fasla up once, then add any free block to your React and Tailwind CSS project with one command.",
+  h1: "Install free blocks",
+  ar: {
+    title: "ثبّت كتل فاصلة المجانية في مشروعك | فاصلة",
+    description: "جهّز فاصلة مرة واحدة، ثم أضف أي كتلة مجانية إلى مشروع React وTailwind CSS بأمر واحد.",
+    h1: "تثبيت الكتل المجانية",
+  },
+} as const satisfies DocsRoute
+
 const proInstallRoute = {
-  // The Blocks section and this page are behind the launch-day switch
-  // (lib/pro-install-page.ts). The sidebar names the page "Install blocks";
-  // its heading is "Install Fasla Pro".
-  kind: "blocks",
+  // The page is behind the launch-day switch (lib/pro-install-page.ts).
+  kind: "docs",
   path: PRO_INSTALL_PATH,
   title: "Install Fasla Pro blocks in your shadcn/ui project | Fasla",
   description:
     "Install Fasla Pro blocks and templates into a new or existing shadcn/ui project with one command, using your registry token.",
-  h1: "Install blocks",
+  h1: "Install Pro blocks",
   ar: {
     title: "ثبّت كتل فاصلة Pro في مشروع shadcn/ui | فاصلة",
     description:
       "ثبّت كتل فاصلة Pro وقوالبها في مشروع shadcn/ui جديد أو قائم بأمر واحد، باستخدام رمز السجل الخاص بك.",
-    h1: "تثبيت الكتل",
+    h1: "تثبيت كتل Pro",
   },
-} as const satisfies BlocksRoute
+} as const satisfies DocsRoute
+
+const agentGuideRoute = {
+  kind: "docs",
+  path: AGENT_GUIDE_PATH,
+  title: "Fasla agent guide for coding agents (free) | Fasla",
+  description: "Install the free Fasla agent guide so your coding agent knows how to place and fill Fasla blocks and components.",
+  h1: "Agent guide (Free)",
+  ar: {
+    title: "دليل الوكيل البرمجي من فاصلة (مجاني) | فاصلة",
+    description: "ثبّت دليل فاصلة المجاني ليعرف وكيل البرمجة لديك كيف يضع كتل فاصلة ومكوّناتها ويملؤها.",
+    h1: "دليل الوكيل (المجاني)",
+  },
+} as const satisfies DocsRoute
+
+const agentGuideProRoute = {
+  kind: "docs",
+  path: AGENT_GUIDE_PRO_PATH,
+  title: "Fasla Pro agent guide for coding agents | Fasla",
+  description: "Install the Fasla Pro agent guide with your registry token, so your coding agent can work with Fasla Pro blocks.",
+  h1: "Agent guide (Pro)",
+  ar: {
+    title: "دليل الوكيل البرمجي من فاصلة Pro | فاصلة",
+    description: "ثبّت دليل فاصلة Pro برمز السجل الخاص بك، ليتمكن وكيل البرمجة لديك من العمل مع كتل فاصلة Pro.",
+    h1: "دليل الوكيل (Pro)",
+  },
+} as const satisfies DocsRoute
 
 /**
  * The Pro block gallery's family pages (lib/pro-gallery.ts), after Install
@@ -890,11 +945,14 @@ const freeTemplateRoutes = GALLERY_TEMPLATES.filter((template) => template.free)
 
 type CatalogueRoute =
   | (typeof catalogue)[number]
+  | typeof installFreeBlocksRoute
+  | typeof proInstallRoute
+  | typeof agentGuideRoute
+  | typeof agentGuideProRoute
   | typeof freeRoute
   | (typeof freeFamilyRoutes)[number]
   | typeof templatesIndexRoute
   | (typeof freeTemplateRoutes)[number]
-  | typeof proInstallRoute
   | (typeof galleryRoutes)[number]
   | (typeof figmaRoutes)[number]
   | (typeof templateRoutes)[number]
@@ -909,10 +967,14 @@ type CatalogueRoute =
 // The Free blocks switch, likewise: the Free blocks page and Mahaam's.
 export const routes: readonly CatalogueRoute[] = [
   ...catalogue,
+  // The Docs section's pages, in the sidebar's order after Installation.
+  ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? [installFreeBlocksRoute] : []),
+  ...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [proInstallRoute] : []),
+  agentGuideRoute,
+  ...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [agentGuideProRoute] : []),
   ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? [freeRoute] : []),
   ...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
     ? [
-        proInstallRoute,
         ...galleryRoutes,
         ...figmaRoutes,
         ...templateRoutes,
@@ -929,6 +991,11 @@ export type RoutePath = CatalogueRoute["path"]
 export const componentRoutes = routes.filter(
   (route): route is Extract<CatalogueRoute, { kind: "component" }> =>
     route.kind === "component"
+)
+
+/** The Docs section's pages after Installation: Install free blocks, Install Pro blocks, the two Agent guides (those behind a switch are absent while it is off). */
+export const docsPageRoutes = routes.filter(
+  (route): route is Extract<CatalogueRoute, { kind: "docs" }> => route.kind === "docs"
 )
 
 /** The Blocks section's pages, empty while its switch is off. */

@@ -128,7 +128,7 @@ describe("Pro gallery: the Blocks sidebar shows live families only", () => {
 
   test("Install blocks always; a Figma-only family never", () => {
     for (const b of [base, null]) for (const m of [manifest, null]) {
-      expect(sidebarShowsBlocksPath("/docs/blocks/install/", b, m)).toBe(true)
+      expect(sidebarShowsBlocksPath("/docs/install-pro-blocks/", b, m)).toBe(true)
       expect(sidebarShowsBlocksPath("/docs/blocks/shopping-cart/", b, m)).toBe(false)
     }
   })
@@ -169,7 +169,7 @@ describe("Sidebar by section", () => {
     expect(docsSection("/en/docs/components/button/")).toBe("components")
     expect(docsSection("/ar/docs/blocks/hero/")).toBe("blocks")
     expect(docsSection("/en/docs/blocks/navbar")).toBe("blocks")
-    expect(docsSection("/en/docs/blocks/install/")).toBe("blocks")
+    expect(docsSection("/en/docs/install-pro-blocks/")).toBe("docs")
     expect(docsSection("/en/docs/free-blocks/")).toBe("blocks")
     expect(docsSection("/ar/docs/templates/")).toBe("templates")
     expect(docsSection("/en/docs/templates/mahaam/")).toBe("templates")
@@ -200,7 +200,7 @@ describe("Sidebar by section", () => {
 
   test("Blocks: no Free blocks item in any state (the page is linked from nowhere until the Pro blocks are out)", () => {
     expect(sidebar).not.toContain("freeRoutes")
-    expect(sidebar).toContain("return [...links.slice(0, at), ...navbar, ...links.slice(at)]")
+    expect(sidebar).toContain("return [...navbar, ...links]")
   })
 
   test("the phone's menu shows the same list (one DocsNav for both)", () => {
@@ -373,7 +373,7 @@ describe("Figma-only family addresses", () => {
   })
 
   test("public/_redirects sends every one of the 18 to its Coming soon page, with and without the slash", () => {
-    const rules = read("public/_redirects").split("\n").filter((line) => line.startsWith("/:locale/docs/blocks/"))
+    const rules = read("public/_redirects").split("\n").filter((line) => line.startsWith("/:locale/docs/blocks/") && !line.includes("/docs/blocks/install"))
     const expected = FIGMA_FAMILIES.flatMap((family) => {
       const key = family.path.split("/").at(-2)
       return [`/:locale/docs/blocks/${key} /:locale/coming-soon/${key}/ 301`, `/:locale/docs/blocks/${key}/ /:locale/coming-soon/${key}/ 301`]

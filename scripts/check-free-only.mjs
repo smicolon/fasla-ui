@@ -132,13 +132,12 @@ const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "
 const PRO_PATHS =
   /^(packages\/fasla-ui\/registry\/(blocks|templates)\/|apps\/storybook\/stories\/(blocks|templates)\/|apps\/docs\/app\/\[locale\]\/(docs\/(blocks|templates)|blocks-preview|templates-preview)\/|apps\/docs\/components\/blocks\/|apps\/docs\/public\/(blocks|images)\/|apps\/docs\/public\/landing\/img\/blocks\/|design\/)/
 // The docs' Blocks and Templates sections have page files of their own: the
-// Install blocks guide and the Pro template page (Pro switch), the family page
+// Pro template page (Pro switch), the family page
 // (either switch; with the Free blocks switch alone it shows only free Types),
 // and the free template's page (Free blocks switch). The family and template
 // pages frame a separate host and hold no block or template code. Exactly
 // these files; anything else under docs/blocks or docs/templates still fails.
 const PRO_SECTION_PAGES = new Set([
-  "apps/docs/app/[locale]/docs/blocks/install/page.pro.tsx",
   "apps/docs/app/[locale]/docs/blocks/[family]/page.gallery.tsx",
   "apps/docs/app/[locale]/docs/templates/[template]/page.pro.tsx",
   // The free template's page (Mahaam): its preview frame, and its code from the free registry.

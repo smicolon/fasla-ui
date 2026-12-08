@@ -6,7 +6,8 @@ import { CodeBlock } from "@/components/component-preview"
 import { supportEmail } from "@/app/[locale]/(home)/_components/links"
 
 /*
- * The Fasla Pro install guide, first page of the Blocks section. The file is
+ * The Fasla Pro install guide, "Install Pro blocks", in the Docs section's
+ * sidebar after Install free blocks. The file is
  * `page.pro.tsx` so that it is built only when the launch-day switch is on
  * (next.config.mjs, lib/pro-install-page.ts). Every command and line here was
  * run in the compat and Mahaam tests; keep it that way.

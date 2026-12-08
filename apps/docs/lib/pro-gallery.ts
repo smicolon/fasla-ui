@@ -236,7 +236,7 @@ export function manifestFamily(manifest: unknown, family: string): ManifestFamil
  * The Blocks sidebar shows a family only while it is live. Which links stay,
  * given the preview host's address and its manifest (null until it is read):
  *
- *   - Install blocks, and anything that is not a family page, always;
+ *   - anything that is not a family page, always (so Navbar's page too);
  *   - a Figma-only family, never: it has nothing to show;
  *   - with no preview host, no family: every family page says Coming soon;
  *   - a family with code: while the manifest is not read (or cannot be),

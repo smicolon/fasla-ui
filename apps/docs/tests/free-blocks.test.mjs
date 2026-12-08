@@ -105,11 +105,10 @@ describe("Free blocks: the switch", () => {
 })
 
 describe("Free blocks: the page and the sidebar", () => {
-  test("with the Pro switch the sidebar puts Navbar right after Install blocks, and no Free blocks item", () => {
+  test("with the Pro switch the sidebar puts Navbar first in Blocks, and no Free blocks item", () => {
     const sidebar = read("components/docs-sidebar.tsx")
-    expect(sidebar).toContain("const at = links.findIndex((route) => route.path === PRO_INSTALL_PATH) + 1")
     expect(sidebar).toContain("const navbar = freeFamilyPageRoutes.filter((route) => route.path === NAVBAR_PATH)")
-    expect(sidebar).toContain("return [...links.slice(0, at), ...navbar, ...links.slice(at)]")
+    expect(sidebar).toContain("return [...navbar, ...links]")
   })
 
   // Round 7: nothing links to the Free blocks page until the Pro blocks are out.

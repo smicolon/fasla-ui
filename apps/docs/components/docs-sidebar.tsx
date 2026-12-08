@@ -6,10 +6,9 @@ import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { Badge } from "@fasla-ui/ui/badge/badge"
 import { cn } from "@/lib/utils"
-import { blocksRoutes, componentRouteGroups, freeFamilyPageRoutes, routeText } from "@/lib/seo-routes"
+import { blocksRoutes, componentRouteGroups, docsPageRoutes, freeFamilyPageRoutes, routeText } from "@/lib/seo-routes"
 import { docsSection } from "@/lib/docs-sections"
 import { GALLERY_TEMPLATES, NAVBAR_PATH, TEMPLATES_INDEX_PATH, previewBase, sidebarShowsBlocksPath } from "@/lib/pro-gallery"
-import { PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 import type { Locale } from "@/i18n/routing"
 
 /** Category keys as they appear in seo-routes, mapped to message keys. */
@@ -34,8 +33,7 @@ export function SidebarLabel({ text }: { text: string }) {
 }
 
 /**
- * The Blocks section's links with the Pro switch: Install blocks and the
- * families that are live (lib/pro-gallery.ts, sidebarShowsBlocksPath). The
+ * The Blocks section's links with the Pro switch: the families that are live (lib/pro-gallery.ts, sidebarShowsBlocksPath). The
  * status lives on the preview host, so its manifest is read once the section
  * has Pro routes.
  */
@@ -62,15 +60,13 @@ function useProBlocksLinks() {
 }
 
 /**
- * The Blocks section's links with the Pro switch: Install blocks, then
- * Navbar's family page (free in full, so not a Pro route), then the live
- * families. The Free blocks page has no item: it is linked from nowhere until
- * the Pro blocks are out.
+ * The Blocks section's links with the Pro switch: Navbar's family page (free
+ * in full, so not a Pro route) first, then the live families. The Free blocks
+ * page has no item: it is linked from nowhere until the Pro blocks are out.
  */
 function withNavbar<T extends { path: string }>(links: T[]): (T | (typeof freeFamilyPageRoutes)[number])[] {
-  const at = links.findIndex((route) => route.path === PRO_INSTALL_PATH) + 1
   const navbar = freeFamilyPageRoutes.filter((route) => route.path === NAVBAR_PATH)
-  return [...links.slice(0, at), ...navbar, ...links.slice(at)]
+  return [...navbar, ...links]
 }
 
 type NavItem = { path: string; title: React.ReactNode; badge?: "free" }
@@ -78,10 +74,12 @@ type NavGroup = { title: string; items: NavItem[] }
 
 /**
  * The sidebar of one section only (lib/docs-sections.ts), chosen by the
- * page's address: Docs (Introduction, Installation), Components (UI primitives
- * and Effects), Blocks (with the Free blocks switch alone, the family pages,
- * Navbar first; with the Pro switch, Install blocks, Free blocks and the live
- * families, as before), or Templates (Mahaam, then the five on their way,
+ * page's address: Docs (Introduction, Install free components, then the pages
+ * of docsPageRoutes: Install free blocks, Install Pro blocks, the two Agent
+ * guides, those behind a switch only while it is on), Components (UI
+ * primitives and Effects), Blocks (with the Free blocks switch alone, the
+ * family pages, Navbar first; with the Pro switch, Navbar and the live
+ * families), or Templates (Mahaam, then the five on their way,
  * which open the Coming soon page). The phone's menu shows the same list.
  */
 function DocsNav() {
@@ -149,6 +147,8 @@ function DocsNav() {
                 items: [
                   { title: t("introduction"), path: "/docs/" },
                   { title: t("installation"), path: "/docs/installation/" },
+                  // Named by the catalogue, so a page behind a switch has no name in the browser while it is off.
+                  ...docsPageRoutes.map((route): NavItem => ({ title: routeText(route, locale).h1, path: route.path })),
                 ],
               },
             ]

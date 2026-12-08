@@ -61,7 +61,7 @@ describe("Top-level section links", () => {
     }
   })
 
-  // The exceptions are switched pages: the Install blocks guide and the Pro
+  // The exceptions are switched pages: the Pro
   // template pages (Pro switch, page.pro.tsx), the family pages (either switch,
   // page.gallery.tsx), and Mahaam's page and the templates page (Free blocks
   // switch, page.free.tsx).
@@ -69,7 +69,7 @@ describe("Top-level section links", () => {
     const blocksDir = path.join(docsRoot, "app/[locale]/docs/blocks")
     const files = readdirSync(blocksDir, { recursive: true }).map(String).sort()
     // Plus Navbar's old address, now a redirect to the Free blocks page (navbar/page.tsx).
-    expect(files).toEqual(["[family]", path.join("[family]", "page.gallery.tsx"), "install", path.join("install", "page.pro.tsx"), "navbar", path.join("navbar", "page.tsx")])
+    expect(files).toEqual(["[family]", path.join("[family]", "page.gallery.tsx"), "navbar", path.join("navbar", "page.tsx")])
     const templatesDir = path.join(docsRoot, "app/[locale]/docs/templates")
     expect(readdirSync(templatesDir, { recursive: true }).map(String).sort()).toEqual([
       "[template]",
