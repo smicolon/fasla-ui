@@ -3037,7 +3037,7 @@
       "lead": "The Pro agent guide helps your coding agent work with Fasla Pro blocks. It needs your registry token.",
       "before": {
         "title": "Before you start",
-        "body": "Add the Pro registry to <code>components.json</code> and your token to <code>.env.local</code>, as the <link>Install Pro blocks</link> page shows. Keep the token out of git and out of prompts."
+        "body": "Set up the Pro registry and your token as the <link>Install Pro blocks</link> page shows. Keep the token out of git and out of prompts."
       },
       "install": {
         "title": "Install the guide",
