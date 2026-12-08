@@ -102,6 +102,14 @@ jobs:
       - name: Build packages
         run: bun run build
 
+      # Before anything is packed: the open-source package ships only free
+      # items, and the tests pass on the commit being released.
+      - name: Check the build holds only free items
+        run: node scripts/check-free-only.mjs --built
+
+      - name: Run the tests
+        run: bun run test
+
       # On a push, only the packages release-please actually bumped are packed,
       # so a release that touches one package does not try to republish another
       # at a version npm already has. On a manual run, every package in the
