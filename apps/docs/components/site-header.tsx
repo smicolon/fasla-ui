@@ -78,25 +78,25 @@ export function SiteHeader() {
         <div className="hidden md:flex items-center gap-1">
           <Link
             href={p("/docs")}
-            className="px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground rounded-full hover:bg-accent"
+            className="px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground rounded-full hover:bg-accent lg:px-3"
           >
             {t("docs")}
           </Link>
           <Link
             href={p("/docs/components/button")}
-            className="px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground rounded-full hover:bg-accent"
+            className="px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground rounded-full hover:bg-accent lg:px-3"
           >
             {t("components")}
           </Link>
           <Link
             href={blocksHref}
-            className="px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground rounded-full hover:bg-accent"
+            className="px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground rounded-full hover:bg-accent lg:px-3"
           >
             {t("blocks")}
           </Link>
           <Link
             href={templatesHref}
-            className="px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground rounded-full hover:bg-accent"
+            className="px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground rounded-full hover:bg-accent lg:px-3"
           >
             {t("templates")}
           </Link>
@@ -104,7 +104,7 @@ export function SiteHeader() {
             href="https://github.com/smicolon/fasla-ui"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground rounded-full hover:bg-accent"
+            className="px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground rounded-full hover:bg-accent lg:px-3"
           >
             {t("github")}
           </Link>
