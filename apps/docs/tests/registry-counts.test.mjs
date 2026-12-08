@@ -51,3 +51,21 @@ describe("Registry-derived component counts", () => {
     }
   })
 })
+
+describe("The Introduction's component count and its cards", () => {
+  test("the sentence says why the cards outnumber the components: Icon Button ships inside Button", async () => {
+    const root = path.resolve(import.meta.dir, "..")
+    for (const lang of ["en", "ar"]) {
+      const text = JSON.parse(readFileSync(path.join(root, `messages/${lang}.json`), "utf8")).docs.landing.features.components
+      expect(text).toContain("{count}")
+      expect(text).toContain(lang === "en" ? "Icon Button is part of Button" : "زر الأيقونة جزء من الزر")
+    }
+    // Icon Button has a page and a card but no registry item of its own.
+    const { componentRouteGroups } = await import("../lib/seo-routes")
+    const { registryCounts } = await import("../lib/registry")
+    const registry = JSON.parse(readFileSync(registryPath, "utf8"))
+    expect(registry.items.some((item) => item.name === "icon-button")).toBe(false)
+    const cards = componentRouteGroups.flatMap((group) => group.routes).length
+    expect(cards).toBe(registryCounts.total + 1)
+  })
+})
