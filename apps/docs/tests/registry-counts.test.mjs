@@ -22,6 +22,13 @@ describe("Registry-derived component counts", () => {
     expect(blocks).toEqual(freeBlocks)
   })
 
+  test("the package description states the same counts", async () => {
+    const { registryCounts } = await import("../lib/registry")
+    const pkg = JSON.parse(readFileSync(path.resolve(docsRoot, "../../packages/fasla-ui/package.json"), "utf8"))
+    expect(pkg.description).toContain(`${registryCounts.total} Arabic-first React components`)
+    expect(pkg.description).toContain(`${registryCounts.primitives} UI primitives and ${registryCounts.effects} effects`)
+  })
+
   test("are never hard-coded on the pages that state them", () => {
     for (const file of ["app/[locale]/(home)/page.tsx", "app/[locale]/docs/page.tsx"]) {
       const source = readFileSync(path.join(docsRoot, file), "utf8")

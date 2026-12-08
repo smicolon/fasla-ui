@@ -469,7 +469,7 @@ describe("Install blocks page: rendered text", () => {
   })
 })
 
-// The section on Fasla's own command (CLI 0.11.0). Held until the CLI is on npm.
+// The section on Fasla's own command (CLI 0.11.0).
 describe("Install Pro blocks page: the Fasla command section", () => {
   const page = read(PAGE)
   const en = JSON.parse(read("messages/en.json")).docs.blocksInstall.fasla
