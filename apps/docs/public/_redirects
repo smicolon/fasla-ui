@@ -64,3 +64,10 @@
 # (2026-12). Kept in step by tests/docs-section-pages.test.mjs.
 /:locale/docs/blocks/install /:locale/docs/install-pro-blocks/ 301
 /:locale/docs/blocks/install/ /:locale/docs/install-pro-blocks/ 301
+
+# Old addresses without a language: /docs and everything under it open the
+# English docs. Only paths that start with /docs: /en/... and /ar/... never
+# match, and no page is served under a top-level /docs (the build has none).
+# Kept in step by tests/docs-redirects.test.mjs.
+/docs /en/docs/ 301
+/docs/* /en/docs/:splat 301
