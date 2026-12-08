@@ -74,6 +74,7 @@ describe("resolveSource", () => {
     const error = await resolveSource(entry(), "@fasla-pro", dir).catch((e) => e)
     expect(error).toBeInstanceOf(RegistryConfigError)
     expect(error.message).toContain("requires the following environment variables: FASLA_PRO_TOKEN")
+    expect(error.message).toContain("Set it as an environment variable (or in .env.local; never commit it).")
   })
 
   it("says how to add an entry that is not there, and reads a bare-string entry", async () => {

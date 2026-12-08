@@ -70,7 +70,7 @@ export default async function InstallBlocksPage({
   // or a CSS line never breaks across lines.
   const code = {
     code: (chunks: React.ReactNode) => (
-      <code className="whitespace-nowrap rounded-md bg-muted px-1.5 py-0.5 text-[0.875em] font-medium text-foreground">{chunks}</code>
+      <code dir="ltr" className="whitespace-nowrap rounded-md bg-muted px-1.5 py-0.5 text-[0.875em] font-medium text-foreground">{chunks}</code>
     ),
     // A Latin name in an Arabic sentence is its own left-to-right unit, so a
     // list of them reads in the sentence's order and not as one Latin run.
@@ -171,7 +171,8 @@ export default async function InstallBlocksPage({
         </ul>
       </section>
 
-      <section className="space-y-4">
+      {/* Linked from the Pro Agent guide (#trouble). */}
+      <section id="trouble" className="space-y-4">
         <h2 className="text-2xl font-semibold">{i("trouble.title")}</h2>
         {/* The props table's layout: cells keep the page's direction, so on
             /ar every column aligns to the start; the message is code and stays

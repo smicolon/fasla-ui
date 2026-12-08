@@ -24,12 +24,16 @@ export default async function AgentGuideProPage({ params }: { params: Promise<{ 
   // Static export: pin the locale or next-intl reads headers().
   setRequestLocale(locale)
   const i = await getTranslations("docs.agentGuidePro")
+  const anchor = (href: string) =>
+    function Anchor(chunks: React.ReactNode) {
+      return (
+        <Link href={`/${locale}${href}`} className="font-medium text-foreground underline underline-offset-4">
+          {chunks}
+        </Link>
+      )
+    }
   const linkTo = (href: string) => ({
-    link: (chunks: React.ReactNode) => (
-      <Link href={`/${locale}${href}`} className="font-medium text-foreground underline underline-offset-4">
-        {chunks}
-      </Link>
-    ),
+    link: anchor(href),
     code: (chunks: React.ReactNode) => (
       <bdi dir="ltr">
         <code className="whitespace-nowrap rounded-md bg-muted px-1.5 py-0.5 text-[0.875em] font-medium text-foreground">{chunks}</code>
@@ -46,7 +50,12 @@ export default async function AgentGuideProPage({ params }: { params: Promise<{ 
 
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">{i("before.title")}</h2>
-        <p className="text-muted-foreground">{i.rich("before.body", linkTo(PRO_INSTALL_PATH))}</p>
+        <p className="text-muted-foreground">{i.rich("before.body", {
+            ...linkTo(PRO_INSTALL_PATH),
+            install: anchor(PRO_INSTALL_PATH),
+            // The "If something goes wrong" section of Install Pro blocks.
+            trouble: anchor(`${PRO_INSTALL_PATH}#trouble`),
+          })}</p>
       </section>
 
       <section className="space-y-4">

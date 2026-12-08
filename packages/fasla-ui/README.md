@@ -149,7 +149,7 @@ With a Fasla Pro license, `add` installs Pro blocks too, from the same `@fasla-p
 npx @smicolon/fasla-ui@latest add @fasla-pro/<name>
 ```
 
-`add` reads the `registries` entry in your `components.json` and fills in `${FASLA_PRO_TOKEN}` from your environment or from `.env.local` / `.env`, as the shadcn CLI does. The token is only sent to that registry, over https (plain http only to `127.0.0.1` or `localhost`), and is never printed or written to a file. A bare Pro name such as `add <name>` goes to `@fasla-pro` too when that entry exists and the free registry has no item of that name; without the entry, `add` points you to the plans.
+`add` reads the `registries` entry in your `components.json` and fills in `${FASLA_PRO_TOKEN}` from your environment or from `.env.local` / `.env`, as the shadcn CLI does. Set `FASLA_PRO_TOKEN` as an environment variable (or in `.env.local`; never commit it). The token is only sent to that registry, over https (plain http only to `127.0.0.1` or `localhost`), and is never printed or written to a file. A bare Pro name such as `add <name>` goes to `@fasla-pro` too when that entry exists and the free registry has no item of that name; without the entry, `add` points you to the plans.
 
 A Pro item can depend on a free one; `add` installs both. Items of type `registry:file` are written at their own `target` (`~/guide/x.md` is `guide/x.md` at the project root), not into `components/ui`.
 

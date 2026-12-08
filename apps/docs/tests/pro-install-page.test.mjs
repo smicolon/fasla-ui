@@ -481,12 +481,13 @@ describe("Install Pro blocks page: the Fasla command section", () => {
     expect(page.indexOf('i("fasla.title")')).toBeLessThan(page.indexOf('i("ci.title")'))
   })
 
-  test("five keys in both languages; the token is read from FASLA_PRO_TOKEN and no file is named", () => {
+  test("five keys in both languages; the token follows the standard sentence", () => {
     expect(Object.keys(en)).toEqual(["title", "body", "token", "same", "safe"])
     expect(Object.keys(ar)).toEqual(Object.keys(en))
     for (const text of [JSON.stringify(en), JSON.stringify(ar)]) {
       expect(text).toContain("FASLA_PRO_TOKEN")
-      expect(text).not.toMatch(/\.env|components\.json/)
+      expect(text).toContain("<code>.env.local</code>")
+      expect(text).not.toMatch(/components\.json/)
       expect(text).not.toMatch(/fpro_[A-Za-z0-9]/)
     }
   })
@@ -495,5 +496,20 @@ describe("Install Pro blocks page: the Fasla command section", () => {
     const { clientMessages } = await import("../lib/pro-install-page.ts")
     const messages = JSON.parse(read("messages/en.json"))
     expect(clientMessages(messages).docs).not.toHaveProperty("blocksInstall")
+  })
+})
+
+describe("the token sentence is the same everywhere", () => {
+  const en = JSON.parse(read("messages/en.json")).docs.blocksInstall
+  const ar = JSON.parse(read("messages/ar.json")).docs.blocksInstall
+  const EN = "Set <code>FASLA_PRO_TOKEN</code> as an environment variable (or in <code>.env.local</code>; never commit it)."
+  const AR = "اضبط <code>FASLA_PRO_TOKEN</code> بوصفه متغيّر بيئة (أو في الملف <code>.env.local</code>؛ ولا تضفه إلى git أبدًا)."
+  test("new project, existing project, Fasla command and the error table use it, in both languages", () => {
+    for (const [messages, sentence] of [[en, EN], [ar, AR]]) {
+      expect(messages.new.token).toContain(sentence)
+      expect(messages.existing.registry).toContain(sentence)
+      expect(messages.fasla.token).toContain(sentence)
+      expect(messages.trouble.noEnv.action).toContain(sentence)
+    }
   })
 })

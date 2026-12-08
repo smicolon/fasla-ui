@@ -187,11 +187,18 @@ describe("Docs section: content of the new pages", () => {
     const text = JSON.stringify([en.docs.agentGuidePro, ar.docs.agentGuidePro])
     expect(text).toContain("<link>Agent guide (Free)</link>")
     expect(en.docs.agentGuidePro.includes.body).toContain("free guide automatically, as a dependency")
-    // It does not say where the token lives: it points to the Install Pro blocks page.
+    // It says where the token goes (the standard sentence) and links to the Install Pro blocks
+    // page and its "If something goes wrong" section; it does not copy the error table.
     for (const messages of [en, ar]) {
-      expect(messages.docs.agentGuidePro.before.body).toContain("<link>")
-      expect(messages.docs.agentGuidePro.before.body).not.toMatch(/\.env|components\.json/)
+      const body = messages.docs.agentGuidePro.before.body
+      expect(body).toContain("<install>")
+      expect(body).toContain("<trouble>")
+      expect(body).toContain("<code>FASLA_PRO_TOKEN</code>")
+      expect(body).toContain("<code>.env.local</code>")
+      expect(body).not.toMatch(/components\.json|missing_token|invalid_token|inactive/)
     }
+    expect(page).toContain("`${PRO_INSTALL_PATH}#trouble`")
+    expect(read("app/[locale]/docs/install-pro-blocks/page.pro.tsx")).toContain('<section id="trouble"')
     // No real token: the page shows no token line at all; the token's name appears only as a file or variable name, never with a value.
     expect(page + text).not.toMatch(/fpro_[A-Za-z0-9]/)
     // No Pro family or Type is named, by registry name or by display name.
