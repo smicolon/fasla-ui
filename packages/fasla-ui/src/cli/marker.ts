@@ -1,10 +1,10 @@
 /**
- * Every Fasla registry file starts with this line (see the docs app's
+ * Every Fasla registry file, from the @fasla or the @fasla-pro registry, starts with this line (see the docs app's
  * build-registry.mjs). `add` reads it to tell a Fasla file from another
  * library's file with the same name — shadcn's button.tsx, say — and asks
  * before replacing that one.
  */
-export const FASLA_MARKER = /^\/\/ From Fasla UI \(@fasla\//
+export const FASLA_MARKER = /^\/\/ From Fasla UI \(@fasla(?:-pro)?\//
 
 /**
  * Whether a file already in the project is a Fasla file: it has the marker,
