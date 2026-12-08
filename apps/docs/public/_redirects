@@ -59,3 +59,8 @@
 /:locale/docs/blocks/marketing-banners/ /:locale/coming-soon/marketing-banners/ 301
 /:locale/docs/blocks/gift-cards /:locale/coming-soon/gift-cards/ 301
 /:locale/docs/blocks/gift-cards/ /:locale/coming-soon/gift-cards/ 301
+
+# The Install blocks page moved into the Docs section as "Install Pro blocks"
+# (2026-12). Kept in step by tests/docs-section-pages.test.mjs.
+/:locale/docs/blocks/install /:locale/docs/install-pro-blocks/ 301
+/:locale/docs/blocks/install/ /:locale/docs/install-pro-blocks/ 301

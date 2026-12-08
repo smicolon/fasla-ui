@@ -1,8 +1,9 @@
 import { NAVBAR_PATH } from "@/lib/pro-gallery"
 
 /**
- * The launch-day switch for the docs' Blocks section and its one page,
- * "Install blocks" (the Fasla Pro install guide): NEXT_PUBLIC_PRO_INSTALL_PAGE.
+ * The launch-day switch for the docs' Blocks section and the two Pro pages of
+ * the Docs section, "Install Pro blocks" (the Fasla Pro install guide) and
+ * "Agent guide (Pro)": NEXT_PUBLIC_PRO_INSTALL_PAGE.
  *
  * In a build it is on only when the variable is "1"; `next dev` is always on
  * (next.config.mjs sets it). With it off the page file is not built
@@ -16,14 +17,24 @@ import { NAVBAR_PATH } from "@/lib/pro-gallery"
  */
 
 /** The page's route, locale-agnostic like every catalogue path. */
-export const PRO_INSTALL_PATH = "/docs/blocks/install/" as const
+export const PRO_INSTALL_PATH = "/docs/install-pro-blocks/" as const
+
+/** The Pro agent guide's route, behind the same switch. */
+export const AGENT_GUIDE_PRO_PATH = "/docs/agent-guide-pro/" as const
+
+/** The Free blocks install page's route, behind the Free blocks switch (NEXT_PUBLIC_FREE_BLOCKS). */
+export const INSTALL_FREE_PAGE_PATH = "/docs/install-blocks/" as const
+
+/** The free agent guide's route, always built. */
+export const AGENT_GUIDE_PATH = "/docs/agent-guide/" as const
 
 /** The Blocks section's message groups that only its server pages read. */
-const SERVER_ONLY = ["blocksInstall", "blocksGallery", "freeBlocks", "templates"] as const
+const SERVER_ONLY = ["blocksInstall", "agentGuidePro", "installFreeBlocks", "blocksGallery", "freeBlocks", "templates"] as const
 
 /**
  * The messages handed to the browser, without the Blocks section's own text
- * (`docs.blocksInstall`, `docs.blocksGallery`). Those pages render on the
+ * (`docs.blocksGallery`) or the switched Docs pages' (`docs.blocksInstall`,
+ * `docs.agentGuidePro`, `docs.installFreeBlocks`). Those pages render on the
  * server and hand their client parts only the labels they use; with the switch
  * off the text would otherwise sit in the HTML of every page of the site.
  */

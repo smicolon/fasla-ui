@@ -5,9 +5,9 @@ import path from "node:path"
 
 const docsRoot = path.resolve(import.meta.dir, "..")
 const read = (file) => readFileSync(path.join(docsRoot, file), "utf8")
-const PAGE_DIR = "app/[locale]/docs/blocks/install"
+const PAGE_DIR = "app/[locale]/docs/install-pro-blocks"
 const PAGE = `${PAGE_DIR}/page.pro.tsx`
-const PATH = "/docs/blocks/install/"
+const PATH = "/docs/install-pro-blocks/"
 
 function keys(value, prefix = "") {
   if (typeof value === "string") return [prefix]
@@ -25,11 +25,12 @@ function withSwitch(value, code) {
 }
 
 const ROUTES_SNIPPET = `
-  const { routes, blocksRoutes } = await import("./lib/seo-routes.ts")
+  const { routes, blocksRoutes, docsPageRoutes } = await import("./lib/seo-routes.ts")
   const { default: sitemap } = await import("./app/sitemap.ts")
   console.log(JSON.stringify({
     routes: routes.map((r) => r.path),
     blocks: blocksRoutes.map((r) => ({ path: r.path, h1: r.h1, ar: r.ar.h1 })),
+    docs: docsPageRoutes.map((r) => ({ path: r.path, h1: r.h1, ar: r.ar.h1 })),
     sitemap: sitemap().map((e) => e.url),
   }))
 `
@@ -42,6 +43,9 @@ describe("Install blocks page: the launch-day switch", () => {
       const out = withSwitch(value, ROUTES_SNIPPET)
       expect(out.routes).not.toContain(PATH)
       expect(out.blocks).toEqual([])
+      // Only the free agent guide is left of the Docs section's extra pages.
+      expect(out.docs.map((route) => route.path)).toEqual(["/docs/agent-guide/"])
+      expect(out.routes).not.toContain("/docs/agent-guide-pro/")
       expect(out.sitemap.filter((url) => url.includes("/docs/blocks/"))).toEqual([])
     }
   })
@@ -49,10 +53,15 @@ describe("Install blocks page: the launch-day switch", () => {
   test("with the switch at 1, the page is a normal route in both languages", () => {
     const out = withSwitch("1", ROUTES_SNIPPET)
     expect(out.routes).toContain(PATH)
-    // Install blocks stays the section's first page; the family galleries follow.
-    expect(out.blocks[0]).toEqual({ path: PATH, h1: "Install blocks", ar: "تثبيت الكتل" })
+    // The page is in the Docs section now (kind "docs"), not in the Blocks list: the family galleries come first.
+    expect(out.docs).toEqual([
+      { path: PATH, h1: "Install Pro blocks", ar: "تثبيت كتل Pro" },
+      { path: "/docs/agent-guide/", h1: "Agent guide (Free)", ar: "دليل الوكيل (المجاني)" },
+      { path: "/docs/agent-guide-pro/", h1: "Agent guide (Pro)", ar: "دليل الوكيل (Pro)" },
+    ])
+    expect(out.blocks.map((route) => route.path)).not.toContain(PATH)
     // Navbar is free in full: it is on the Free blocks page, not in this list.
-    expect(out.blocks.slice(1).map((route) => route.path)).toEqual([
+    expect(out.blocks.map((route) => route.path)).toEqual([
       "/docs/blocks/hero/",
       "/docs/blocks/pricing/",
       "/docs/blocks/footer/",
@@ -76,8 +85,8 @@ describe("Install blocks page: the launch-day switch", () => {
         "order-summary", "offers", "checkout", "marketing-banners", "gift-cards",
       ].map((key) => `/docs/blocks/${key}/`),
     ])
-    expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/blocks/install/")
-    expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/blocks/install/")
+    expect(out.sitemap).toContain("https://fasla.smicolon.com/en/docs/install-pro-blocks/")
+    expect(out.sitemap).toContain("https://fasla.smicolon.com/ar/docs/install-pro-blocks/")
   })
 
   test("next.config builds the page file only in dev or with the switch at 1", async () => {
@@ -122,8 +131,13 @@ describe("Install blocks page: the launch-day switch", () => {
     expect(client.docs).not.toHaveProperty("blocksGallery")
     expect(client.docs).not.toHaveProperty("freeBlocks")
     expect(client.docs).not.toHaveProperty("templates")
+    // The two Pro pages' and the free blocks page's text stay on the server too.
+    expect(client.docs).not.toHaveProperty("agentGuidePro")
+    expect(client.docs).not.toHaveProperty("installFreeBlocks")
+    // The free agent guide's text is ordinary page text and does go to the browser.
+    expect(client.docs).toHaveProperty("agentGuide")
     expect(client.docs.sidebar).toEqual(en.docs.sidebar)
-    expect(Object.keys(client.docs)).toHaveLength(Object.keys(en.docs).length - 4)
+    expect(Object.keys(client.docs)).toHaveLength(Object.keys(en.docs).length - 6)
     expect(en.docs).toHaveProperty("blocksInstall")
     expect(en.docs).toHaveProperty("blocksGallery")
     expect(read("app/[locale]/layout.tsx")).toContain("clientMessages(await getMessages())")
@@ -132,7 +146,10 @@ describe("Install blocks page: the launch-day switch", () => {
   test("the route and the header read the documented variable where they use it", () => {
     const routes = read("lib/seo-routes.ts")
     expect(routes).toContain('...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"')
-    expect(routes).toContain("proInstallRoute,\n        ...galleryRoutes,\n        ...figmaRoutes,\n        ...templateRoutes,")
+    expect(routes).toContain('...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [proInstallRoute] : []),')
+    expect(routes).toContain('...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [agentGuideProRoute] : []),')
+    expect(routes).toContain('...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? [installFreeBlocksRoute] : []),')
+    expect(routes).toContain("...galleryRoutes,\n        ...figmaRoutes,\n        ...templateRoutes,")
     expect(routes).toContain(': process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"\n      ? freeFamilyRoutes\n      : []),')
     expect(read("components/site-header.tsx")).toContain('process.env.NEXT_PUBLIC_FREE_BLOCKS === "1"')
     expect(read("lib/pro-install-page.ts")).toContain(`"${PATH}"`)
@@ -411,7 +428,7 @@ const RENDER_PAGE = `
       createTranslator({ locale: current, messages: JSON.parse(readFileSync("./messages/" + current + ".json", "utf8")), namespace }),
   }))
   mock.module("@/components/component-preview", () => ({ CodeBlock: ({ children }) => createElement("pre", null, children) }))
-  const { default: Page } = await import("./app/[locale]/docs/blocks/install/page.pro.tsx")
+  const { default: Page } = await import("./app/[locale]/docs/install-pro-blocks/page.pro.tsx")
   const out = {}
   for (const locale of ["en", "ar"]) {
     current = locale

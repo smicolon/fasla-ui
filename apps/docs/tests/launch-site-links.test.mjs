@@ -243,6 +243,6 @@ describe("launch-day site links: every Pro and Team button uses the switched lin
       expect(read(`app/[locale]/(home)/_components/${file}`), file).not.toMatch(/coming-soon|comingSoon/)
     }
     expect(siteHeader).not.toMatch(/coming-soon|comingSoon/)
-    expect(read("app/[locale]/docs/blocks/install/page.pro.tsx")).not.toMatch(/coming-soon|comingSoon/)
+    expect(read("app/[locale]/docs/install-pro-blocks/page.pro.tsx")).not.toMatch(/coming-soon|comingSoon/)
   })
 })

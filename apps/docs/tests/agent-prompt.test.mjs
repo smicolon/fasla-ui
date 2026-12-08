@@ -39,11 +39,12 @@ describe("The agent prompt: the guide step", () => {
     expect(read("packages/fasla-ui/agent-guide/AGENTS.md")).toBeTruthy()
   })
 
-  test("the installation page shows the same install with the full registry URL (the @fasla name works only after init)", () => {
-    expect(read("apps/docs/app/[locale]/docs/installation/page.tsx")).toContain(guideCommand)
+  test("the Agent guide (Free) page shows the same install with the full registry URL (the @fasla name works only after init)", () => {
+    expect(read("apps/docs/app/[locale]/docs/agent-guide/page.tsx")).toContain(guideCommand)
     for (const locale of ["en", "ar"]) {
       const m = JSON.parse(read(`apps/docs/messages/${locale}.json`))
-      expect(m.docs.installation.guideTitle, locale).toBeTruthy()
+      expect(m.docs.agentGuide.title, locale).toBeTruthy()
+      expect(m.docs.installation, locale).not.toHaveProperty("guideTitle")
     }
   })
 })

@@ -105,7 +105,7 @@
       "primitives": "UI primitives",
       "effects": "Effects",
       "introduction": "Introduction",
-      "installation": "Installation",
+      "installation": "Install free components",
       "playground": "Component Playground",
       "menu": "Docs menu",
       "lead": "App navigation that folds to icons: titled groups of links, sub-items under a parent, and the signed-in person at the foot. Expanded and collapsed, as in the Figma set, with an optional plan card.",
@@ -254,7 +254,7 @@
     "copyCode": "Copy code",
     "packageManager": "Package manager",
     "copied": "Copied",
-    "installNote": "Run <code>init</code> once per project before adding components. See <link>Installation</link>.",
+    "installNote": "Run <code>init</code> once per project before adding components. See <link>Install free components</link>.",
     "addSeveral": "Or add several at once:",
     "landing": {
       "introTitle": "Introduction",
@@ -338,7 +338,7 @@
       }
     },
     "installation": {
-      "title": "Installation",
+      "title": "Install free components",
       "lead": "How to install and set up Fasla in your project.",
       "requirementsTitle": "Requirements",
       "requirements": {
@@ -364,8 +364,6 @@
       "cliFlagNoInstall": "<code>--no-install</code> prints the install commands instead of running them.",
       "cliFlagsExample": "For example:",
       "cliFlagsEnd": "When it finishes, <code>init</code> lists each file it created or changed and the command to run next. <code>add</code> also needs <code>--yes</code> when there is no terminal.",
-      "guideTitle": "Agent guide",
-      "guideBody": "Install the free guide so your coding agent knows how to place and fill Fasla blocks and atoms. It adds an <code>agent-guide</code> folder at the project root. The agent reads <code>agent-guide/AGENTS.md</code> before it adds, changes or fills any Fasla component, and carries on without it if the command fails.",
       "themeTitle": "Theme",
       "themeBody": "Components take every colour from your theme. <code>init</code> asks which of two layers you want and installs it. The shadcn CLI commands below install a layer too, or switch a project to the other one later. Both give you the base layer.",
       "themeSetupFirst": "The shadcn commands need a project that is already set up, with a <code>components.json</code>. In a new project, run <code>npx @smicolon/fasla-ui@latest init</code> first, or <code>npx shadcn@latest init</code>. Run in a project without one, the shadcn CLI sets the project up itself, and the colours of the preset it picks replace Fasla’s.",
@@ -389,7 +387,7 @@
       "inverseTailwind3": "On Tailwind 3, these go under <code>theme.extend.colors</code> in <code>tailwind.config</code>:"
     },
     "blocksInstall": {
-      "title": "Install Fasla Pro",
+      "title": "Install Pro blocks",
       "lead": "Fasla Pro blocks install into your shadcn/ui project with one command. They are built with Fasla’s free components, which are added to your project automatically.",
       "requirements": {
         "title": "Requirements",
@@ -517,7 +515,7 @@
       "retry": "Try again",
       "soon": {
         "body": "The live previews of this family are on their way.",
-        "link": "Install blocks",
+        "link": "Install Pro blocks",
         "figma": "This family is designed in Figma and on its way to code. Its live previews will appear here once it is built.",
         "template": "This template is on its way. Its live preview will appear here once it is ready."
       },
@@ -3009,6 +3007,50 @@
       "filterLabel": "Show the blocks of",
       "all": "All",
       "count": "{n} free"
+    },
+    "agentGuide": {
+      "title": "Agent guide (Free)",
+      "lead": "A free guide that helps your coding agent use Fasla correctly.",
+      "installTitle": "Install the guide",
+      "body": "Install the free guide so your coding agent knows how to place and fill Fasla blocks and atoms. It adds an <code>agent-guide</code> folder at the project root. The agent reads <code>agent-guide/AGENTS.md</code> before it adds, changes or fills any Fasla component, and carries on without it if the command fails.",
+      "command": "Run this in your project’s root folder:"
+    },
+    "installFreeBlocks": {
+      "title": "Install free blocks",
+      "lead": "Add a free Fasla block to your project with one command.",
+      "setup": {
+        "title": "1. Set up Fasla (once)",
+        "body": "Run <code>init</code> one time in each project. It is the same step as for components, and <link>Install free components</link> explains it."
+      },
+      "add": {
+        "title": "2. Add a block",
+        "body": "Run <code>add</code> with the block’s name. The block’s files and the Fasla components it uses are added to your project.",
+        "example": "Example: add the default Navbar."
+      },
+      "find": {
+        "title": "Find a block",
+        "body": "Every block shows its own command on its page. Browse the <link>Blocks pages</link> and copy the command under the block you want."
+      }
+    },
+    "agentGuidePro": {
+      "title": "Agent guide (Pro)",
+      "lead": "The Pro agent guide helps your coding agent work with Fasla Pro blocks. It needs your registry token.",
+      "before": {
+        "title": "Before you start",
+        "body": "Set up the Pro registry and your token as the <link>Install Pro blocks</link> page shows. Keep the token out of git and out of prompts."
+      },
+      "install": {
+        "title": "Install the guide",
+        "body": "Run this in your project’s root folder:"
+      },
+      "includes": {
+        "title": "The free guide comes with it",
+        "body": "The Pro guide installs the free guide automatically, as a dependency, so you do not run the free command first. The free guide is described on <link>Agent guide (Free)</link>."
+      },
+      "gets": {
+        "title": "What your agent gets",
+        "body": "Instructions for choosing, placing and filling Fasla Pro blocks: which block fits a page, what each one needs, how much text and how many items it takes, and when the work is finished. The agent reads <code>agent-guide/AGENTS.md</code> first."
+      }
     }
   },
   "copyCommand": {
