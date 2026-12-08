@@ -1,5 +1,18 @@
 # @smicolon/fasla-ui
 
+## [0.11.0](https://github.com/smicolon/fasla-ui/compare/fasla-ui-v0.10.0...fasla-ui-v0.11.0) (2026-12-08)
+
+
+### Features
+
+* **cli:** install Pro items and registry:file targets ([#126](https://github.com/smicolon/fasla-ui/issues/126)) ([006b415](https://github.com/smicolon/fasla-ui/commit/006b415ef68efa6d5acba604c54ec5a268c9315e))
+* **guide:** add the free agent guide and its registry item ([0ce8d16](https://github.com/smicolon/fasla-ui/commit/0ce8d16566c165039f3396a30d08096689a8e7e6))
+
+
+### Documentation
+
+* clarify the brand marks in NOTICE and ship it with the package ([ceea81d](https://github.com/smicolon/fasla-ui/commit/ceea81d1e7d14c83b7b38743669c89b41bc39a3b))
+
 ## [0.10.0](https://github.com/smicolon/fasla-ui/compare/fasla-ui-v0.9.0...fasla-ui-v0.10.0) (2026-12-02)
 
 
