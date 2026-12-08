@@ -31,6 +31,8 @@ const TOKEN_LINE = "FASLA_PRO_TOKEN=fpro_…"
 const ADD_BLOCK = `npx shadcn@latest add @fasla-pro/${EXAMPLE_BLOCK}`
 const COMMIT = 'git add -A && git commit -m "Before Fasla Pro"'
 const THEME = "npx shadcn@latest add https://fasla.smicolon.com/r/theme-base.json"
+// Fasla's own command (CLI 0.11.0): the same item through @smicolon/fasla-ui. @latest, as on every page: without it npx runs the copy a project already has.
+const ADD_FASLA = `npx @smicolon/fasla-ui@latest add @fasla-pro/${EXAMPLE_BLOCK}`
 const ADD_CI = `${ADD_BLOCK} --yes --overwrite`
 
 /** The errors a buyer can meet, with the text shadcn or the registry prints. */
@@ -141,6 +143,15 @@ export default async function InstallBlocksPage({
             <CodeBlock language="bash">{ADD_BLOCK}</CodeBlock>
           </div>
         </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold">{i("fasla.title")}</h2>
+        <p className="text-muted-foreground">{i.rich("fasla.body", code)}</p>
+        <CodeBlock language="bash">{ADD_FASLA}</CodeBlock>
+        <p className="text-muted-foreground">{i.rich("fasla.token", code)}</p>
+        <p className="text-muted-foreground">{i("fasla.same")}</p>
+        <p className="rounded-lg border border-border p-4 text-sm">{i("fasla.safe")}</p>
       </section>
 
       <section className="space-y-4">

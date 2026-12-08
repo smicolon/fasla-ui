@@ -414,6 +414,13 @@
         "registry": "3. Add the Pro registry entry to <code>components.json</code> and the token to <code>.env.local</code>, exactly as in steps 2 and 3 of the new project.",
         "add": "4. Install a block. If shadcn asks to replace files such as <code>button.tsx</code>, answer yes: these are the Fasla versions the blocks need."
       },
+      "fasla": {
+        "title": "Install with the Fasla command",
+        "body": "You can also install a Pro item with Fasla’s own command instead of the shadcn one. Set up the Pro registry first, as in the steps above, then run:",
+        "token": "The token comes from the License page of your dashboard, where you create it; it is shown once. The command reads it from the <code>FASLA_PRO_TOKEN</code> environment variable, so that variable must be set when you run it.",
+        "same": "Both commands install the same Pro items, so use the one you prefer.",
+        "safe": "Never paste your token into a prompt, a screenshot or anything you commit."
+      },
       "ci": {
         "title": "Install in CI",
         "body": "In CI always use <code>--yes --overwrite</code>. Without <code>--overwrite</code>, shadcn can stop halfway after writing one file and still exit with success, so a build can be green with a block missing. The flag replaces files that have the same name."

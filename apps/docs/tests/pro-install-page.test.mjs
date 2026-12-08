@@ -186,7 +186,7 @@ describe("Install blocks page: content", () => {
   test("shows every command in the shared code block with its copy button", () => {
     expect(page).toContain('import { CodeBlock } from "@/components/component-preview"')
     expect(page).not.toContain("<pre")
-    expect(page.match(/<CodeBlock language=/g)).toHaveLength(9)
+    expect(page.match(/<CodeBlock language=/g)).toHaveLength(10)
   })
 
   test("the Next.js 16 font note sits after the theme step, with the tested line", () => {
@@ -466,5 +466,34 @@ describe("Install blocks page: rendered text", () => {
 
   test("ar: the Latin names in new.body sit in isolated left-to-right elements", () => {
     expect(html.ar).toMatch(/<bdi dir="ltr">shadcn<\/bdi>/)
+  })
+})
+
+// The section on Fasla's own command (CLI 0.11.0). Held until the CLI is on npm.
+describe("Install Pro blocks page: the Fasla command section", () => {
+  const page = read(PAGE)
+  const en = JSON.parse(read("messages/en.json")).docs.blocksInstall.fasla
+  const ar = JSON.parse(read("messages/ar.json")).docs.blocksInstall.fasla
+
+  test("shows the command with @latest and a Pro item, after the existing-project steps and before CI", () => {
+    expect(page).toContain("const ADD_FASLA = `npx @smicolon/fasla-ui@latest add @fasla-pro/${EXAMPLE_BLOCK}`")
+    expect(page.indexOf('i("fasla.title")')).toBeGreaterThan(page.indexOf('i("existing.title")'))
+    expect(page.indexOf('i("fasla.title")')).toBeLessThan(page.indexOf('i("ci.title")'))
+  })
+
+  test("five keys in both languages; the token is read from FASLA_PRO_TOKEN and no file is named", () => {
+    expect(Object.keys(en)).toEqual(["title", "body", "token", "same", "safe"])
+    expect(Object.keys(ar)).toEqual(Object.keys(en))
+    for (const text of [JSON.stringify(en), JSON.stringify(ar)]) {
+      expect(text).toContain("FASLA_PRO_TOKEN")
+      expect(text).not.toMatch(/\.env|components\.json/)
+      expect(text).not.toMatch(/fpro_[A-Za-z0-9]/)
+    }
+  })
+
+  test("the text lives in docs.blocksInstall, which the browser payload drops", async () => {
+    const { clientMessages } = await import("../lib/pro-install-page.ts")
+    const messages = JSON.parse(read("messages/en.json"))
+    expect(clientMessages(messages).docs).not.toHaveProperty("blocksInstall")
   })
 })
