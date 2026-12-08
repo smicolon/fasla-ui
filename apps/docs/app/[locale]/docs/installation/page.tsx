@@ -164,7 +164,7 @@ export default async function InstallationPage({
           <h3 id="inverse-tokens" className="scroll-mt-24 text-xl font-semibold">
             {i("inverseTitle")}
           </h3>
-          <p className="text-muted-foreground">{i.rich("inverseBody", inlineCode)}</p>
+          <p className="text-muted-foreground">{i.rich("inverseBody", flagCode)}</p>
           <p className="text-muted-foreground">{i.rich("inverseFallback", inlineCode)}</p>
           <p className="text-sm font-medium">{i.rich("inverseTailwind4", inlineCode)}</p>
           <CodeBlock language="css">{INVERSE_CSS}</CodeBlock>
