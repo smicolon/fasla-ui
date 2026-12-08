@@ -331,6 +331,15 @@ describe("Pro gallery: preview only", () => {
     for (const label of ["labels.viewport", "labels.theme", "labels.language"]) expect(source).toContain(`label={${label}}`)
   })
 
+  test("a family page's title has no Pro badge; each card keeps its own Free or Pro label", () => {
+    const page = read(FAMILY_PAGE)
+    expect(page).not.toContain("proBadge")
+    expect(page).toContain("<GalleryHeading name={name} />")
+    const heading = read("components/pro-gallery-page.tsx")
+    expect(heading).toContain("proBadge ? (")
+    expect(read(COMPONENT)).toContain("{labels.proBadge}")
+  })
+
   test("the labels in both languages", () => {
     const en = JSON.parse(read("messages/en.json")).docs.blocksGallery
     const ar = JSON.parse(read("messages/ar.json")).docs.blocksGallery
