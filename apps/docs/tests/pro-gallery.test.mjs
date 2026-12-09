@@ -331,6 +331,20 @@ describe("Pro gallery: preview only", () => {
     for (const label of ["labels.viewport", "labels.theme", "labels.language"]) expect(source).toContain(`label={${label}}`)
   })
 
+  test("a page title has no Free or Pro badge (Pro template pages aside); each card keeps its own Free or Pro label", () => {
+    const page = read(FAMILY_PAGE)
+    expect(page).not.toMatch(/proBadge|freeBadge/)
+    // Both branches (Free only, and the Pro gallery) use the bare heading: no Free badge on Navbar either.
+    expect(page.match(/<GalleryHeading name=\{name\} \/>/g)).toHaveLength(2)
+    expect(read("app/[locale]/docs/templates/mahaam/page.free.tsx")).toContain("<GalleryHeading name={name} />")
+    // Only a Pro template page keeps its label.
+    expect(read("app/[locale]/docs/templates/[template]/page.pro.tsx")).toContain('<GalleryHeading name={name} proBadge={g("proBadge")} />')
+    const heading = read("components/pro-gallery-page.tsx")
+    expect(heading).toContain("proBadge ? (")
+    expect(heading).toContain("export function GalleryHeading({ name, proBadge }: { name: string; proBadge?: string })")
+    expect(read(COMPONENT)).toContain("{labels.proBadge}")
+  })
+
   test("the labels in both languages", () => {
     const en = JSON.parse(read("messages/en.json")).docs.blocksGallery
     const ar = JSON.parse(read("messages/ar.json")).docs.blocksGallery

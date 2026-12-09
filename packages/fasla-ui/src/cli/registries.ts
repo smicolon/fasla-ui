@@ -138,7 +138,7 @@ export async function resolveSource(config: { registries?: unknown } | undefined
   if (missing.length > 0) {
     throw new RegistryConfigError(
       `Registry "${namespace}" requires the following environment variables: ${missing.join(", ")}. ` +
-        `Set ${missing.length === 1 ? "it" : "them"} in your environment or in .env.local.`
+        `Set ${missing.length === 1 ? "it" : "them"} as ${missing.length === 1 ? "an environment variable" : "environment variables"} (or in .env.local; never commit ${missing.length === 1 ? "it" : "them"}).`
     )
   }
   if (params.size > 0) urlTemplate += `${urlTemplate.includes("?") ? "&" : "?"}${params.toString()}`
@@ -168,7 +168,7 @@ export async function resolveSource(config: { registries?: unknown } | undefined
  * troubleshooting table.
  */
 const MESSAGES: Record<string, string> = {
-  missing_token: "missing_token (401): the registry got no token. Set FASLA_PRO_TOKEN in your environment or .env.local, and check the Authorization header in components.json.",
+  missing_token: "missing_token (401): the registry got no token. Set FASLA_PRO_TOKEN as an environment variable (or in .env.local; never commit it), and check the Authorization header in components.json.",
   invalid_token: "invalid_token (401): this token is not valid. Copy it again from your Fasla Pro license page.",
   https_required: "https_required (400): the registry only answers over https. Use an https:// address in components.json; if the token went over http, rotate it.",
   inactive: "inactive (403): this license is not active (refunded, or removed from the team). Check your billing page or write to support.",
@@ -184,7 +184,7 @@ export function responseError(namespace: string, name: string, status: number, b
   const sent = body && typeof body === "object" ? (body as { error?: unknown }) : {}
   const code = typeof sent.error === "string" && sent.error in MESSAGES ? sent.error : BY_STATUS[status]
   if (!code) {
-    const text = status === 401 ? "the token was refused (401). Check FASLA_PRO_TOKEN." : `the registry answered ${status}.`
+    const text = status === 401 ? "the token was refused (401). Check FASLA_PRO_TOKEN: set it as an environment variable (or in .env.local; never commit it)." : `the registry answered ${status}.`
     return new RegistryResponseError(`Could not fetch ${namespace}/${name}: ${text}`, undefined, status)
   }
   return new RegistryResponseError(`${namespace}/${name}: ${MESSAGES[code]}`, code, status)

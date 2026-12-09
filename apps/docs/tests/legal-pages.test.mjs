@@ -122,7 +122,7 @@ describe("legal pages", () => {
   test("answers the same redirects at the edge in public/_redirects", () => {
     const rules = read("public/_redirects")
       .split("\n")
-      .filter((line) => line && !line.startsWith("#") && !line.startsWith("/:locale/docs/blocks/"))
+      .filter((line) => line && !line.startsWith("#") && !line.startsWith("/:locale/docs/blocks/") && !/^\/docs(\/|\s)/.test(line))
       .map((line) => line.split(/\s+/))
     const expected = [
       ...Object.entries(bareLegalRedirects).flatMap(([name, to]) => [[`/${name}`, to, "301"], [`/${name}/`, to, "301"]]),

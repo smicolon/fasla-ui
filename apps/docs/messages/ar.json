@@ -264,7 +264,7 @@
       "getStartedTitle": "ابدأ",
       "getStartedBody": "ثبّت أداة الأوامر (CLI) وأضف أول مكوّن.",
       "features": {
-        "components": "<strong>{count} مكوّنًا</strong> بين {primitives} مكوّنًا أساسيًا و{effects} تأثيرات",
+        "components": "<strong>{count} مكوّنًا</strong> بين {primitives} مكوّنًا أساسيًا و{effects} تأثيرات. زر الأيقونة جزء من الزر وله صفحته الخاصة، لذلك يظهر في القوائم أدناه أيضًا.",
         "accessible": "<strong>إتاحة الوصول (accessibility)</strong> مدروسة من البداية، ومنها التنقّل بلوحة المفاتيح",
         "animated": "<strong>حركة</strong> سلسة بمكتبة Framer Motion، تحترم إعداد تقليل الحركة",
         "typescript": "<strong>TypeScript</strong> في الشيفرة كلها، مع أنواع كاملة",
@@ -402,7 +402,7 @@
         "initCi": "من دون طرفية، كما في بيئة <bdi>CI</bdi> أو طرفية الوكيل البرمجي، لا يستطيع الأمر <code>init</code> أن يسأل، فينتهي بخطأ ولا يكتب شيئًا ما لم تمرّر <code>--yes</code>، أو الخيارات <code>--path</code>، <code>--style</code>، <code>--theme</code> كلها. هذا الأمر يقبل القيم الافتراضية ويستخدم ألوان فاصلة (أضف <code>--theme brand</code> لتبقى ألوانك):",
         "init": "1. جهّز فاصلة (مرة واحدة). يكتب هذا الأمر ملف <code>components.json</code> والثيم والأدوات المساعدة.",
         "registry": "2. أضف سجل Pro إلى ملف <code>components.json</code>، بجانب المداخل الأخرى داخل <code>\"registries\"</code>. افعل ذلك بعد الخطوة الأولى لأن الأمر يعيد كتابة الملف.",
-        "token": "3. أضف رمز السجل إلى ملف <code>.env.local</code>، وأبقِ الملف خارج git.",
+        "token": "3. اضبط <code>FASLA_PRO_TOKEN</code> بوصفه متغيّر بيئة (أو في الملف <code>.env.local</code>؛ ولا تضفه إلى git أبدًا).",
         "add": "4. ثبّت كتلة."
       },
       "existing": {
@@ -411,13 +411,13 @@
         "commit": "1. احفظ تعديلاتك في git، فهو نسختك الاحتياطية، وقد يستبدل تثبيت الكتلة ملفات عدّلتها.",
         "theme": "2. أضف ثيم فاصلة (مرة واحدة). يضيف توكنز الألوان (<code>soft</code>، <code>success</code>، <code>warning</code>، <code>info</code>) وخط Cairo، وتبقى ألوان علامتك كما هي.",
         "font": "في Next.js 16: في مشروع أُعدّ بالأمر <code>shadcn init</code>، قد يظهر النص الإنجليزي بخط ذي زوائد بعد هذه الخطوة. يكتب هذا الأمر السطر <code>--font-sans: var(--font-sans);</code> في الملف <code>app/globals.css</code>. غيّر السطر إلى <code>--font-sans: var(--font-geist-sans);</code>، ثم أعد تشغيل خادم التطوير. أمر الإعداد في فاصلة يكتب السطر الصحيح بنفسه.",
-        "registry": "3. أضف مدخل سجل Pro إلى ملف <code>components.json</code>، والرمز إلى ملف <code>.env.local</code>، تمامًا كما في الخطوتين 2 و3 من المشروع الجديد.",
+        "registry": "3. أضف مدخل سجل Pro إلى ملف <code>components.json</code>، كما في الخطوة 2 من المشروع الجديد. اضبط <code>FASLA_PRO_TOKEN</code> بوصفه متغيّر بيئة (أو في الملف <code>.env.local</code>؛ ولا تضفه إلى git أبدًا).",
         "add": "4. ثبّت كتلة. إن طلب shadcn استبدال ملفات مثل <code>button.tsx</code> فأجب بنعم: هذه نسخ فاصلة التي تحتاجها الكتل."
       },
       "fasla": {
         "title": "التثبيت بأمر فاصلة",
         "body": "يمكنك أيضًا تثبيت عنصر من Pro بالأمر الخاص بفاصلة بدل أمر <bdi>shadcn</bdi>. جهّز سجل Pro أولًا كما في الخطوات السابقة، ثم شغّل:",
-        "token": "يأتي الرمز من صفحة الرخصة في لوحة التحكم، حيث تنشئه، ويظهر مرة واحدة فقط. يقرأ الأمر الرمز من متغيّر البيئة <code>FASLA_PRO_TOKEN</code>، لذلك يجب ضبط هذا المتغيّر عند تشغيله.",
+        "token": "يأتي الرمز من صفحة الرخصة في لوحة التحكم، حيث تنشئه، ويظهر مرة واحدة فقط. اضبط <code>FASLA_PRO_TOKEN</code> بوصفه متغيّر بيئة (أو في الملف <code>.env.local</code>؛ ولا تضفه إلى git أبدًا). افعل ذلك قبل تشغيل الأمر.",
         "same": "يثبّت الأمران عناصر Pro نفسها، فاستخدم ما تفضّله.",
         "safe": "لا تلصق رمزك في أمر تكتبه للوكيل، ولا في لقطة شاشة، ولا في أي ملف تضيفه إلى git."
       },
@@ -440,7 +440,7 @@
         "action": "ما تفعله",
         "noEnv": {
           "meaning": "لم يجد shadcn رمزًا",
-          "action": "أضف <code>FASLA_PRO_TOKEN</code> إلى ملف <code>.env.local</code> أو صدّره في الطرفية"
+          "action": "اضبط <code>FASLA_PRO_TOKEN</code> بوصفه متغيّر بيئة (أو في الملف <code>.env.local</code>؛ ولا تضفه إلى git أبدًا)."
         },
         "missing": {
           "meaning": "الطلب بلا رمز",
@@ -3044,7 +3044,7 @@
       "lead": "يساعد دليل Pro وكيل البرمجة لديك على العمل مع كتل فاصلة Pro. ويحتاج إلى رمز السجل الخاص بك.",
       "before": {
         "title": "قبل أن تبدأ",
-        "body": "جهّز سجل Pro ورمزك كما تبيّن صفحة <link>تثبيت كتل Pro</link>. وأبقِ الرمز خارج git وخارج الأوامر التي تكتبها للوكيل."
+        "body": "اضبط <code>FASLA_PRO_TOKEN</code> بوصفه متغيّر بيئة (أو في الملف <code>.env.local</code>؛ ولا تضفه إلى git أبدًا). وجهّز سجل Pro كما تبيّن صفحة <install>تثبيت كتل Pro</install>. وإذا أجاب التثبيت برمز الحالة 401 أو 403، فراجع <trouble>إن حدثت مشكلة</trouble> في تلك الصفحة. وأبقِ الرمز خارج الأوامر التي تكتبها للوكيل."
       },
       "install": {
         "title": "ثبّت الدليل",

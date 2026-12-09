@@ -30,7 +30,8 @@ export default async function InstallationPage({
 
   // Commands, file names and code stay Latin in both locales; the sentence
   // around them is the locale's.
-  const rich = { code: (chunks: React.ReactNode) => <code>{chunks}</code> }
+  // A long address in running text breaks inside the word rather than push the page wider (375px).
+  const rich = { code: (chunks: React.ReactNode) => <code className="[overflow-wrap:anywhere]">{chunks}</code> }
   // The same pill as inlineCode, but a flag or a path never breaks across lines.
   const flagCode = {
     code: (chunks: React.ReactNode) => (
@@ -164,7 +165,7 @@ export default async function InstallationPage({
           <h3 id="inverse-tokens" className="scroll-mt-24 text-xl font-semibold">
             {i("inverseTitle")}
           </h3>
-          <p className="text-muted-foreground">{i.rich("inverseBody", inlineCode)}</p>
+          <p className="text-muted-foreground">{i.rich("inverseBody", flagCode)}</p>
           <p className="text-muted-foreground">{i.rich("inverseFallback", inlineCode)}</p>
           <p className="text-sm font-medium">{i.rich("inverseTailwind4", inlineCode)}</p>
           <CodeBlock language="css">{INVERSE_CSS}</CodeBlock>

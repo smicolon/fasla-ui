@@ -35,7 +35,7 @@ export async function BlockFamilyPage({ locale, family }: { locale: string; fami
     return (
       <div className="space-y-8">
         <div className="space-y-4">
-          <GalleryHeading name={name} freeBadge={g("free.badge")} />
+          <GalleryHeading name={name} />
           <p className="text-xl text-muted-foreground">{f("lead")}</p>
         </div>
         <FreeFamilyGallery base={base} family={free} locale={frameLocale} labels={galleryLabels(g)} />
@@ -57,7 +57,7 @@ export async function BlockFamilyPage({ locale, family }: { locale: string; fami
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <GalleryHeading name={name} proBadge={g("proBadge")} />
+        <GalleryHeading name={name} />
         {withCode ? (
           <p className="text-xl text-muted-foreground">
             {g(`lead.${withCode.messages}`)} {g("try")}

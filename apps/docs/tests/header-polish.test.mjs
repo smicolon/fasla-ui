@@ -119,3 +119,11 @@ describe("The GitHub link", () => {
     expect(menu).toContain('{ target: "_blank", rel: "noopener noreferrer" }')
   })
 })
+
+describe("The docs header at tablet width", () => {
+  test("the five links take less room from 768px up to the desktop width, so the bar fits", () => {
+    const header = read("components/site-header.tsx")
+    expect(header.match(/className="px-2 py-1\.5 [^"]* lg:px-3"/g)).toHaveLength(5)
+    expect(header).not.toMatch(/className="px-3 py-1\.5 text-sm text-muted-foreground/)
+  })
+})

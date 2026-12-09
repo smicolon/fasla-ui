@@ -76,3 +76,13 @@ describe("Installation: Without questions block", () => {
     expect(t.cliFlagsExample).toBe("أمثلة:")
   })
 })
+
+describe("Installation page: no overflow at 375px, and the inverse tokens stay on one line", () => {
+  const page = readFileSync(path.resolve(import.meta.dir, "../app/[locale]/docs/installation/page.tsx"), "utf8")
+  test("the inverse paragraph's class names never break at their hyphens", () => {
+    expect(page).toContain('i.rich("inverseBody", flagCode)')
+  })
+  test("a long address in running text may break inside the word", () => {
+    expect(page).toContain('<code className="[overflow-wrap:anywhere]">{chunks}</code>')
+  })
+})

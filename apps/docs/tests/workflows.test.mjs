@@ -150,6 +150,18 @@ describe("release.yml privileges", () => {
     }
   })
 
+  test("the build job checks the built output is free-only and runs the tests, after the build and before packing", () => {
+    const runs = jobs.build.steps.map((step) => String(step.run ?? ""))
+    const at = (text) => runs.findIndex((run) => run.includes(text))
+    expect(at("bun run build")).toBeGreaterThan(-1)
+    expect(at("node scripts/check-free-only.mjs --built")).toBeGreaterThan(at("bun run build"))
+    expect(at("bun run test")).toBeGreaterThan(at("bun run build"))
+    expect(at("npm pack")).toBeGreaterThan(at("node scripts/check-free-only.mjs --built"))
+    expect(at("npm pack")).toBeGreaterThan(at("bun run test"))
+    // Neither step may fail quietly.
+    for (const step of jobs.build.steps) if (String(step.run ?? "").includes("check-free-only") || step.run === "bun run test") expect(step["continue-on-error"]).toBeUndefined()
+  })
+
   test("the dry-run job runs only on a manual run without a tag", () => {
     expect(String(jobs["publish-dry-run"].if)).toContain("workflow_dispatch")
     expect(String(jobs["publish-dry-run"].if)).toContain("inputs.tag == ''")

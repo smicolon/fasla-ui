@@ -115,6 +115,17 @@ describe("the CLI with no terminal", () => {
     expect(await fs.pathExists(path.join(dir, "components.json"))).toBe(false)
   }, 30_000)
 
+  it("init with no Tailwind CSS file says so and writes nothing, instead of failing with ENOENT", async () => {
+    const dir = await fixture()
+    await fs.remove(path.join(dir, "src/app/globals.css"))
+    const { code, out } = await cli(dir, "init", "--yes", "--theme", "fasla")
+    expect(code).toBe(1)
+    expect(out).toContain("the Tailwind CSS file src/app/globals.css does not exist")
+    expect(out).toContain("Nothing was written.")
+    expect(out).not.toContain("ENOENT")
+    expect(await fs.pathExists(path.join(dir, "components.json"))).toBe(false)
+  }, 30_000)
+
   it("init with the flags, then add button: files land where the printed imports say", async () => {
     const dir = await fixture()
     const init = await cli(dir, "init", "--path", "src/components/ui", "--style", "new-york", "--theme", "brand", "--no-install")

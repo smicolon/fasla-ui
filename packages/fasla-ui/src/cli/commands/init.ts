@@ -255,6 +255,16 @@ Examples (a new project):
       const aliases = config.aliases ?? {}
       const utilsAlias = aliases.utils ?? "@/lib/utils"
       const css = typeof config.tailwind?.css === "string" ? config.tailwind.css : style.css
+      // The theme goes into the Tailwind CSS file; without it the theme step
+      // fails with a bare ENOENT. Stop before anything is written.
+      if (options.install !== false && !(await fs.pathExists(path.join(cwd, css)))) {
+        console.log(chalk.red(`Error: the Tailwind CSS file ${css} does not exist, and Fasla adds its theme to it.`))
+        console.log(
+          `Create it (with ${chalk.cyan('@import "tailwindcss";')} for Tailwind 4, or the three ${chalk.cyan("@tailwind")} lines for Tailwind 3), ` +
+            `or set "tailwind.css" in components.json to your CSS file, then run init again. Nothing was written.`
+        )
+        process.exit(1)
+      }
       const layout = style.rsc ? await findLayout(cwd) : undefined
       const utilsFile = `${aliasToPath(utilsAlias, aliasRoot.root)}.ts`
       // Tailwind 3's config too: the theme items merge their colours, type sizes

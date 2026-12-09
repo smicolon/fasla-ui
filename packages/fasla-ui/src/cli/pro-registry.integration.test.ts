@@ -233,6 +233,7 @@ describe("what each registry error says", () => {
   it("a missing environment variable", async () => {
     const { out, dir } = await fail(["@fasla-pro/hero-zz-test"], { env: {} })
     expect(out).toContain("requires the following environment variables: FASLA_PRO_TOKEN")
+    expect(out).toContain("as an environment variable (or in .env.local; never commit it)")
     expect(out).toContain("Nothing was written.")
     expect(await exists(dir, "src/components")).toBe(false)
   }, 60_000)
@@ -240,6 +241,7 @@ describe("what each registry error says", () => {
   it("missing_token (401): an entry with no Authorization header", async () => {
     const { out } = await fail(["@fasla-pro/hero-zz-test"], { registries: { "@fasla-pro": proEntry(undefined, false) } })
     expect(out).toContain("missing_token (401)")
+    expect(out).toContain("Set FASLA_PRO_TOKEN as an environment variable (or in .env.local; never commit it)")
   }, 60_000)
 
   it("invalid_token (401), and a server that echoes what it was sent", async () => {

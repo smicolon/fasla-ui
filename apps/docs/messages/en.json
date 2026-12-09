@@ -264,7 +264,7 @@
       "getStartedTitle": "Get started",
       "getStartedBody": "Install the CLI and add your first component.",
       "features": {
-        "components": "<strong>{count} components</strong> — {primitives} UI primitives and {effects} effects",
+        "components": "<strong>{count} components</strong> — {primitives} UI primitives and {effects} effects. Icon Button is part of Button and has its own page, so the lists below show it too.",
         "accessible": "<strong>Accessible</strong> — built with accessibility in mind, keyboard navigation included",
         "animated": "<strong>Animated</strong> — smooth animations with Framer Motion, respects reduced motion",
         "typescript": "<strong>TypeScript</strong> — 100% TypeScript with full type safety",
@@ -402,7 +402,7 @@
         "initCi": "Without a terminal (CI or an agent shell) <code>init</code> cannot ask, so it exits with an error and writes nothing unless you pass <code>--yes</code>, or all of <code>--path</code>, <code>--style</code> and <code>--theme</code>. This accepts the defaults and uses Fasla’s colours (use <code>--theme brand</code> to keep your own):",
         "init": "1. Set up Fasla (once). It writes <code>components.json</code>, the theme and the helpers.",
         "registry": "2. Add the Pro registry to <code>components.json</code>, next to the other entries in <code>\"registries\"</code>. Do this after the first step: <code>init</code> rewrites <code>components.json</code>.",
-        "token": "3. Add your registry token to <code>.env.local</code> and keep that file out of git.",
+        "token": "3. Set <code>FASLA_PRO_TOKEN</code> as an environment variable (or in <code>.env.local</code>; never commit it).",
         "add": "4. Install a block."
       },
       "existing": {
@@ -411,13 +411,13 @@
         "commit": "1. Commit your changes. Git is your backup: installing a block can replace files you edited.",
         "theme": "2. Add the Fasla theme (once). It adds the colour tokens (<code>soft</code>, <code>success</code>, <code>warning</code>, <code>info</code>) and the Cairo font. Your brand colours stay.",
         "font": "Next.js 16: in a project set up with <code>shadcn init</code>, English text can show in a serif font after this step. That command writes <code>--font-sans: var(--font-sans);</code> in <code>app/globals.css</code>. Change the line to <code>--font-sans: var(--font-geist-sans);</code>, then restart the dev server. Fasla’s <code>init</code> writes the right line itself.",
-        "registry": "3. Add the Pro registry entry to <code>components.json</code> and the token to <code>.env.local</code>, exactly as in steps 2 and 3 of the new project.",
+        "registry": "3. Add the Pro registry entry to <code>components.json</code>, as in step 2 of the new project. Set <code>FASLA_PRO_TOKEN</code> as an environment variable (or in <code>.env.local</code>; never commit it).",
         "add": "4. Install a block. If shadcn asks to replace files such as <code>button.tsx</code>, answer yes: these are the Fasla versions the blocks need."
       },
       "fasla": {
         "title": "Install with the Fasla command",
         "body": "You can also install a Pro item with Fasla’s own command instead of the shadcn one. Set up the Pro registry first, as in the steps above, then run:",
-        "token": "The token comes from the License page of your dashboard, where you create it; it is shown once. The command reads it from the <code>FASLA_PRO_TOKEN</code> environment variable, so that variable must be set when you run it.",
+        "token": "The token comes from the License page of your dashboard, where you create it; it is shown once. Set <code>FASLA_PRO_TOKEN</code> as an environment variable (or in <code>.env.local</code>; never commit it). Do this before you run the command.",
         "same": "Both commands install the same Pro items, so use the one you prefer.",
         "safe": "Never paste your token into a prompt, a screenshot or anything you commit."
       },
@@ -440,7 +440,7 @@
         "action": "What to do",
         "noEnv": {
           "meaning": "shadcn found no token",
-          "action": "Add <code>FASLA_PRO_TOKEN</code> to <code>.env.local</code>, or export it in your terminal"
+          "action": "Set <code>FASLA_PRO_TOKEN</code> as an environment variable (or in <code>.env.local</code>; never commit it)."
         },
         "missing": {
           "meaning": "The request had no token",
@@ -3044,7 +3044,7 @@
       "lead": "The Pro agent guide helps your coding agent work with Fasla Pro blocks. It needs your registry token.",
       "before": {
         "title": "Before you start",
-        "body": "Set up the Pro registry and your token as the <link>Install Pro blocks</link> page shows. Keep the token out of git and out of prompts."
+        "body": "Set <code>FASLA_PRO_TOKEN</code> as an environment variable (or in <code>.env.local</code>; never commit it). Set up the Pro registry as the <install>Install Pro blocks</install> page shows. If the install answers 401 or 403, see <trouble>If something goes wrong</trouble> on that page. Keep the token out of prompts."
       },
       "install": {
         "title": "Install the guide",
