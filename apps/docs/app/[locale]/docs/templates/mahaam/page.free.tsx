@@ -31,7 +31,7 @@ export default async function MahaamPage({ params }: { params: Promise<{ locale:
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <GalleryHeading name={name} freeBadge={g("free.badge")} />
+        <GalleryHeading name={name} />
         <p className="text-xl text-muted-foreground">
           {items("mahaam.kind")}. {g("free.template")}
         </p>

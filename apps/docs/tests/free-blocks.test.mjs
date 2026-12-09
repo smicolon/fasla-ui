@@ -145,7 +145,8 @@ describe("Free blocks: the page and the sidebar", () => {
 
   test("Mahaam's page is free: its Free label, preview, code and install command", () => {
     const page = read("app/[locale]/docs/templates/mahaam/page.free.tsx")
-    expect(page).toContain('<GalleryHeading name={name} freeBadge={g("free.badge")} />')
+    expect(page).toContain("<GalleryHeading name={name} />")
+    expect(page).not.toMatch(/freeBadge|proBadge/)
     expect(page).toContain("<FreeTemplate")
   })
 

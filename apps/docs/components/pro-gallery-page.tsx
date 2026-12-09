@@ -38,16 +38,12 @@ export function galleryLabels(g: GalleryT): GalleryLabels {
   }
 }
 
-/** The page's heading and, when given, its label: Free, or Pro (template pages). */
-export function GalleryHeading({ name, proBadge, freeBadge }: { name: string; proBadge?: string; freeBadge?: string }) {
+/** The page's heading. No badge next to a page title, except a Pro template page's own Pro label. */
+export function GalleryHeading({ name, proBadge }: { name: string; proBadge?: string }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <h1 className="text-4xl font-bold">{name}</h1>
-      {freeBadge ? (
-        <Badge variant="soft" tone="success" size="md">
-          {freeBadge}
-        </Badge>
-      ) : proBadge ? (
+      {proBadge ? (
         <Badge variant="soft" tone="primary" size="md">
           {proBadge}
         </Badge>
