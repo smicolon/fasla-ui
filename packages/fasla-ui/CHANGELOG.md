@@ -1,5 +1,12 @@
 # @smicolon/fasla-ui
 
+## [0.11.1](https://github.com/smicolon/fasla-ui/compare/fasla-ui-v0.11.0...fasla-ui-v0.11.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* tidy the docs, token wording and init CSS error (v1.1) ([#132](https://github.com/smicolon/fasla-ui/issues/132)) ([fe2edcb](https://github.com/smicolon/fasla-ui/commit/fe2edcbcc8c912b3cb5e9678e44af82b997b9e76))
+
 ## [0.11.0](https://github.com/smicolon/fasla-ui/compare/fasla-ui-v0.10.0...fasla-ui-v0.11.0) (2026-12-08)
 
 
