@@ -198,6 +198,9 @@ describe("Docs section: content of the new pages", () => {
       expect(body).not.toMatch(/components\.json|missing_token|invalid_token|inactive/)
     }
     expect(page).toContain("`${PRO_INSTALL_PATH}#trouble`")
+    // In Arabic a status code is "رمز الحالة"; "الرمز" alone means the token.
+    expect(ar.docs.agentGuidePro.before.body).toContain("برمز الحالة 401 أو 403")
+    expect(ar.docs.agentGuidePro.before.body).not.toContain("بالرمز 401")
     expect(read("app/[locale]/docs/install-pro-blocks/page.pro.tsx")).toContain('<section id="trouble"')
     // No real token: the page shows no token line at all; the token's name appears only as a file or variable name, never with a value.
     expect(page + text).not.toMatch(/fpro_[A-Za-z0-9]/)
