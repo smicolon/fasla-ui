@@ -3039,6 +3039,22 @@
         "body": "Every block shows its own command on its page. Browse the <link>Blocks pages</link> and copy the command under the block you want."
       }
     },
+    "figmaFile": {
+      "title": "Get the Figma file",
+      "lead": "Get your copy of the Fasla Figma file from your Fasla account.",
+      "steps": {
+        "signIn": "Sign in to your Fasla account.",
+        "purchases": "Open the Purchases page.",
+        "card": "Find the Figma file card and press its button. The Free plan sees the Free Figma file. Pro and Team see the Pro Figma file.",
+        "figma": "Sign in to Figma first, then duplicate the file to your drafts."
+      },
+      "free": {
+      "open": "Open the Free Figma file",
+      "newTab": "(opens in a new tab)",
+      "duplicate": "In Figma, use “<name>Duplicate to your drafts</name>” to get your own copy."
+    },
+    "note": "Team members see the same card through the team owner’s plan."
+    },
     "agentGuidePro": {
       "title": "Agent guide (Pro)",
       "lead": "The Pro agent guide helps your coding agent work with Fasla Pro blocks. It needs your registry token.",

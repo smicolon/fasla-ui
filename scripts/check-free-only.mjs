@@ -14,7 +14,8 @@
  *   2c. no free block file, block test or block story names a block that is
  *      not free: no `<family>-…` registry name outside free-blocks.json, and no
  *      `<Family>…` component that no free file declares;
- *   3. no tracked text file carries the premium marker or a Figma link;
+ *   3. no tracked text file carries the premium marker or a Figma link
+ *      other than the public Free file's;
  *   4. with --built, the built registry in apps/docs/public/r and the npm
  *      tarball hold only free items (run it after `bun run build`);
  *   5. the free agent guide (packages/fasla-ui/agent-guide) names no private side:
@@ -213,6 +214,10 @@ else ok(`${blockFiles.length} free block, test and story files name only free bl
 // Spelled in parts, so this file does not carry what it looks for.
 const MARKER = ["@fasla", "premium"].join("-")
 const FIGMA_LINK = ["figma", "com/"].join(".")
+// The one Figma address allowed: the public Free file (FIGMA_FREE_FILE_URL in
+// apps/docs/lib/pro-install-page.ts, which a test keeps equal to this). Any
+// other Figma address, the Pro file's included, still fails.
+const FIGMA_FREE_FILE = ["https://www.", FIGMA_LINK, "design/aSuvZnw85cR9tYYylSezk8/Fasla-Free"].join("")
 const TEXT = /\.(c?[jt]sx?|mjs|mts|json|md|mdx|css|html|ya?ml|sh|txt)$/
 const textHits = []
 for (const file of tracked) {
@@ -221,7 +226,7 @@ for (const file of tracked) {
   if (!existsSync(full)) continue
   const text = readFileSync(full, "utf8")
   if (text.includes(MARKER)) textHits.push(`${file} (premium marker)`)
-  if (text.includes(FIGMA_LINK)) textHits.push(`${file} (Figma link)`)
+  if (text.replaceAll(FIGMA_FREE_FILE, "").includes(FIGMA_LINK)) textHits.push(`${file} (Figma link)`)
 }
 if (textHits.length) fail(`text files carry Pro or Figma traces: ${textHits.slice(0, 5).join("; ")}`)
 else ok("no tracked text file carries the premium marker or a Figma link")

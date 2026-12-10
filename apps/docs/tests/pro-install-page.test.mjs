@@ -44,7 +44,7 @@ describe("Install blocks page: the launch-day switch", () => {
       expect(out.routes).not.toContain(PATH)
       expect(out.blocks).toEqual([])
       // Only the free agent guide is left of the Docs section's extra pages.
-      expect(out.docs.map((route) => route.path)).toEqual(["/docs/agent-guide/"])
+      expect(out.docs.map((route) => route.path)).toEqual(["/docs/agent-guide/", "/docs/get-the-figma-file/"])
       expect(out.routes).not.toContain("/docs/agent-guide-pro/")
       expect(out.sitemap.filter((url) => url.includes("/docs/blocks/"))).toEqual([])
     }
@@ -58,6 +58,7 @@ describe("Install blocks page: the launch-day switch", () => {
       { path: PATH, h1: "Install Pro blocks", ar: "تثبيت كتل Pro" },
       { path: "/docs/agent-guide/", h1: "Agent guide (Free)", ar: "دليل الوكيل (المجاني)" },
       { path: "/docs/agent-guide-pro/", h1: "Agent guide (Pro)", ar: "دليل الوكيل (Pro)" },
+      { path: "/docs/get-the-figma-file/", h1: "Get the Figma file", ar: "الحصول على ملف Figma" },
     ])
     expect(out.blocks.map((route) => route.path)).not.toContain(PATH)
     // Navbar is free in full: it is on the Free blocks page, not in this list.
