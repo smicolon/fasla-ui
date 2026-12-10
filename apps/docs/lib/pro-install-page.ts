@@ -28,6 +28,13 @@ export const INSTALL_FREE_PAGE_PATH = "/docs/install-blocks/" as const
 /** The "Get the Figma file" page's route, always built, last in the Docs sidebar. */
 export const FIGMA_FILE_PATH = "/docs/get-the-figma-file/" as const
 
+/**
+ * The public Free Figma file, the only Figma link in this repository (the Pro
+ * file is reachable from the dashboard's Purchases page alone). No node-id or
+ * other query. scripts/check-free-only.mjs allows exactly this address.
+ */
+export const FIGMA_FREE_FILE_URL = "https://www.figma.com/design/aSuvZnw85cR9tYYylSezk8/Fasla-Free" as const
+
 /** The free agent guide's route, always built. */
 export const AGENT_GUIDE_PATH = "/docs/agent-guide/" as const
 
