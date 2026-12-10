@@ -30,6 +30,10 @@ describe("Get the Figma file: the Free file link", () => {
     expect(en.docs.figmaFile.free.open).toBe("Open the Free Figma file")
     expect(ar.docs.figmaFile.free.open).toBe("افتح ملف Figma المجاني")
     expect(en.docs.figmaFile.free.duplicate).toContain("Duplicate to your drafts")
+    // Figma's menu name stays English in both languages, in its own left-to-right unit.
+    for (const messages of [en, ar]) expect(messages.docs.figmaFile.free.duplicate).toContain("<name>Duplicate to your drafts</name>")
+    expect(ar.docs.figmaFile.free.duplicate).not.toContain("نسخ إلى")
+    expect(read(PAGE)).toContain('<bdi dir="ltr">{chunks}</bdi>')
     expect(Object.keys(ar.docs.figmaFile.free)).toEqual(Object.keys(en.docs.figmaFile.free))
     expect(Object.keys(ar.docs.figmaFile)).toEqual(Object.keys(en.docs.figmaFile))
   })

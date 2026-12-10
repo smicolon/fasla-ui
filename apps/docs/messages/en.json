@@ -3051,7 +3051,7 @@
       "free": {
       "open": "Open the Free Figma file",
       "newTab": "(opens in a new tab)",
-      "duplicate": "In Figma, use “Duplicate to your drafts” to get your own copy."
+      "duplicate": "In Figma, use “<name>Duplicate to your drafts</name>” to get your own copy."
     },
     "note": "Team members see the same card through the team owner’s plan."
     },

@@ -48,7 +48,10 @@ export default async function GetTheFigmaFilePage({ params }: { params: Promise<
           {i("free.open")}
           <span className="sr-only"> {i("free.newTab")}</span>
         </a>
-        <p className="text-sm text-muted-foreground">{i("free.duplicate")}</p>
+        <p className="text-sm text-muted-foreground">{i.rich("free.duplicate", {
+            // Figma's menu name is English in both languages: its own left-to-right unit, so an Arabic sentence never splits it.
+            name: (chunks) => <bdi dir="ltr">{chunks}</bdi>,
+          })}</p>
       </div>
 
       <p className="rounded-lg border border-border p-4 text-sm">{i("note")}</p>
