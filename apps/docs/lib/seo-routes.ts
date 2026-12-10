@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { locales, defaultLocale, type Locale } from "@/i18n/routing"
 import { registryCounts } from "@/lib/registry"
-import { AGENT_GUIDE_PATH, AGENT_GUIDE_PRO_PATH, INSTALL_FREE_PAGE_PATH, PRO_INSTALL_PATH } from "@/lib/pro-install-page"
+import { AGENT_GUIDE_PATH, AGENT_GUIDE_PRO_PATH, FIGMA_FILE_PATH, INSTALL_FREE_PAGE_PATH, PRO_INSTALL_PATH } from "@/lib/pro-install-page"
 import { FREE_BLOCKS_PATH, freeCount } from "@/lib/free-blocks"
 import { FIGMA_FAMILIES, FREE_FAMILY_PAGES, GALLERY_FAMILIES, GALLERY_TEMPLATES, NAVBAR_PATH, familyKey } from "@/lib/pro-gallery"
 
@@ -69,7 +69,7 @@ type TemplatesRoute = {
 /** A page of the Docs section after Installation. Its body is Arabic on /ar. */
 type DocsRoute = {
   kind: "docs"
-  path: typeof INSTALL_FREE_PAGE_PATH | typeof PRO_INSTALL_PATH | typeof AGENT_GUIDE_PATH | typeof AGENT_GUIDE_PRO_PATH
+  path: typeof INSTALL_FREE_PAGE_PATH | typeof PRO_INSTALL_PATH | typeof FIGMA_FILE_PATH | typeof AGENT_GUIDE_PATH | typeof AGENT_GUIDE_PRO_PATH
   title: string
   description: string
   h1: string
@@ -761,7 +761,8 @@ const catalogue = [
 /**
  * The Docs section's own pages after Installation (kind "docs"): Install free
  * blocks (Free blocks switch), Install Pro blocks (Pro switch), Agent guide
- * (Free, always built) and Agent guide (Pro, Pro switch). The sidebar takes
+ * (Free, always built), Agent guide (Pro, Pro switch) and, last, Get the
+ * Figma file (always built). The sidebar takes
  * their names from here, so a page behind a switch has no name in the browser
  * while its switch is off. The page's heading is its sidebar name.
  */
@@ -791,6 +792,19 @@ const proInstallRoute = {
     description:
       "ثبّت كتل فاصلة Pro وقوالبها في مشروع shadcn/ui جديد أو قائم بأمر واحد، باستخدام رمز السجل الخاص بك.",
     h1: "تثبيت كتل Pro",
+  },
+} as const satisfies DocsRoute
+
+const figmaFileRoute = {
+  kind: "docs",
+  path: FIGMA_FILE_PATH,
+  title: "Get the Fasla Figma file | Fasla",
+  description: "Sign in, open the Purchases page and duplicate the Fasla Figma file to your Figma drafts.",
+  h1: "Get the Figma file",
+  ar: {
+    title: "احصل على ملف Figma الخاص بفاصلة | فاصلة",
+    description: "سجّل الدخول وافتح صفحة المشتريات، ثم انسخ ملف Figma الخاص بفاصلة إلى مسوداتك في Figma.",
+    h1: "الحصول على ملف Figma",
   },
 } as const satisfies DocsRoute
 
@@ -947,6 +961,7 @@ type CatalogueRoute =
   | (typeof catalogue)[number]
   | typeof installFreeBlocksRoute
   | typeof proInstallRoute
+  | typeof figmaFileRoute
   | typeof agentGuideRoute
   | typeof agentGuideProRoute
   | typeof freeRoute
@@ -972,6 +987,7 @@ export const routes: readonly CatalogueRoute[] = [
   ...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [proInstallRoute] : []),
   agentGuideRoute,
   ...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1" ? [agentGuideProRoute] : []),
+  figmaFileRoute,
   ...(process.env.NEXT_PUBLIC_FREE_BLOCKS === "1" ? [freeRoute] : []),
   ...(process.env.NEXT_PUBLIC_PRO_INSTALL_PAGE === "1"
     ? [

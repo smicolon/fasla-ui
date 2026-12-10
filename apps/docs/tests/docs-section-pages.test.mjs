@@ -38,33 +38,34 @@ const DOCS = `
 `
 
 // Her decision of 2026-12-08: the Docs sidebar is Introduction, Install free
-// components, Install free blocks, Install Pro blocks, Agent guide (Free) and
-// Agent guide (Pro); the pages behind a switch are hidden while it is off.
+// components, Install free blocks, Install Pro blocks, Agent guide (Free), Agent guide (Pro) and,
+// last (2026-12-10), Get the Figma file, which is always built; the pages behind a switch are hidden while it is off.
 describe("Docs section: the sidebar's pages and their switches", () => {
   test("both switches off: only the free agent guide follows Install free components", () => {
     const out = withSwitches(undefined, undefined, DOCS)
-    expect(out.en).toEqual(["Agent guide (Free)"])
+    expect(out.en).toEqual(["Agent guide (Free)", "Get the Figma file"])
     expect(out.routes).not.toContain("/docs/install-blocks/")
     expect(out.routes).not.toContain("/docs/install-pro-blocks/")
+    expect(out.routes).toContain("/docs/get-the-figma-file/")
     expect(out.routes).not.toContain("/docs/agent-guide-pro/")
   })
 
   test("Free blocks switch alone: Install free blocks comes first, no Pro page", () => {
     const out = withSwitches("1", undefined, DOCS)
-    expect(out.en).toEqual(["Install free blocks", "Agent guide (Free)"])
-    expect(out.ar).toEqual(["تثبيت الكتل المجانية", "دليل الوكيل (المجاني)"])
+    expect(out.en).toEqual(["Install free blocks", "Agent guide (Free)", "Get the Figma file"])
+    expect(out.ar).toEqual(["تثبيت الكتل المجانية", "دليل الوكيل (المجاني)", "الحصول على ملف Figma"])
   })
 
   test("Pro switch alone: no Install free blocks page", () => {
     const out = withSwitches(undefined, "1", DOCS)
-    expect(out.en).toEqual(["Install Pro blocks", "Agent guide (Free)", "Agent guide (Pro)"])
+    expect(out.en).toEqual(["Install Pro blocks", "Agent guide (Free)", "Agent guide (Pro)", "Get the Figma file"])
   })
 
-  test("both on: the six items in her order, in both languages, with the same paths", () => {
+  test("both on: the seven items in her order, in both languages, with the same paths", () => {
     const out = withSwitches("1", "1", DOCS)
-    expect(out.en).toEqual(["Install free blocks", "Install Pro blocks", "Agent guide (Free)", "Agent guide (Pro)"])
-    expect(out.ar).toEqual(["تثبيت الكتل المجانية", "تثبيت كتل Pro", "دليل الوكيل (المجاني)", "دليل الوكيل (Pro)"])
-    expect(out.paths).toEqual(["/docs/install-blocks/", "/docs/install-pro-blocks/", "/docs/agent-guide/", "/docs/agent-guide-pro/"])
+    expect(out.en).toEqual(["Install free blocks", "Install Pro blocks", "Agent guide (Free)", "Agent guide (Pro)", "Get the Figma file"])
+    expect(out.ar).toEqual(["تثبيت الكتل المجانية", "تثبيت كتل Pro", "دليل الوكيل (المجاني)", "دليل الوكيل (Pro)", "الحصول على ملف Figma"])
+    expect(out.paths).toEqual(["/docs/install-blocks/", "/docs/install-pro-blocks/", "/docs/agent-guide/", "/docs/agent-guide-pro/", "/docs/get-the-figma-file/"])
     for (const route of out.paths) {
       expect(out.sitemap).toContain(`https://fasla.smicolon.com/en${route}`)
       expect(out.sitemap).toContain(`https://fasla.smicolon.com/ar${route}`)
@@ -96,6 +97,8 @@ describe("Docs section: the sidebar's pages and their switches", () => {
     expect(ar.docs.blocksInstall.title).toBe("تثبيت كتل Pro")
     expect(en.docs.agentGuide.title).toBe("Agent guide (Free)")
     expect(ar.docs.agentGuide.title).toBe("دليل الوكيل (المجاني)")
+    expect(en.docs.figmaFile.title).toBe("Get the Figma file")
+    expect(ar.docs.figmaFile.title).toBe("الحصول على ملف Figma")
     expect(en.docs.agentGuidePro.title).toBe("Agent guide (Pro)")
     expect(ar.docs.agentGuidePro.title).toBe("دليل الوكيل (Pro)")
     expect(en.docs.installFreeBlocks.title).toBe("Install free blocks")
@@ -105,7 +108,7 @@ describe("Docs section: the sidebar's pages and their switches", () => {
   test("the Blocks section no longer holds an install page, and the old directory is gone", () => {
     expect(existsSync(path.join(docsRoot, "app/[locale]/docs/blocks/install"))).toBe(false)
     expect(readdirSync(path.join(docsRoot, "app/[locale]/docs")).sort()).toEqual(
-      expect.arrayContaining(["agent-guide", "agent-guide-pro", "install-blocks", "install-pro-blocks", "installation"]),
+      expect.arrayContaining(["agent-guide", "agent-guide-pro", "get-the-figma-file", "install-blocks", "install-pro-blocks", "installation"]),
     )
     expect(read("lib/pro-install-page.ts")).toContain('PRO_INSTALL_PATH = "/docs/install-pro-blocks/"')
   })

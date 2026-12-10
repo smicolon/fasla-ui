@@ -25,6 +25,9 @@ export const AGENT_GUIDE_PRO_PATH = "/docs/agent-guide-pro/" as const
 /** The Free blocks install page's route, behind the Free blocks switch (NEXT_PUBLIC_FREE_BLOCKS). */
 export const INSTALL_FREE_PAGE_PATH = "/docs/install-blocks/" as const
 
+/** The "Get the Figma file" page's route, always built, last in the Docs sidebar. */
+export const FIGMA_FILE_PATH = "/docs/get-the-figma-file/" as const
+
 /** The free agent guide's route, always built. */
 export const AGENT_GUIDE_PATH = "/docs/agent-guide/" as const
 
